@@ -1,0 +1,1120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="String1" xml:space="preserve">
+    <value>C1.C1Excel.4.dll
+C1.C1Pdf.4.dll
+C1.C1Report.4.dll
+C1.C1Word.4.dll
+C1.C1Zip.4.dll
+C1.Win.4.dll
+C1.Win.BarCode.4.dll
+C1.Win.Bitmap.4.dll
+C1.Win.C1BarCode.4.dll
+C1.Win.C1Chart.4.dll
+C1.Win.C1Command.4.dll
+C1.Win.C1Document.4.dll
+C1.Win.C1DX.4.dll
+C1.Win.C1FlexGrid.4.dll
+C1.Win.C1FlexGrid.GroupPanel.4.dll
+C1.Win.C1FlexGrid.ImportExport.4.dll
+C1.Win.C1FlexGrid.SearchPanel.4.dll
+C1.Win.C1Input.4.dll
+C1.Win.C1Report.4.dll
+C1.Win.C1Ribbon.4.dll
+C1.Win.FlexChart.4.dll
+C1.Win.ImportServices.4.dll
+Config.dat
+Foxtable.core.dll
+foxtable.exe.config
+Foxtable.Grid.dll
+Foxtable.IO.dll
+Foxtable.Lib.dll
+Interop.ADODB.dll
+Interop.ADOX.dll
+Interop.JRO.dll
+Interop.MSDASC.dll
+Interop.MSScriptControl.dll
+Splash.jpg
+SYMBOL.TXT
+Office.reg
+msscript.ocx
+regscript.bat
+Neodynamic.WinControls.BarcodeProfessional.dll
+Microsoft.Office.Interop.Excel.dll
+Microsoft.Office.Interop.Word.dll
+Office.dll
+downloadnetsp2.htm
+DotNetSpeech.dll
+Interop.MSXML2.dll
+Interop.JinDI_SmsComLib.dll
+DPFPDevNET.dll
+DPFPEngNET.dll
+DPFPShrNET.dll
+DPFPVerNET.dll
+Interop.ADOSC.dll
+IMClient.mdb
+IMServer.mdb
+CopyFile.exe
+capture.exe
+Office2007Renderer.dll
+msg.wav
+msg2.wav
+ChnCharInfo.dll
+Newtonsoft.Json.dll
+WXBizMsgCrypt.dll
+Foxtable.WeChat.dll
+Fips.reg
+blank.doc
+blank.xls
+pydb.mdb
+C1.Win.C1Themes.4.dll
+TSF.dll
+C1.Win.Input.MultiSelect.4.dll
+C1.Win.TreeView.4.dll
+C1.Win.Sparkline.4.dll
+C1.Win.C1Gauge.4.dll
+C1.Win.C1GanttView.4.dll
+C1.Win.C1Schedule.4.dll
+C1.Win.C1SuperTooltip.4.dll
+C1.Win.C1Sizer.4.dll
+C1.Win.C1InputPanel.4.dll
+C1.Win.FlexViewer.4.dll
+C1.Win.C1Gauge.4.Design.dll
+C1.Win.C1GanttView.4.Design.dll
+C1.Win.Map.4.dll
+Microsoft.Web.WebView2.WinForms.dll
+Microsoft.Web.WebView2.Core.dll
+WebView2Loader.dll
+sqlserver_sql.md
+access_sql.md</value>
+  </data>
+  <data name="String2" xml:space="preserve">
+    <value>Function CLDate(dt)
+        Dim y
+        Dim M
+        Dim D
+        y = Year(dt)
+        M = Month(dt)
+        D = Day(dt)
+        Dim YearStr
+        Dim YearVal
+        Dim MonthVal
+        Dim DayVal
+        Dim Numbers
+        Dim i
+        YearStr = Trim(CStr(y))
+        Numbers = "○一二三四五六七八九"
+        For i = 1 To Len(YearStr)
+            YearVal = YearVal &amp; Mid(Numbers, CLng(Mid(YearStr, i, 1)) + 1, 1)
+        Next
+        If M &lt; 10 Then
+            MonthVal = Mid(Numbers, M + 1, 1)
+        ElseIf M = 10 Then
+            MonthVal = "十"
+        Else
+            MonthVal = "十" &amp; Mid(Numbers, (M Mod 10) + 1, 1)
+        End If
+        If D &lt; 10 Then
+            DayVal = Mid(Numbers, D + 1, 1)
+        Else
+            If D \ 10 = 1 Then
+                DayVal = "十"
+            Else
+                DayVal = Mid(Numbers, (D \ 10) + 1, 1) &amp; "十"
+            End If
+            If D Mod 10 &gt; 0 Then
+                DayVal = DayVal &amp; Mid(Numbers, (D Mod 10) + 1, 1)
+            End If
+        End If
+        CLDate = YearVal &amp; "年" &amp; MonthVal &amp; "月" &amp; DayVal &amp; "日"
+    End Function
+
+    Function CUDate(dt)
+        Dim y
+        Dim M
+        Dim D
+        y = Year(dt)
+        M = Month(dt)
+        D = Day(dt)
+        Dim YearStr
+        Dim YearVal
+        Dim MonthVal
+        Dim DayVal
+        Dim Numbers
+        Dim i
+        YearStr = Trim(CStr(y))
+        Numbers = "零壹贰叁肆伍陆柒捌玖"
+        For i = 1 To Len(YearStr)
+            YearVal = YearVal &amp; Mid(Numbers, CLng(Mid(YearStr, i, 1)) + 1, 1)
+        Next
+        If M &lt; 10 Then
+            MonthVal = Mid(Numbers, M + 1, 1)
+        ElseIf M = 10 Then
+            MonthVal = "拾"
+        Else
+            MonthVal = "拾" &amp; Mid(Numbers, (M Mod 10) + 1, 1)
+        End If
+        If D &lt; 10 Then
+            DayVal = Mid(Numbers, D + 1, 1)
+        Else
+            If D \ 10 = 1 Then
+                DayVal = "拾"
+            Else
+                DayVal = Mid(Numbers, (D \ 10) + 1, 1) &amp; "拾"
+            End If
+            If D Mod 10 &gt; 0 Then
+                DayVal = DayVal &amp; Mid(Numbers, (D Mod 10) + 1, 1)
+            End If
+        End If
+        CUDate = YearVal &amp; "年" &amp; MonthVal &amp; "月" &amp; DayVal &amp; "日"
+    End Function
+
+   Function GetDigit(NumberVal, Position, Currency1)
+    Dim Str1
+    If Position &gt;= 0 Then
+        If InStr(NumberVal, ".") &gt; 0 Then
+            Str1 = Left(NumberVal, InStr(NumberVal, ".") - 1)
+        Else
+            Str1 = NumberVal
+        End If
+        If Position = Len(Str1) Then
+            GetDigit = Currency1
+        ElseIf Position &gt; Len(Str1) Then
+            GetDigit = ""
+        Else
+            GetDigit = Mid(Str1, Len(Str1) - Position, 1)
+        End If
+    Else
+        If InStr(NumberVal, ".") &gt; 0 Then
+            Str1 = Mid(NumberVal, InStr(NumberVal, ".") + 1)
+        Else
+            Str1 = 0
+        End If
+        If Abs(Position) &gt; Len(Str1) Then
+            GetDigit = "0"
+        Else
+            GetDigit = Mid(Str1, Abs(Position), 1)
+        End If
+    End If
+    If GetDigit = "" And Position &lt; 0 Then
+        GetDigit = 0
+    End If
+    End Function
+    
+    Function CUMoney(Str1)
+        If Str1 = "" Then
+            CUMoney = ""
+        Else
+            Dim Val1
+            Dim Val2
+            If InStr(Str1, ".") &gt; 0 Then
+                Val1 = Mid(Str1, 1, InStr(Str1, ".") - 1)
+                Val2 = Mid(Str1, InStr(Str1, ".") + 1)
+                CUMoney = CUNumber(Val1) &amp; "元"
+                CUMoney = CUMoney &amp; ConvertXiaoShu(Val2)
+            Else
+                CUMoney = CUNumber(Str1) &amp; "元整"
+            End If
+        End If
+    End Function
+
+    Function CUNumber(ValStr)
+        Dim Val
+        Dim DecVal
+        Dim NextValStr
+        Dim PrevValStr
+        Dim TmpStr
+        Dim Result
+        Dim Units
+        Dim i
+        Units = "万亿兆"
+        If IsNumeric(ValStr) Then
+            Val = int(ValStr)
+            If InStr(ValStr,".") &gt; 0 Then
+               DecVal = Mid(ValStr,InStr(ValStr,".") + 1)
+            End if
+            If Val &gt; 0 Then
+                ValStr = Trim(CStr(Val))
+                For i = 1 To 4
+                    NextValStr = Right(ValStr, 4)
+                    Val = CLng(NextValStr)
+                    NextValStr = Trim(CStr(Val))
+                    If i = 1 Then
+                        Result = ConvertThousand(NextValStr)
+                    Else
+                        If Val &gt; 0 Then
+                            TmpStr = ConvertThousand(NextValStr) &amp; Mid(Units, i - 1, 1)
+                        End If
+                        If Result &gt; "" Then
+                            If Val = 0 Or Len(PrevValStr) &lt; 4 Or (Val Mod 10 = 0) Then
+                                Result = TmpStr &amp; "零" &amp; Result
+                            Else
+                                Result = TmpStr &amp; Result
+                            End If
+                        Else
+                            Result = TmpStr
+                        End If
+                    End If
+                    PrevValStr = NextValStr
+                    If Len(ValStr) &lt;= 4 Then
+                        Exit For
+                    Else
+                        ValStr = Mid(ValStr, 1, Len(ValStr) - 4)
+                    End If
+                Next
+                Result = Replace(Result, "零零", "零")
+                Result = Replace(Result, "零零", "零")
+            End If
+            If DecVal &gt; "" Then
+                If Result = "" Then
+                    Result = "零点"
+                Else
+                    Result = Result &amp; "点"
+                End If
+		For m = 1 to Len(DecVal)
+                    If Mid(DecVal,m,1) = "0" Then
+                         Result = Result &amp; "零"
+                    Else
+                         Exit For
+                    End If
+                Next
+                Result = Result &amp; CUNUM(CInt(decVal))
+            End If
+        Else
+            Result = ""
+        End If
+        CUNumber = Result
+    End Function
+
+    Function CUDigit(x)
+        If IsNumeric(x) = False Then
+          CUDigit = x
+        Else
+            Select Case x
+                Case "1"
+                    CUDigit = "壹"
+                Case "2"
+                    CUDigit = "贰"
+                Case "3"
+                    CUDigit = "叁"
+                Case "4"
+                    CUDigit = "肆"
+                Case "5"
+                    CUDigit = "伍"
+                Case "6"
+                    CUDigit = "陆"
+                Case "7"
+                    CUDigit = "柒"
+                Case "8"
+                    CUDigit = "捌"
+                Case "9"
+                    CUDigit = "玖"
+                Case "0"
+                    CUDigit = "零"
+                Case Else
+                    CUDigit = x
+            End Select
+        End If
+    End Function
+
+    Function ConvertThousand(StrVal)
+        StrVal = StrReverse(StrVal)
+        Dim StrLen
+        Dim TmpStr
+        Dim tmpChar
+        Dim i
+        TmpStr = ""
+        tmpChar = ""
+        i = 1
+        StrLen = Len(StrVal)
+        TmpStr = ""
+        For i = 1 To StrLen
+            tmpChar = Mid(StrVal, i, 1)
+            Select Case i
+                Case 1
+                    If CLng(tmpChar) &gt; 0 Then
+                        TmpStr = CUDigit(tmpChar)
+                    End If
+                Case 2
+                    If CLng(tmpChar) &gt; 0 Then
+                        TmpStr = CUDigit(tmpChar) &amp; "拾" &amp; TmpStr
+                    ElseIf TmpStr &gt; "" Then
+                        TmpStr = "零" &amp; TmpStr
+                    End If
+                Case 3
+                    If CLng(tmpChar) &gt; 0 Then
+                        TmpStr = CUDigit(tmpChar) &amp; "佰" &amp; TmpStr
+                    ElseIf TmpStr &gt; "" Then
+                        TmpStr = "零" &amp; TmpStr
+                    End If
+                Case 4
+                    TmpStr = CUDigit(tmpChar) &amp; "仟" &amp; TmpStr
+            End Select
+            TmpStr = Replace(TmpStr, "零零", "零")
+        Next
+        ConvertThousand = TmpStr
+    End Function
+
+    Function ConvertXiaoShu(Str1)
+        Dim StrLen
+        Dim rstr
+        StrLen = Len(Str1)
+        If StrLen = 1 Then
+            rstr = CUDigit(Mid(Str1, 1, 1)) &amp; "角整"
+        Else
+            rstr = CUDigit(Mid(Str1, 1, 1)) &amp; "角"
+            rstr = rstr &amp; CUDigit(Mid(Str1, 2, 1)) &amp; "分"
+            rstr = Replace(rstr, "零分", "")
+            rstr = Replace(rstr, "零角", "零")
+        End If
+        ConvertXiaoShu = rstr
+    End Function
+
+    Function EUNumber(MyNumber)
+        Dim Temp
+        Dim Result
+        Dim Count
+        Dim Place(9)
+        Place(2) = " Thousand "
+        Place(3) = " Million "
+        Place(4) = " Billion "
+        Place(5) = " Trillion "
+        Result = ""
+        If Len(MyNumber) &gt; 16 Then
+            MsgBox "EUNumber不能转换超过16个有效数字的整数！", vbInformation
+            EUNumber = ""
+        Else
+            If IsNumeric(MyNumber) Then
+                MyNumber = CLng(MyNumber)
+                Count = 1
+                Do While MyNumber &lt;&gt; ""
+                    Temp = ConvertHundreds(Right(MyNumber, 3))
+                    If Temp &lt;&gt; "" Then
+                        Result = Temp &amp; Place(Count) &amp; Result
+                    End If
+                    If Len(MyNumber) &gt; 3 Then
+                        MyNumber = Left(MyNumber, Len(MyNumber) - 3)
+                    Else
+                        MyNumber = ""
+                    End If
+                    Count = Count + 1
+                Loop
+                EUNumber = Result
+            Else
+                EUNumber = ""
+            End If
+        End If
+    End Function
+
+    Function EUMoney(MyNumber)
+        Dim Dollars
+        Dim Temp
+        Dim Cents
+        Dim DecimalPlace
+        MyNumber = Trim(MyNumber)
+        Cents = ""
+        DecimalPlace = InStr(MyNumber, ".")
+        If DecimalPlace &gt; 0 Then
+            Temp = Left(Mid(MyNumber, DecimalPlace + 1) &amp; "00", 2)
+            Cents = ConvertTens(Temp)
+            MyNumber = Trim(Left(MyNumber, DecimalPlace - 1))
+        End If
+        Dollars = EUNumber(MyNumber)
+        Select Case Dollars
+            Case ""
+                Dollars = ""
+            Case "One"
+                Dollars = "One Dollar"
+            Case Else
+                Dollars = Dollars &amp; " Dollars"
+        End Select
+        Select Case Cents
+            Case ""
+                Cents = ""
+            Case "One"
+                Cents = "One Cent"
+            Case Else
+                Cents = Cents &amp; " Cents"
+        End Select
+	If Dollars &gt; "" And Cents &gt; "" Then
+            EUMoney = Dollars &amp; " And " &amp; Cents
+        Else
+            EUMoney = Dollars &amp; Cents
+        End If
+    End Function
+
+    Function ConvertHundreds(MyNumber)
+        If CLng(MyNumber) = 0 Then
+            ConvertHundreds = ""
+        Else
+            MyNumber = Right("000" &amp; MyNumber, 3)
+            If Left(MyNumber, 1) &lt;&gt; "0" Then
+                ConvertHundreds = ConvertDigit(Left(MyNumber, 1)) &amp; " Hundred "
+                If Mid(MyNumber, 2) &lt;&gt; "00" Then
+                    ConvertHundreds = ConvertHundreds &amp; "And "
+                End If
+            End If
+            If Mid(MyNumber, 2, 1) &lt;&gt; "0" Then
+                ConvertHundreds = ConvertHundreds &amp; ConvertTens(Mid(MyNumber, 2))
+            Else
+                ConvertHundreds = ConvertHundreds &amp; ConvertDigit(Mid(MyNumber, 3))
+            End If
+            ConvertHundreds = Trim(ConvertHundreds)
+        End If
+    End Function
+
+    Function ConvertTens(MyTens)
+        If CLng(Left(MyTens, 1)) = 1 Then
+            Select Case CLng(MyTens)
+                Case 10
+                    ConvertTens = "Ten"
+                Case 11
+                    ConvertTens = "Eleven"
+                Case 12
+                    ConvertTens = "Twelve"
+                Case 13
+                    ConvertTens = "Thirteen"
+                Case 14
+                    ConvertTens = "Fourteen"
+                Case 15
+                    ConvertTens = "Fifteen"
+                Case 16
+                    ConvertTens = "Sixteen"
+                Case 17
+                    ConvertTens = "Seventeen"
+                Case 18
+                    ConvertTens = "Eighteen"
+                Case 19
+                    ConvertTens = "Nineteen"
+                Case Else
+                    ConvertTens = ""
+            End Select
+        Else
+            Select Case CLng(Left(MyTens, 1))
+                Case 2
+                    ConvertTens = "Twenty "
+                Case 3
+                    ConvertTens = "Thirty "
+                Case 4
+                    ConvertTens = "Forty "
+                Case 5
+                    ConvertTens = "Fifty "
+                Case 6
+                    ConvertTens = "Sixty "
+                Case 7
+                    ConvertTens = "Seventy "
+                Case 8
+                    ConvertTens = "Eighty "
+                Case 9
+                    ConvertTens = "Ninety "
+                Case Else
+                    ConvertTens = ""
+            End Select
+          ConvertTens = ConvertTens &amp; ConvertDigit(Right(MyTens, 1))
+        End If
+  
+    End Function
+
+    Function ConvertDigit(MyDigit)
+        Select Case CLng(MyDigit)
+            Case 1
+                ConvertDigit = "One"
+            Case 2
+                ConvertDigit = "Two"
+            Case 3
+                ConvertDigit = "Three"
+            Case 4
+               ConvertDigit = "Four"
+            Case 5
+                ConvertDigit = "Five"
+            Case 6
+               ConvertDigit = "Six"
+            Case 7
+                ConvertDigit = "Seven"
+            Case 8
+                ConvertDigit = "Eight"
+            Case 9
+               ConvertDigit = "Nine"
+            Case Else
+                ConvertDigit = ""
+        End Select
+    End Function
+
+    Function CCDate(dt)
+        Dim y
+        Dim M
+        Dim D
+        y = Year(dt)
+        M = Month(dt)
+        D = Day(dt)
+        Dim YearStr
+        Dim YearVal
+        Dim MonthVal
+        Dim DayVal
+        Dim Numbers
+        Dim i
+        YearStr = Trim(CStr(y))
+        Numbers = "零壹贰叁肆伍陆柒捌玖"
+        For i = 1 To Len(YearStr)
+            YearVal = YearVal &amp; Mid(Numbers, CLng(Mid(YearStr, i, 1)) + 1, 1)
+        Next
+        If M &lt; 10 Then
+            MonthVal = "零" &amp; Mid(Numbers, M + 1, 1)
+        ElseIf M = 10 Then
+            MonthVal = "壹拾"
+        Else
+            MonthVal = "壹拾" &amp; Mid(Numbers, (M Mod 10) + 1, 1)
+        End If
+        If D &lt; 10 Then
+            DayVal = "零" &amp; Mid(Numbers, D + 1, 1)
+        Else
+            DayVal = Mid(Numbers, (D \ 10) + 1, 1) &amp; "拾"
+            If D Mod 10 &gt; 0 Then
+                DayVal = DayVal &amp; Mid(Numbers, (D Mod 10) + 1, 1)
+            End If
+        End If
+        CCDate = YearVal &amp; "年" &amp; MonthVal &amp; "月" &amp; DayVal &amp; "日"
+    End Function
+
+    Public Function CUNUM(val) 
+        Dim ret
+        Dim cvr
+	Dim i
+        cvr =  "零壹贰叁肆伍陆柒捌玖"
+        For i = 1 To Len(val)
+	    dim n
+            n = cint(mid(val,i,1))
+            ret = ret &amp; mid(cvr,n+1,1)
+        Next
+        CUNUM = ret
+    End Function
+
+   Public Function CLNUM(val) 
+        Dim ret
+        Dim cvr
+	Dim i
+        cvr =  "零一二三四五六七八九"
+        For i = 1 To Len(val)
+	    dim n
+            n = cint(mid(val,i,1))
+            ret = ret &amp; mid(cvr,n+1,1)
+        Next
+        CLNUM = ret
+    End Function
+
+    Public Function CCNumber(ValStr)
+     If IsNumeric(ValStr) Then
+        Val1 = CLng(ValStr)
+        CCNumber = CUNumber(ValStr)
+        If Val1 &gt; 0 And Val1 &lt; 10 Then
+           CCNumber = "零" &amp; CCNumber
+        End If
+     Else
+        CCNumber = ValStr
+     End If
+    End Function
+
+    Function ReadSex(strNo)
+        If Len(strNo) = 15 Then
+            If IsDate(Mid(strNo, 7, 2) &amp; "-" &amp; Mid(strNo, 9, 2) &amp; "-" &amp; Mid(strNo, 11, 2)) Then ReadSex = IIf(Right(strNo, 1) Mod 2 = 0, "女", "男")
+        ElseIf Len(strNo) = 18 Then
+            If IsDate(Mid(strNo, 7, 4) &amp; "-" &amp; Mid(strNo, 11, 2) &amp; "-" &amp; Mid(strNo, 13, 2)) Then ReadSex = IIf(Mid(strNo, 17, 1) Mod 2 = 0, "女", "男")
+        Else
+        End If
+    End Function
+
+    Function ReadBirthDay(strNo)
+        Dim V
+        If Len(strNo) = 15 Then
+            If IsDate(Mid(strNo, 7, 2) &amp; "-" &amp; Mid(strNo, 9, 2) &amp; "-" &amp; Mid(strNo, 11, 2)) Then
+                ReadBirthDay = DateSerial(Mid(strNo, 7, 2), Mid(strNo, 9, 2), Mid(strNo, 11, 2))
+            End If
+        ElseIf Len(strNo) = 18 Then
+            If IsDate(Mid(strNo, 7, 4) &amp; "-" &amp; Mid(strNo, 11, 2) &amp; "-" &amp; Mid(strNo, 13, 2)) Then
+                ReadBirthDay = DateSerial(Mid(strNo, 7, 4), Mid(strNo, 11, 2), Mid(strNo, 13, 2))
+            End If
+        End If
+        If ReadBirthDay &gt; "" Then
+            V = CDate(ReadBirthDay)
+            If V &gt; Date Then
+                ReadBirthDay = DateSerial(Year(V) - 100, Month(V), Day(V))
+            End If
+        End If
+    End Function</value>
+  </data>
+  <data name="String3" xml:space="preserve">
+    <value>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</value>
+  </data>
+  <data name="String4" xml:space="preserve">
+    <value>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</value>
+  </data>
+  <data name="String5" xml:space="preserve">
+    <value>Foxtable.exe
+Foxtable.Lib.dll
+System.Core.dll
+System.Design.dll
+System.Data.dll
+System.Xml.dll
+System.Xml.Linq.dll
+System.Windows.Forms.dll
+System.Drawing.dll
+System.Web.dll
+C1.C1Excel.4.dll
+C1.C1Pdf.4.dll
+C1.C1Report.4.dll
+C1.C1Word.4.dll
+C1.C1Zip.4.dll
+C1.Win.4.dll
+C1.Win.BarCode.4.dll
+C1.Win.Bitmap.4.dll
+C1.Win.C1BarCode.4.dll
+C1.Win.C1Chart.4.dll
+C1.Win.C1Command.4.dll
+C1.Win.C1Document.4.dll
+C1.Win.C1DX.4.dll
+C1.Win.C1FlexGrid.4.dll
+C1.Win.C1FlexGrid.GroupPanel.4.dll
+C1.Win.C1FlexGrid.ImportExport.4.dll
+C1.Win.C1FlexGrid.SearchPanel.4.dll
+C1.Win.C1Input.4.dll
+C1.Win.C1Report.4.dll
+C1.Win.C1Ribbon.4.dll
+C1.Win.FlexChart.4.dll
+C1.Win.C1Gauge.4.dll
+C1.Win.C1Gauge.4.Design.dll
+C1.Win.C1GanttView.4.dll
+C1.Win.C1GanttView.4.Design.dll
+C1.Win.C1Schedule.4.dll
+C1.Win.C1SuperTooltip.4.dll
+C1.Win.C1Sizer.4.dll
+C1.Win.FlexViewer.4.dll
+C1.Win.ImportServices.4.dll
+Interop.ADODB.dll
+Interop.ADOX.dll
+Interop.JRO.dll
+Interop.MSDASC.dll
+Interop.MSScriptControl.dll
+Microsoft.Office.Interop.Excel.dll
+Microsoft.Office.Interop.Word.dll
+Office.dll
+Neodynamic.WinControls.BarcodeProfessional.dll
+DotNetSpeech.dll
+Interop.MSXML2.dll
+Interop.JinDI_SmsComLib.dll
+Newtonsoft.Json.dll
+WXBizMsgCrypt.dll
+Foxtable.WeChat.dll
+C1.Win.C1Themes.4.dll
+C1.Win.Input.MultiSelect.4.dll
+C1.Win.TreeView.4.dll
+C1.Win.Sparkline.4.dll
+Microsoft.VisualBasic.dll
+C1.Win.Map.4.dll
+Microsoft.Web.WebView2.WinForms.dll
+Microsoft.Web.WebView2.Core.dll
+System.Net.Http.dll
+System.Net.WebSockets.dll</value>
+  </data>
+  <data name="String6" xml:space="preserve">
+    <value>Foxtable
+System
+System.Linq
+System.Text
+System.Drawing
+System.Drawing.Drawing2D
+System.Drawing.Imaging
+System.Drawing.Text
+System.Collections.Generic
+System.Runtime.InteropServices
+System.Web.HttpUtility
+Microsoft.VisualBasic
+C1.C1Preview(prt)
+C1.C1Report(C1Report)
+C1.C1Excel(C1Excel)
+C1.C1Zip(C1Zip)
+C1.Win.C1Chart(C1Chart)
+C1.Win.C1Command(C1Command)
+C1.Win.C1FlexGrid(C1FlexGrid)
+C1.Win.C1Input(C1Input)
+C1.Win.C1Report(C1WReport)
+C1.Win.C1Ribbon(C1Ribbon)
+Neodynamic.WinControls.BarcodeProfessional(BarPro)
+Microsoft.Office.Interop.Excel(MSExcel)
+Microsoft.Office.Interop.Word(MSWord)
+Newtonsoft.Json
+Newtonsoft.Json.Linq
+System.Net.WebSockets</value>
+  </data>
+  <data name="String7" xml:space="preserve">
+    <value>Imports DataMap = System.Collections.Specialized.ListDictionary
+Imports Application = System.Windows.Forms.Application
+Imports Keys = System.Windows.Forms.Keys
+Imports ToolTipIcon = System.Windows.Forms.ToolTipIcon
+Imports ImageLayout = System.Windows.Forms.ImageLayout
+Imports CharacterCasing = System.Windows.Forms.CharacterCasing
+Imports SendKeys = System.Windows.Forms.SendKeys
+Imports MessageBox = System.Windows.Forms.MessageBox
+Imports MessageBoxButtons = System.Windows.Forms.MessageBoxButtons
+Imports MessageBoxIcon = System.Windows.Forms.MessageBoxIcon
+Imports MessageBoxDefaultButton = System.Windows.Forms.MessageBoxDefaultButton
+Imports MouseButtons = System.Windows.Forms.MouseButtons
+Imports DialogResult = System.Windows.Forms.DialogResult
+Imports OpenFileDialog = System.Windows.Forms.OpenFileDialog
+Imports SaveFileDialog = System.Windows.Forms.SaveFileDialog
+Imports FolderBrowserDialog = System.Windows.Forms.FolderBrowserDialog
+Imports TextImageRelation = System.Windows.Forms.TextImageRelation
+Imports FlatStyle = System.Windows.Forms.FlatStyle
+Imports HorizontalAlignment = System.Windows.Forms.HorizontalAlignment
+Imports Appearance = System.Windows.Forms.Appearance
+Imports BorderStyle = System.Windows.Forms.BorderStyle
+Imports BarDirection = C1.Win.C1BarCode.BarDirectionEnum
+Imports CodeType = C1.Win.C1BarCode.CodeTypeEnum
+Imports Parity = System.IO.Ports.Parity
+Imports Handshake = System.IO.Ports.Handshake
+Imports StopBits = System.IO.Ports.StopBits
+Imports Encoding = System.Text.Encoding
+Imports ClipBoard = System.Windows.Forms.Clipboard
+Imports ViewMode = System.Windows.Forms.View
+Imports MailMessage = System.Net.Mail.MailMessage
+Imports QQUser = Foxtable.IMUser
+Imports QQBuddy = Foxtable.IMBuddy
+Imports WeUI = Foxtable.WUI
+Imports IVisualStyle = C1.Win.C1Input.VisualStyle
+Imports System.Text.RegularExpressions
+Imports Gauges = C1.Win.C1Gauge.C1Gauge
+Imports LinearGauge = C1.Win.C1Gauge.C1LinearGauge
+Imports RadialGauge = C1.Win.C1Gauge.C1RadialGauge
+Imports SingleMark = C1.Win.C1Gauge.C1GaugeSingleMark
+Imports SingleLabel = C1.Win.C1Gauge.C1GaugeSingleLabel
+Imports GaugeMarks = C1.Win.C1Gauge.C1GaugeMarks
+Imports GaugeLabels = C1.Win.C1Gauge.C1GaugeLabels
+Imports GaugeRange = C1.Win.C1Gauge.C1GaugeRange
+Imports GaugePointer = C1.Win.C1Gauge.C1GaugePointer
+Imports GaugeCap = C1.Win.C1Gauge.C1GaugeCap
+Imports GaugeValueColor = C1.Win.C1Gauge.C1GaugeValueColor
+Imports GaugeRectangle = C1.Win.C1Gauge.C1GaugeRectangle
+Imports GaugeSector = C1.Win.C1Gauge.C1GaugeSector
+Imports GaugeSegment = C1.Win.C1Gauge.C1GaugeSegment
+Imports GaugeEllipse = C1.Win.C1Gauge.C1GaugeEllipse
+Imports GaugeCaption = C1.Win.C1Gauge.C1GaugeCaption
+Imports GaugeImage = C1.Win.C1Gauge.C1GaugeImage
+Imports GaugeClipping = C1.Win.C1Gauge.C1GaugeClipping
+Imports GaugeColorMap = C1.Win.C1Gauge.CommonColorMap
+Imports GaugeCommonFilling = C1.Win.C1Gauge.CommonFilling
+Imports GaugeCommonGradient = C1.Win.C1Gauge.CommonGradient
+Imports GaugeSingleMark = C1.Win.C1Gauge.C1GaugeSingleMark
+Imports GaugeSingleLabel = C1.Win.C1Gauge.C1GaugeSingleLabel
+Imports GaugeBase = C1.Win.C1Gauge.C1GaugeBase
+Imports Gantt = C1.Win.C1GanttView
+Imports Word = C1.C1Word
+Imports PDF = C1.C1Pdf
+Imports X509Certificate2 = System.Security.Cryptography.X509Certificates.X509Certificate2
+Imports PDFActions = C1.Win.FlexViewer.FlexViewerAction
+Imports MarkerShape = C1.FlexMap.MarkerShape
+Imports LabelPosition = C1.FlexMap.LabelPosition
+Imports LabelVisibility = C1.FlexMap.LabelVisibility
+Imports MapLegendLayout = C1.FlexMap.MapLegendLayout
+Imports GeoPoint = C1.FlexMap.GeoPoint
+Imports GeoDashStyle = C1.Win.Map.DashStyle
+Imports LOD = C1.FlexMap.LOD
+Imports VirtualLayer = Foxtable.VirtualLayer
+Imports Padding = System.Windows.Forms.Padding
+Imports IGeoRecordData = C1.FlexMap.IGeoGeometryRecordData
+Imports VectorLayer = C1.Win.Map.VectorLayer
+Imports VectorPlacemark = C1.Win.Map.VectorPlacemark
+Imports VectorPolyline = C1.Win.Map.VectorPolyline
+Imports VectorPolygon = C1.Win.Map.VectorPolygon
+Imports VectorItem = C1.Win.Map.VectorItem
+Imports HitTestInfo = C1.Win.Map.HitTestInfo
+Imports HitTestType = C1.Win.Map.HitTestType
+Imports MapLegend = C1.Win.Map.MapLegend
+Imports MapLegendItem = C1.Win.Map.MapLegendItem
+Imports MarkerImageShape = C1.Win.Map.MarkerImageShape
+Imports Marker = C1.Win.Map.Marker
+Imports ColorDialog = System.Windows.Forms.ColorDialog
+Imports FontDialog = System.Windows.Forms.FontDialog
+Imports Microsoft.Web.WebView2.WinForms
+Imports Microsoft.Web.WebView2.Core
+Imports MemoryStream = System.IO.MemoryStream
+Imports StreamReader = System.IO.StreamReader
+Imports Stream = System.IO.Stream
+Imports FoxLib = Foxtable.DataToTable
+Imports System.Threading.Tasks
+Imports ExpandoObject = System.Dynamic.ExpandoObject</value>
+  </data>
+  <data name="String8" xml:space="preserve">
+    <value>7s3iefuhBugIPT9h7GXmEutp89G8j+QwkMo5Wb6frOmf0h+r5X04y2UEgBDGS+XV</value>
+  </data>
+  <data name="String9" xml:space="preserve">
+    <value>IaOurJDJrJ/Ce6MNmKu/mKTSo6a4Ydip</value>
+  </data>
+  <data name="dmstring" xml:space="preserve">
+    <value>reganaMniamoD|niamoDtnerruC|niamoDppA.metsyS</value>
+  </data>
+  <data name="String11" xml:space="preserve">
+    <value>Function Format(Val, fmt)
+        Format = ""
+        If IsNumeric(Val) Then
+            Dim per
+            Dim decimals
+            Dim coma
+            per = False
+            decimals = -1
+            coma = False
+            Format = ""
+            If Right(fmt, 1) = "%" Then
+                per = True
+                fmt = Left(fmt, Len(fmt) - 1)
+            End If
+            If InStr(fmt, ".") &gt; 0 Then
+                decimals = Len(fmt) - InStr(fmt, ".")
+            End If
+            If InStr(fmt, ",") &gt; 0 Then
+                coma = True
+            End If
+            If per = True Then
+                If decimals = -1 Then
+                    Format = FormatPercent(Val)
+                Else
+                    Format = FormatPercent(Val, decimals)
+                End If
+            Else
+                If decimals = -1 Then
+                    Format = FormatNumber(Val)
+                Else
+                    Format = FormatNumber(Val, decimals)
+                End If
+            End If
+            If coma = False Then
+                Format = Replace(Format, ",", "")
+            End If
+            If coma = False And decimals = -1 Then
+                If Replace(fmt, "0", "") = "" Then
+                    Format = CInt(Val)
+                    If Len(Format) &lt; Len(fmt) Then
+                        Format = Replace(Space(Len(fmt) - Len(Format)), " ", "0") &amp; Format
+                    End If
+                End If
+            End If
+            If Left(Format, 1) = "." Then
+                Format = "0" &amp; Format
+            End If
+        ElseIf IsDate(Val) Then
+            Format = fmt
+            If InStr(Format, "yyyy") &gt; 0 Then
+                Format = Replace(Format, "yyyy", Year(Val))
+            End If
+            If InStr(Format, "yyy") &gt; 0 Then
+                Format = Replace(Format, "yyy", Year(Val))
+            End If
+            If InStr(Format, "yy") &gt; 0 Then
+                Format = Replace(Format, "yy", Year(Val) Mod 100)
+            End If
+            If InStr(Format, "y") &gt; 0 Then
+                Format = Replace(Format, "y", Year(Val) Mod 10)
+            End If
+            If InStr(Format, "MMM") &gt; 0 Then
+                Format = Replace(Format, "MMM", MonthName(Month(Val)))
+            End If
+            If InStr(Format, "MM") &gt; 0 Then
+                If Month(Val) &gt; 9 Then
+                    Format = Replace(Format, "MM", Month(Val))
+                Else
+                    Format = Replace(Format, "MM", "0" &amp; Month(Val))
+                End If
+            End If
+            If InStr(Format, "M") &gt; 0 Then
+                Format = Replace(Format, "M", Month(Val))
+            End If
+            If InStr(Format, "ddddd") &gt; 0 Then
+                Format = Replace(Format, "ddddd", WeekdayName(Val))
+            End If
+            If InStr(Format, "ddd") &gt; 0 Then
+                Format = Replace(Format, "ddd", Right(WeekdayName(Val), 1))
+            End If
+            If InStr(Format, "dd") &gt; 0 Then
+                If Day(Val) &gt; 9 Then
+                    Format = Replace(Format, "dd", Day(Val))
+                Else
+                    Format = Replace(Format, "dd", "0" &amp; Day(Val))
+                End If
+            End If
+            If InStr(Format, "d") &gt; 0 Then
+                Format = Replace(Format, "d", Day(Val))
+            End If
+            If InStr(Format, "HH") &gt; 0 Then
+                If Hour(Val) &gt; 9 Then
+                    Format = Replace(Format, "HH", Hour(Val))
+                Else
+                    Format = Replace(Format, "HH", "0" &amp; Hour(Val))
+                End If
+            End If
+            If InStr(Format, "H") &gt; 0 Then
+                Format = Replace(Format, "H", Hour(Val))
+            End If
+            If InStr(Format, "hh") &gt; 0 Then
+                If Hour(Val) &gt; 9 Then
+                    Format = Replace(Format, "hh", (Hour(Val) Mod 12))
+                Else
+                    Format = Replace(Format, "hh", "0" &amp; (Hour(Val) Mod 12))
+                End If
+            End If
+            If InStr(Format, "h") &gt; 0 Then
+                Format = Replace(Format, "h", (Hour(Val) mod 12))
+            End If
+            If InStr(Format, "mm") &gt; 0 Then
+                If Minute(Val) &gt; 9 Then
+                    Format = Replace(Format, "mm", Minute(Val))
+                Else
+                    Format = Replace(Format, "mm", "0" &amp; Minute(Val))
+                End If
+            End If
+            If InStr(Format, "m") &gt; 0 Then
+                Format = Replace(Format, "m", Minute(Val))
+            End If
+            If InStr(Format, "ss") &gt; 0 Then
+                If Second(Val) &gt; 9 Then
+                    Format = Replace(Format, "ss", Second(Val))
+                Else
+                    Format = Replace(Format, "ss", "0" &amp; Second(Val))
+                End If
+            End If
+            If InStr(Format, "s") &gt; 0 Then
+                Format = Replace(Format, "s", Second(Val))
+            End If
+        End If
+    End Function</value>
+  </data>
+  <data name="String10" xml:space="preserve">
+    <value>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</value>
+  </data>
+  <data name="String13" xml:space="preserve">
+    <value>ugZk6Hizj0MTaB2cmN8ldOPrpUf+3s9dOA4vP7UKXSD1QTj79t0Dig==</value>
+  </data>
+  <data name="String12" xml:space="preserve">
+    <value>ugZk6Hizj0MTaB2cmN8ldOPrpUf+3s9dPfsNyGSrXu8=</value>
+  </data>
+  <data name="DateMembers" xml:space="preserve">
+    <value>Date|0248|返回日期时间值的日期部分|Year|0249|返回日期值的年份|Month|0250|返回日期值的月份|Day|0251|返回日期为该月中的第几天|DayOfWeek|0229|返回日期为该星期的第几天，也就是星期几|DayOfYear|0252|返回日期是该年中的第几天|Hour|0253|返回日期时间值的小时部分|Minute|0254|返回日期时间值的分钟部分|Second|0255|返回日期时间值的秒部分|Add|3757|给日期时间值加上一个时段|AddYears|0258|给日期值加上指定的年数|AddMonths|0259|给日期值加上指定的月数|AddDays|0260|给日期值加上指定的天数|AddHours|0261|给时间值加上指定的小时数|AddMinutes|0262|给时间值加上指定的分钟数|AddSeconds|0263|给时间值加上指定的秒数</value>
+  </data>
+  <data name="StringMembers" xml:space="preserve">
+    <value>Contains|1422|判断字符串是否包含给定的子字符串|StartsWith|0234|判断字符串是否以给定的子字符串开头|EndsWith|0235|判断字符串是否以给定的子字符串结尾|Trim|0231|删除字符串前后的空格或指定的字符|TrimEnd|0232|删除字符串后面的空格或指定的字符|TrimStart|0233|删除字符串前面的空格或指定的字符|IndexOf|0236|查找给定的子字符串第一次出现的位置|LastIndexOf|0237|查找给定的子字符串最后一次出现的位置|ToUpper|0238|将字符串转换为大写|ToLower|0239|将字符串转换为小写|SubString|0240|返回从指定位置开始指定长度的子字符串|Replace|0241|查找给定的子字符串，并用另一个子字符替换掉找到的子字符串|Remove|0242|从指定位置开始，删除指定个数的字符|PadLeft|0243|在字符串左侧填充空格或指定的字符，使得字符串的长度达到指定的长度|PadRight|0244|在字符串右侧填充空格或指定的字符，使得字符串的长度达到指定的长度|Split|0245|用指定的分隔符将字符串分隔成一个字符串数组|Insert|0246|在指定位置插入一个子字符串|Chars|0228|返回指定位置的字符|Length|0230|返回字符串的长度|CompareTo|3759|将字符串和另一个字符串进行比较，区分大小写</value>
+  </data>
+</root>

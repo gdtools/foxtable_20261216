@@ -1,0 +1,2594 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+using Microsoft.Office.Interop.Word;
+using Microsoft.VisualBasic;
+using Microsoft.VisualBasic.CompilerServices;
+
+namespace Foxtable
+{
+	// Token: 0x02000466 RID: 1126
+	[o_00__("2890")]
+	public class WordReport
+	{
+		// Token: 0x170010A7 RID: 4263
+		// (get) Token: 0x06004B67 RID: 19303 RVA: 0x001FC423 File Offset: 0x001FA623
+		// (set) Token: 0x06004B68 RID: 19304 RVA: 0x001FC42C File Offset: 0x001FA62C
+		private static Microsoft.Office.Interop.Word.Application app
+		{
+			[CompilerGenerated]
+			get
+			{
+				return WordReport.o____0oo._.;
+			}
+			[CompilerGenerated]
+			[MethodImpl(MethodImplOptions.Synchronized)]
+			set
+			{
+				ApplicationEvents4_QuitEventHandler applicationEvents4_QuitEventHandler = new ApplicationEvents4_QuitEventHandler(null, (UIntPtr)ldftn(oo.o_OoO0.));
+				Microsoft.Office.Interop.Word.Application application = WordReport.o____0oo._.;
+				if (application != null)
+				{
+					application.Quit -= applicationEvents4_QuitEventHandler;
+				}
+				WordReport.o____0oo._. = value;
+				application = WordReport.o____0oo._.;
+				if (application != null)
+				{
+					application.Quit += applicationEvents4_QuitEventHandler;
+				}
+			}
+		}
+
+		// Token: 0x06004B69 RID: 19305
+		[DllImport("user32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
+		private static extern int SetForegroundWindow(int A_0);
+
+		// Token: 0x06004B6A RID: 19306
+		[DllImport("user32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
+		private static extern int SetActiveWindow(int A_0);
+
+		// Token: 0x06004B6B RID: 19307 RVA: 0x001FC46C File Offset: 0x001FA66C
+		public WordReport(Table A_0, object A_1, object A_2)
+		{
+			this.ooO__o0._o0. = new List<string>();
+			this.o_0O._. = 0;
+			this.o____0oo._. = new Dictionary<string, DataRow[]>();
+			this.ooO__o0._o0. = new Dictionary<string, DataRow>();
+			this.ooO__o0._o0. = new Dictionary<string, string>();
+			this.OoO0.00__Ooo. = new Dictionary<string, string>();
+			this.ooO__o0._o0. = new tempDataTableCollection();
+			this.o____0oo._. = new List<O0_0_00O0o00>();
+			this.o____0oo._. = new List<O__>();
+			this.o____0oo._.(A_0, RuntimeHelpers.GetObjectValue(A_1), RuntimeHelpers.GetObjectValue(A_2));
+		}
+
+		// Token: 0x06004B6C RID: 19308 RVA: 0x001FC4F4 File Offset: 0x001FA6F4
+		public WordReport(string A_0, object A_1, object A_2)
+		{
+			this.ooO__o0._o0. = new List<string>();
+			this.o_0O._. = 0;
+			this.o____0oo._. = new Dictionary<string, DataRow[]>();
+			this.ooO__o0._o0. = new Dictionary<string, DataRow>();
+			this.ooO__o0._o0. = new Dictionary<string, string>();
+			this.OoO0.00__Ooo. = new Dictionary<string, string>();
+			this.ooO__o0._o0. = new tempDataTableCollection();
+			this.o____0oo._. = new List<O0_0_00O0o00>();
+			this.o____0oo._. = new List<O__>();
+			this.o____0oo._.(OO_00oOO.Tables[A_0], RuntimeHelpers.GetObjectValue(A_1), RuntimeHelpers.GetObjectValue(A_2));
+		}
+
+		// Token: 0x06004B6D RID: 19309 RVA: 0x001FC584 File Offset: 0x001FA784
+		public WordReport(object A_0, object A_1)
+		{
+			this.ooO__o0._o0. = new List<string>();
+			this.o_0O._. = 0;
+			this.o____0oo._. = new Dictionary<string, DataRow[]>();
+			this.ooO__o0._o0. = new Dictionary<string, DataRow>();
+			this.ooO__o0._o0. = new Dictionary<string, string>();
+			this.OoO0.00__Ooo. = new Dictionary<string, string>();
+			this.ooO__o0._o0. = new tempDataTableCollection();
+			this.o____0oo._. = new List<O0_0_00O0o00>();
+			this.o____0oo._. = new List<O__>();
+			this.o____0oo._.(null, RuntimeHelpers.GetObjectValue(A_0), RuntimeHelpers.GetObjectValue(A_1));
+		}
+
+		// Token: 0x06004B6E RID: 19310 RVA: 0x001FC60C File Offset: 0x001FA80C
+		[EditorBrowsable(EditorBrowsableState.Never)]
+		public void <<EMPTY_NAME>>(Table A_0, object A_1, object A_2)
+		{
+			object objectValue;
+			object objectValue2;
+			object objectValue3;
+			try
+			{
+				if (WordReport.app != null && (WordReport.app.Visible || !WordReport.app.Visible))
+				{
+					try
+					{
+						foreach (object obj in WordReport.app.Documents)
+						{
+							((Document)obj).Saved = true;
+						}
+					}
+					finally
+					{
+						IEnumerator enumerator;
+						if (enumerator is IDisposable)
+						{
+							(enumerator as IDisposable).Dispose();
+						}
+					}
+					if (WordReport.app.Documents.Count > 0)
+					{
+						Documents documents = WordReport.app.Documents;
+						objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+						objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+						objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+						documents.Close(ref objectValue, ref objectValue2, ref objectValue3);
+					}
+					_Application application = WordReport.app;
+					objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					application.Quit(ref objectValue3, ref objectValue2, ref objectValue);
+					System.Windows.Forms.Application.DoEvents();
+					System.Windows.Forms.Application.DoEvents();
+					System.Windows.Forms.Application.DoEvents();
+					WordReport.app = null;
+					GC.Collect();
+					GC.Collect();
+					GC.Collect();
+					GC.Collect();
+				}
+			}
+			catch (Exception a_)
+			{
+				O0_0_O__.o0OOo__._o.(a_, "");
+			}
+			if (OO_00oOO.FileIsOpened(A_2.ToString()))
+			{
+				MessageBox.Show("目标报表文件已经被其它进程打开，生成的报表将存为一个临时文件！", "提示", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				A_2 = Path.GetTempFileName();
+			}
+			WordReport.app = new ApplicationClass();
+			OO_00oOO.FileSys.CopyFile(A_1.ToString(), A_2.ToString(), true);
+			Documents documents2 = WordReport.app.Documents;
+			objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue14 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue15 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			this.o____0oo._. = documents2.Open(ref A_2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref objectValue14, ref objectValue15);
+			this.ooO__o0._o0. = A_0;
+			if (A_0 != null)
+			{
+				this.ooO__o0._o0. = this.ooO__o0._o0..DataTable.Name;
+			}
+			this.o.Ooooo0_0_. = 0;
+		}
+
+		// Token: 0x06004B6F RID: 19311 RVA: 0x001FC8C8 File Offset: 0x001FAAC8
+		public void Replace(string findText, string repaceText)
+		{
+			if (Operators.CompareString(repaceText, "", true) > 0 && repaceText.Length > 200)
+			{
+				this.ReplaceText(findText, repaceText);
+				return;
+			}
+			try
+			{
+				WordReport.app.Selection.Start = this.o__o_oO_O_0.o.;
+				WordReport.app.Selection.End = this.o__o_oO_O_0.o.;
+				Find find = WordReport.app.Selection.Find;
+				find.ClearFormatting();
+				find.MatchCase = false;
+				find.Text = findText;
+				find.Forward = true;
+				find.MatchWildcards = false;
+				find.Replacement.ClearFormatting();
+				find.Replacement.Text = repaceText;
+				object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object obj = WdReplace.wdReplaceAll;
+				object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue14 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				find.Execute(ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref obj, ref objectValue11, ref objectValue12, ref objectValue13, ref objectValue14);
+			}
+			catch (Exception a_)
+			{
+				O0_0_O__.o0OOo__._o.(a_, "");
+			}
+		}
+
+		// Token: 0x06004B70 RID: 19312 RVA: 0x001FCA78 File Offset: 0x001FAC78
+		[EditorBrowsable(EditorBrowsableState.Never)]
+		public void ReplaceText(string Mark, string value)
+		{
+			object obj = WdMovementType.wdMove;
+			Selection selection = WordReport.app.Selection;
+			object obj2 = WdUnits.wdStory;
+			selection.HomeKey(ref obj2, ref obj);
+			object obj3 = Mark;
+			if (value.IndexOf(Mark) >= 0)
+			{
+				value = value.Replace(Mark, Mark.Trim(new char[]
+				{
+					'['
+				}).Trim(new char[]
+				{
+					']'
+				}));
+			}
+			Find find = WordReport.app.Selection.Find;
+			find.ClearFormatting();
+			find.MatchCase = false;
+			find.Forward = true;
+			Selection selection2 = WordReport.app.Selection;
+			obj2 = WdUnits.wdStory;
+			selection2.HomeKey(ref obj2, ref obj);
+			for (;;)
+			{
+				Find find2 = find;
+				obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				if (!find2.Execute(ref obj3, ref obj2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13))
+				{
+					break;
+				}
+				WordReport.app.Selection.Text = value;
+				Selection selection3 = WordReport.app.Selection;
+				obj2 = WdUnits.wdStory;
+				selection3.HomeKey(ref obj2, ref obj);
+			}
+		}
+
+		// Token: 0x06004B71 RID: 19313 RVA: 0x001FCC1B File Offset: 0x001FAE1B
+		public void ReplaceOne(string findText, string repaceText)
+		{
+			this.ooO__o0._o0..Add(findText, repaceText);
+		}
+
+		// Token: 0x06004B72 RID: 19314 RVA: 0x001FCC2C File Offset: 0x001FAE2C
+		public void ReplaceWithImage(object findText, string ImageFile, int Width, int Height)
+		{
+			try
+			{
+				WordReport.app.Selection.Start = this.o__o_oO_O_0.o.;
+				WordReport.app.Selection.End = this.o__o_oO_O_0.o.;
+				Find find = WordReport.app.Selection.Find;
+				find.ClearFormatting();
+				find.MatchCase = false;
+				find.MatchWildcards = false;
+				find.Forward = true;
+				for (;;)
+				{
+					Find find2 = find;
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object obj = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find2.Execute(ref findText, ref objectValue, ref obj, ref obj2, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12))
+					{
+						break;
+					}
+					ImageFile = O0_0_O__.oo_0._0.(ImageFile);
+					if (OO_00oOO.FileSys.FileExists(ImageFile))
+					{
+						if (Operators.CompareString(Path.GetExtension(ImageFile), ".ico", true) == 0)
+						{
+							Image image = OO_00oOO.GetImage(ImageFile);
+							if (image == null)
+							{
+								break;
+							}
+							ImageFile += ".png";
+							image.Save(ImageFile, ImageFormat.Png);
+						}
+						InlineShapes inlineShapes = WordReport.app.Selection.InlineShapes;
+						string fileName = ImageFile;
+						obj2 = false;
+						obj = true;
+						objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+						InlineShape inlineShape = inlineShapes.AddPicture(fileName, ref obj2, ref obj, ref objectValue);
+						if (Width == -1 && Height > 0)
+						{
+							Image image2 = OO_00oOO.GetImage(ImageFile);
+							Width = (int)Math.Round((double)(Height * image2.Size.Width) / (double)image2.Size.Height);
+						}
+						else if (Height == -1 && Width > 0)
+						{
+							Image image3 = OO_00oOO.GetImage(ImageFile);
+							Height = (int)Math.Round((double)(Width * image3.Size.Height) / (double)image3.Size.Width);
+						}
+						inlineShape.Width = (float)Width;
+						inlineShape.Height = (float)Height;
+					}
+				}
+			}
+			catch (Exception a_)
+			{
+				O0_0_O__.o0OOo__._o.(a_, "");
+			}
+		}
+
+		// Token: 0x06004B73 RID: 19315 RVA: 0x001FCEB4 File Offset: 0x001FB0B4
+		private void <<EMPTY_NAME>>()
+		{
+			int num;
+			int num4;
+			object obj4;
+			try
+			{
+				IL_00:
+				ProjectData.ClearProjectError();
+				num = 1;
+				IL_07:
+				int num2 = 2;
+				if (WordReport.app.StartupPath.IndexOf("wps", StringComparison.OrdinalIgnoreCase) <= 0)
+				{
+					goto IL_3B;
+				}
+				IL_21:
+				num2 = 3;
+				MessageBox.Show("Word报表和WPS不兼容，请参考帮助文档进行设置!", "提示", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				goto IL_D10;
+				IL_3B:
+				num2 = 5;
+				this.ooO__o0._o0..Clear();
+				IL_48:
+				num2 = 6;
+				object obj = WdMovementType.wdMove;
+				IL_51:
+				num2 = 7;
+				Selection selection = WordReport.app.Selection;
+				object obj2 = WdUnits.wdStory;
+				selection.HomeKey(ref obj2, ref obj);
+				IL_6F:
+				num2 = 8;
+				Find find = WordReport.app.Selection.Find;
+				IL_82:
+				num2 = 9;
+				find.ClearFormatting();
+				IL_8C:
+				num2 = 10;
+				find.MatchCase = false;
+				IL_97:
+				num2 = 11;
+				find.Forward = true;
+				IL_A2:
+				num2 = 12;
+				find.MatchWildcards = true;
+				object obj3;
+				for (;;)
+				{
+					IL_125:
+					num2 = 14;
+					Find find2 = find;
+					obj2 = "\\^60[!> \u3000]*[!< \u3000]\\^62";
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find2.Execute(ref obj2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref obj3))
+					{
+						break;
+					}
+					IL_AF:
+					num2 = 15;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_CE:
+						num2 = 16;
+						string text = WordReport.app.Selection.Text;
+						IL_E2:
+						num2 = 17;
+						text = text.Substring(text.IndexOf("<"));
+						IL_FA:
+						num2 = 18;
+						text = text.Substring(0, text.LastIndexOf(">") + 1);
+						IL_115:
+						num2 = 19;
+						this.ooO__o0._o0..Add(text);
+					}
+				}
+				IL_201:
+				num2 = 21;
+				Selection selection2 = WordReport.app.Selection;
+				obj3 = WdUnits.wdStory;
+				selection2.HomeKey(ref obj3, ref obj);
+				for (;;)
+				{
+					IL_25E:
+					num2 = 23;
+					Find find3 = find;
+					obj3 = "\\[<*>\\]";
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find3.Execute(ref obj3, ref objectValue13, ref objectValue12, ref objectValue11, ref objectValue10, ref objectValue9, ref objectValue8, ref objectValue7, ref objectValue6, ref objectValue5, ref objectValue4, ref objectValue3, ref objectValue2, ref objectValue, ref obj2))
+					{
+						break;
+					}
+					IL_222:
+					num2 = 24;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_241:
+						num2 = 25;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_33A:
+				num2 = 27;
+				Selection selection3 = WordReport.app.Selection;
+				obj2 = WdUnits.wdStory;
+				selection3.HomeKey(ref obj2, ref obj);
+				for (;;)
+				{
+					IL_397:
+					num2 = 29;
+					Find find4 = find;
+					obj2 = "\\[\\^38<*\\,*\\,*>\\]";
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find4.Execute(ref obj2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref obj3))
+					{
+						break;
+					}
+					IL_35B:
+					num2 = 30;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_37A:
+						num2 = 31;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_473:
+				num2 = 33;
+				Selection selection4 = WordReport.app.Selection;
+				obj3 = WdUnits.wdStory;
+				selection4.HomeKey(ref obj3, ref obj);
+				for (;;)
+				{
+					IL_4D0:
+					num2 = 35;
+					Find find5 = find;
+					obj3 = "\\[\\^38\\^38<*\\,*\\,*>\\]";
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find5.Execute(ref obj3, ref objectValue13, ref objectValue12, ref objectValue11, ref objectValue10, ref objectValue9, ref objectValue8, ref objectValue7, ref objectValue6, ref objectValue5, ref objectValue4, ref objectValue3, ref objectValue2, ref objectValue, ref obj2))
+					{
+						break;
+					}
+					IL_494:
+					num2 = 36;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_4B3:
+						num2 = 37;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_5AC:
+				num2 = 39;
+				Selection selection5 = WordReport.app.Selection;
+				obj2 = WdUnits.wdStory;
+				selection5.HomeKey(ref obj2, ref obj);
+				for (;;)
+				{
+					IL_609:
+					num2 = 41;
+					Find find6 = find;
+					obj2 = "\\[\\^64<*\\,*\\,*>\\]";
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find6.Execute(ref obj2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref obj3))
+					{
+						break;
+					}
+					IL_5CD:
+					num2 = 42;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_5EC:
+						num2 = 43;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_6E5:
+				num2 = 45;
+				Selection selection6 = WordReport.app.Selection;
+				obj3 = WdUnits.wdStory;
+				selection6.HomeKey(ref obj3, ref obj);
+				for (;;)
+				{
+					IL_742:
+					num2 = 47;
+					Find find7 = find;
+					obj3 = "\\[\\^64<*\\,*>\\]";
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find7.Execute(ref obj3, ref objectValue13, ref objectValue12, ref objectValue11, ref objectValue10, ref objectValue9, ref objectValue8, ref objectValue7, ref objectValue6, ref objectValue5, ref objectValue4, ref objectValue3, ref objectValue2, ref objectValue, ref obj2))
+					{
+						break;
+					}
+					IL_706:
+					num2 = 48;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_725:
+						num2 = 49;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_81E:
+				num2 = 51;
+				Selection selection7 = WordReport.app.Selection;
+				obj2 = WdUnits.wdStory;
+				selection7.HomeKey(ref obj2, ref obj);
+				for (;;)
+				{
+					IL_87B:
+					num2 = 53;
+					Find find8 = find;
+					obj2 = "\\[\\^64^38<*\\,*\\,*\\,*\\,*>\\]";
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find8.Execute(ref obj2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref obj3))
+					{
+						break;
+					}
+					IL_83F:
+					num2 = 54;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_85E:
+						num2 = 55;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_957:
+				num2 = 57;
+				Selection selection8 = WordReport.app.Selection;
+				obj3 = WdUnits.wdStory;
+				selection8.HomeKey(ref obj3, ref obj);
+				for (;;)
+				{
+					IL_9B4:
+					num2 = 59;
+					Find find9 = find;
+					obj3 = "\\[\\^64^38<*\\,*\\,*\\,*>\\]";
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find9.Execute(ref obj3, ref objectValue13, ref objectValue12, ref objectValue11, ref objectValue10, ref objectValue9, ref objectValue8, ref objectValue7, ref objectValue6, ref objectValue5, ref objectValue4, ref objectValue3, ref objectValue2, ref objectValue, ref obj2))
+					{
+						break;
+					}
+					IL_978:
+					num2 = 60;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_997:
+						num2 = 61;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_A90:
+				num2 = 63;
+				Selection selection9 = WordReport.app.Selection;
+				obj2 = WdUnits.wdStory;
+				selection9.HomeKey(ref obj2, ref obj);
+				for (;;)
+				{
+					IL_AED:
+					num2 = 65;
+					Find find10 = find;
+					obj2 = "\\[\\^37<*\\,*\\^40*\\^41\\]";
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find10.Execute(ref obj2, ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref obj3))
+					{
+						break;
+					}
+					IL_AB1:
+					num2 = 66;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_AD0:
+						num2 = 67;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_BC9:
+				num2 = 69;
+				find.MatchWildcards = false;
+				IL_BD4:
+				num2 = 70;
+				Selection selection10 = WordReport.app.Selection;
+				obj3 = WdUnits.wdStory;
+				selection10.HomeKey(ref obj3, ref obj);
+				for (;;)
+				{
+					IL_C31:
+					num2 = 72;
+					Find find11 = find;
+					obj3 = "<Index>";
+					object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+					obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+					if (!find11.Execute(ref obj3, ref objectValue13, ref objectValue12, ref objectValue11, ref objectValue10, ref objectValue9, ref objectValue8, ref objectValue7, ref objectValue6, ref objectValue5, ref objectValue4, ref objectValue3, ref objectValue2, ref objectValue, ref obj2))
+					{
+						break;
+					}
+					IL_BF5:
+					num2 = 73;
+					if (!this.ooO__o0._o0..Contains(WordReport.app.Selection.Text))
+					{
+						IL_C14:
+						num2 = 74;
+						this.ooO__o0._o0..Add(WordReport.app.Selection.Text);
+					}
+				}
+				IL_D0D:
+				find = null;
+				IL_D10:
+				goto IL_E96;
+				IL_D15:
+				int num3 = num4 + 1;
+				num4 = 0;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num3);
+				IL_E57:
+				goto IL_E8B;
+				IL_E59:
+				num4 = num2;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num);
+				IL_E69:;
+			}
+			catch when (endfilter(obj4 is Exception & num != 0 & num4 == 0))
+			{
+				Exception ex = (Exception)obj5;
+				goto IL_E59;
+			}
+			IL_E8B:
+			throw ProjectData.CreateProjectError(-2146828237);
+			IL_E96:
+			if (num4 != 0)
+			{
+				ProjectData.ClearProjectError();
+			}
+		}
+
+		// Token: 0x06004B74 RID: 19316 RVA: 0x001FDD7C File Offset: 0x001FBF7C
+		public void Build()
+		{
+			if (this.ooO__o0._o0.)
+			{
+				this.O00_.0.();
+				this.ooO__o0._o0. = false;
+			}
+			if (this.ooO__o0._o0. != null && this.ooO__o0._o0..Tables.Count > 0)
+			{
+				try
+				{
+					foreach (object obj in this.ooO__o0._o0..Tables[0].Rows)
+					{
+						DataRow a_ = (DataRow)obj;
+						this.BuildOne(new DataRow(a_));
+					}
+					return;
+				}
+				finally
+				{
+					IEnumerator enumerator;
+					if (enumerator is IDisposable)
+					{
+						(enumerator as IDisposable).Dispose();
+					}
+				}
+			}
+			this.o.Ooooo0_0_. = 0;
+			int num = this.ooO__o0._o0..TopPosition;
+			int num2 = this.ooO__o0._o0..BottomPosition;
+			for (int i = num; i <= num2; i++)
+			{
+				DataRow dataRow = this.ooO__o0._o0..Rows[i].DataRow;
+				this.BuildOne(dataRow);
+			}
+		}
+
+		// Token: 0x06004B75 RID: 19317 RVA: 0x001FDE68 File Offset: 0x001FC068
+		public void BuildOne(Row r)
+		{
+			this.BuildOne(r.DataRow);
+		}
+
+		// Token: 0x06004B76 RID: 19318 RVA: 0x001FDE78 File Offset: 0x001FC078
+		public void BuildOne(DataRow dr)
+		{
+			int num;
+			int num9;
+			object obj6;
+			try
+			{
+				IL_00:
+				ProjectData.ClearProjectError();
+				num = 1;
+				IL_07:
+				int num2 = 2;
+				this.o____0oo._..Clear();
+				IL_14:
+				num2 = 3;
+				this.ooO__o0._o0..Clear();
+				IL_21:
+				num2 = 4;
+				this.o.Ooooo0_0_.++;
+				IL_31:
+				num2 = 5;
+				if (this.o____0oo._. <= 0)
+				{
+					goto IL_FB;
+				}
+				IL_3F:
+				num2 = 6;
+				object obj = WdMovementType.wdMove;
+				IL_48:
+				num2 = 7;
+				Selection selection = WordReport.app.Selection;
+				object obj2 = WdUnits.wdStory;
+				selection.EndKey(ref obj2, ref obj);
+				IL_66:
+				num2 = 8;
+				this.o__o_oO_O_0.o. = this.o____0oo._..Characters.Count;
+				IL_7E:
+				num2 = 9;
+				if (this.o____0oo._. != 1)
+				{
+					goto IL_9C;
+				}
+				IL_8A:
+				num2 = 10;
+				WordReport.app.Selection.TypeParagraph();
+				IL_9C:
+				num2 = 11;
+				if (this.RecordsOnEachPage <= 0 || this.o____0oo._. % this.RecordsOnEachPage != 0)
+				{
+					goto IL_D5;
+				}
+				IL_B7:
+				num2 = 12;
+				Selection selection2 = WordReport.app.Selection;
+				obj2 = WdBreakType.wdPageBreak;
+				selection2.InsertBreak(ref obj2);
+				goto IL_E7;
+				IL_D5:
+				num2 = 14;
+				WordReport.app.Selection.TypeParagraph();
+				IL_E7:
+				num2 = 15;
+				WordReport.app.Selection.Paste();
+				goto IL_144;
+				IL_FB:
+				num2 = 17;
+				this.O__0o._0__O_0O.();
+				IL_104:
+				num2 = 18;
+				_Document document = this.o____0oo._.;
+				obj2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+				object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+				Range range = document.Range(ref obj2, ref objectValue);
+				IL_130:
+				num2 = 19;
+				range.Select();
+				IL_13A:
+				num2 = 20;
+				range.Copy();
+				IL_144:
+				num2 = 21;
+				this.o____0oo._.++;
+				IL_155:
+				num2 = 22;
+				Dictionary<string, string>.KeyCollection.Enumerator enumerator = this.ooO__o0._o0..Keys.GetEnumerator();
+				while (enumerator.MoveNext())
+				{
+					string text = enumerator.Current;
+					IL_175:
+					num2 = 23;
+					this.Replace(text, this.ooO__o0._o0.[text]);
+					IL_18D:
+					num2 = 24;
+				}
+				IL_199:
+				num2 = 25;
+				((IDisposable)enumerator).Dispose();
+				IL_1A9:
+				num2 = 26;
+				List<string>.Enumerator enumerator2 = this.ooO__o0._o0..GetEnumerator();
+				while (enumerator2.MoveNext())
+				{
+					string text2 = enumerator2.Current;
+					IL_1C7:
+					num2 = 27;
+					string text3 = text2.Trim();
+					IL_1D3:
+					num2 = 28;
+					if (text3.StartsWith("[") && text3.EndsWith("]"))
+					{
+						IL_1F8:
+						num2 = 29;
+						text3 = text3.Trim().Trim(new char[]
+						{
+							'['
+						}).Trim(new char[]
+						{
+							']'
+						});
+						IL_224:
+						num2 = 30;
+						if (text3.StartsWith("&"))
+						{
+							IL_238:
+							num2 = 31;
+							bool flag = false;
+							IL_23E:
+							num2 = 32;
+							text3 = text3.Substring(1);
+							IL_24B:
+							num2 = 33;
+							if (text3.StartsWith("&"))
+							{
+								IL_25C:
+								num2 = 34;
+								flag = true;
+								IL_262:
+								num2 = 35;
+								text3 = text3.Substring(1);
+							}
+							IL_26F:
+							num2 = 36;
+							string[] array = text3.Split(new char[]
+							{
+								','
+							});
+							IL_286:
+							num2 = 37;
+							if (array.Length == 3 && Versioned.IsNumeric(array[1]) && Versioned.IsNumeric(array[2]))
+							{
+								IL_2AF:
+								num2 = 38;
+								if (flag)
+								{
+									IL_2B6:
+									num2 = 39;
+									this.ReplaceWithImage(text2, array[0], Conversions.ToInteger(array[1]), Conversions.ToInteger(array[2]));
+								}
+								else
+								{
+									IL_2DC:
+									num2 = 41;
+									int num3 = 0;
+									IL_2E2:
+									num2 = 42;
+									if (array[0].IndexOf("&") > 0)
+									{
+										IL_2F6:
+										num2 = 43;
+										int.TryParse(array[0].Substring(array[0].IndexOf("&") + 1), out num3);
+										IL_31A:
+										num2 = 44;
+										array[0] = array[0].Substring(0, array[0].IndexOf("&"));
+									}
+									IL_339:
+									num2 = 45;
+									string[] array2 = dr[array[0]].ToString().ToString().Split(new char[]
+									{
+										'\n',
+										'\r'
+									}, StringSplitOptions.RemoveEmptyEntries);
+									IL_368:
+									num2 = 46;
+									if (array2.Length > num3)
+									{
+										IL_373:
+										num2 = 47;
+										string remoteImageFile = ooO_o.GetRemoteImageFile(array2[num3], dr.DataTable.DataCols[array[0]]);
+										IL_396:
+										num2 = 48;
+										this.ReplaceWithImage(text2, remoteImageFile, Conversions.ToInteger(array[1]), Conversions.ToInteger(array[2]));
+									}
+									else
+									{
+										IL_3BA:
+										num2 = 50;
+										this.Replace(text2, "");
+									}
+								}
+							}
+						}
+						else
+						{
+							IL_3CF:
+							num2 = 52;
+							if (text3.StartsWith("@"))
+							{
+								IL_3E3:
+								num2 = 53;
+								text3 = text3.Substring(1);
+								IL_3F0:
+								num2 = 54;
+								string[] array3 = text3.Split(new char[]
+								{
+									','
+								});
+								IL_407:
+								num2 = 55;
+								if ((array3.Length == 3 && Versioned.IsNumeric(array3[2])) || (array3.Length == 5 && Versioned.IsNumeric(array3[2]) && Versioned.IsNumeric(array3[3]) && Versioned.IsNumeric(array3[4])))
+								{
+									IL_450:
+									num2 = 56;
+									array3[0] = array3[0].Trim();
+									IL_460:
+									num2 = 57;
+									array3[1] = array3[1].Trim();
+									IL_470:
+									num2 = 58;
+									bool flag2 = array3[0].StartsWith("&");
+									IL_483:
+									num2 = 59;
+									if (flag2)
+									{
+										IL_48A:
+										num2 = 60;
+										array3[0] = array3[0].Substring(1);
+									}
+									IL_49B:
+									num2 = 61;
+									if (!this.o____0oo._..ContainsKey(array3[0]))
+									{
+										IL_4B2:
+										num2 = 62;
+										IEnumerator enumerator3 = dr.BaseRow.Table.DataSet.Relations.GetEnumerator();
+										while (enumerator3.MoveNext())
+										{
+											object obj3 = enumerator3.Current;
+											DataRelation dataRelation = (DataRelation)obj3;
+											IL_4E1:
+											num2 = 63;
+											if (Operators.CompareString(dataRelation.ParentTable.TableName, this.ooO__o0._o0., true) == 0 && Operators.CompareString(dataRelation.ChildTable.TableName, array3[0], true) == 0)
+											{
+												IL_516:
+												num2 = 64;
+												this.o____0oo._..Add(array3[0], dr.BaseRow.GetChildRows(dataRelation));
+											}
+											IL_535:
+											num2 = 65;
+										}
+										IL_541:
+										num2 = 66;
+										if (enumerator3 is IDisposable)
+										{
+											(enumerator3 as IDisposable).Dispose();
+										}
+									}
+									IL_559:
+									num2 = 67;
+									int num4 = 0;
+									IL_55F:
+									num2 = 68;
+									if (array3[1].IndexOf("&") > 0)
+									{
+										IL_573:
+										num2 = 69;
+										int.TryParse(array3[1].Substring(array3[1].IndexOf("&") + 1), out num4);
+										IL_597:
+										num2 = 70;
+										array3[1] = array3[1].Substring(0, array3[1].IndexOf("&"));
+									}
+									IL_5B6:
+									num2 = 71;
+									if (this.o____0oo._..ContainsKey(array3[0]) && ((OO_00oOO.DataTables.Contains(array3[0]) && OO_00oOO.DataTables[array3[0]].DataCols.Contains(array3[1])) || (this.ooO__o0._o0. != null && this.ooO__o0._o0..Tables.Contains(array3[0]) && this.ooO__o0._o0..Tables[array3[0]].Columns.Contains(array3[1]))))
+									{
+										IL_646:
+										num2 = 72;
+										bool flag3;
+										if (OO_00oOO.DataTables.Contains(array3[0]) && OO_00oOO.DataTables[array3[0]].DataCols.Contains(array3[1]))
+										{
+											IL_677:
+											num2 = 73;
+											flag3 = false;
+										}
+										else
+										{
+											IL_67F:
+											num2 = 75;
+											flag3 = true;
+										}
+										IL_685:
+										num2 = 76;
+										if (this.o____0oo._.[array3[0]].Length < Conversions.ToInteger(array3[2]))
+										{
+											IL_6A4:
+											num2 = 77;
+											this.Replace(text2, "");
+										}
+										else
+										{
+											IL_6B9:
+											num2 = 79;
+											if (this.o____0oo._.[array3[0]][Conversions.ToInteger(array3[2]) - 1].IsNull(array3[1]))
+											{
+												IL_6E2:
+												num2 = 80;
+												this.Replace(text2, "");
+											}
+											else
+											{
+												IL_6F7:
+												num2 = 82;
+												if (array3.Length == 3)
+												{
+													IL_704:
+													num2 = 83;
+													if (Conversions.ToInteger(array3[2]) <= this.o____0oo._.[array3[0]].Length)
+													{
+														IL_726:
+														num2 = 84;
+														if (!flag3 && OO_00oOO.DataTables[array3[0]].DataCols[array3[1]].ExtendType == ExtendTypeEnum.TimeSpan)
+														{
+															IL_754:
+															num2 = 85;
+															double a_ = Conversion.Val(this.o____0oo._.[array3[0]][Conversions.ToInteger(array3[2]) - 1][array3[1]].ToString());
+															IL_787:
+															num2 = 86;
+															string repaceText = "";
+															IL_791:
+															num2 = 87;
+															O00O0_oo_.Ooo_Oo.O0ooO.(a_, ref repaceText);
+															IL_79E:
+															num2 = 88;
+															this.Replace(text2, repaceText);
+														}
+														else
+														{
+															IL_7B0:
+															num2 = 90;
+															this.Replace(text2, this.o____0oo._.[array3[0]][Conversions.ToInteger(array3[2]) - 1][array3[1]].ToString());
+														}
+													}
+													else
+													{
+														IL_7E9:
+														num2 = 92;
+														this.Replace(text2, "");
+													}
+												}
+												else
+												{
+													IL_7FE:
+													num2 = 94;
+													if (flag2 && array3.Length == 5)
+													{
+														IL_812:
+														num2 = 95;
+														if (Conversions.ToInteger(array3[2]) <= this.o____0oo._.[array3[0]].Length)
+														{
+															IL_834:
+															num2 = 96;
+															string[] array4 = this.o____0oo._.[array3[0]][Conversions.ToInteger(array3[2]) - 1][array3[1]].ToString().Split(new char[]
+															{
+																'\n',
+																'\r'
+															}, StringSplitOptions.RemoveEmptyEntries);
+															IL_878:
+															num2 = 97;
+															if (array4.Length > num4)
+															{
+																IL_883:
+																num2 = 98;
+																string imageFile;
+																if (!flag3)
+																{
+																	IL_88A:
+																	num2 = 99;
+																	imageFile = ooO_o.GetRemoteImageFile(array4[num4], OO_00oOO.DataTables[array3[0]].DataCols[array3[1]]);
+																}
+																else
+																{
+																	IL_8B7:
+																	num2 = 101;
+																	imageFile = array4[num4];
+																}
+																IL_8C1:
+																num2 = 102;
+																this.ReplaceWithImage(text2, imageFile, Conversions.ToInteger(array3[3]), Conversions.ToInteger(array3[4]));
+															}
+															else
+															{
+																IL_8E5:
+																num2 = 104;
+																this.Replace(text2, "");
+															}
+														}
+														else
+														{
+															IL_8FA:
+															num2 = 106;
+															this.Replace(text2, "");
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+								else
+								{
+									IL_90F:
+									num2 = 108;
+									if (array3.Length == 2 || (array3.Length == 4 && Versioned.IsNumeric(array3[2]) && Versioned.IsNumeric(array3[3])))
+									{
+										IL_93F:
+										num2 = 109;
+										array3[0] = array3[0].Trim();
+										IL_94F:
+										num2 = 110;
+										array3[1] = array3[1].Trim();
+										IL_95F:
+										num2 = 111;
+										bool flag4 = array3[0].StartsWith("&");
+										IL_972:
+										num2 = 112;
+										if (flag4)
+										{
+											IL_979:
+											num2 = 113;
+											array3[0] = array3[0].Substring(1);
+										}
+										IL_98A:
+										num2 = 114;
+										if (!this.ooO__o0._o0..ContainsKey(array3[0]))
+										{
+											IL_9A1:
+											num2 = 115;
+											IEnumerator enumerator4 = dr.BaseRow.Table.DataSet.Relations.GetEnumerator();
+											while (enumerator4.MoveNext())
+											{
+												object obj4 = enumerator4.Current;
+												DataRelation dataRelation2 = (DataRelation)obj4;
+												IL_9D0:
+												num2 = 116;
+												if (Operators.CompareString(dataRelation2.ParentTable.TableName, array3[0], true) == 0 && Operators.CompareString(dataRelation2.ChildTable.TableName, this.ooO__o0._o0., true) == 0)
+												{
+													IL_A05:
+													num2 = 117;
+													this.ooO__o0._o0..Add(array3[0], dr.BaseRow.GetParentRow(dataRelation2));
+												}
+												IL_A24:
+												num2 = 118;
+											}
+											IL_A30:
+											num2 = 119;
+											if (enumerator4 is IDisposable)
+											{
+												(enumerator4 as IDisposable).Dispose();
+											}
+										}
+										IL_A48:
+										num2 = 120;
+										int num5 = 0;
+										IL_A4E:
+										num2 = 121;
+										if (array3[1].IndexOf("&") > 0)
+										{
+											IL_A62:
+											num2 = 122;
+											int.TryParse(array3[1].Substring(array3[1].IndexOf("&") + 1), out num5);
+											IL_A86:
+											num2 = 123;
+											array3[1] = array3[1].Substring(0, array3[1].IndexOf("&"));
+										}
+										IL_AA5:
+										num2 = 124;
+										if (this.ooO__o0._o0..ContainsKey(array3[0]) && ((OO_00oOO.DataTables.Contains(array3[0]) && OO_00oOO.DataTables[array3[0]].DataCols.Contains(array3[1])) || (this.ooO__o0._o0. != null && this.ooO__o0._o0..Tables.Contains(array3[0]) && this.ooO__o0._o0..Tables[array3[0]].Columns.Contains(array3[1]))))
+										{
+											IL_B35:
+											num2 = 125;
+											bool flag5;
+											if (OO_00oOO.DataTables.Contains(array3[0]) && OO_00oOO.DataTables[array3[0]].DataCols.Contains(array3[1]))
+											{
+												IL_B66:
+												num2 = 126;
+												flag5 = false;
+											}
+											else
+											{
+												IL_B6E:
+												num2 = 128;
+												flag5 = true;
+											}
+											IL_B77:
+											num2 = 129;
+											DataRow dataRow = this.ooO__o0._o0.[array3[0]];
+											IL_B8E:
+											num2 = 130;
+											if (dataRow != null)
+											{
+												IL_B9B:
+												num2 = 131;
+												if (dataRow.IsNull(array3[1]))
+												{
+													IL_BAE:
+													num2 = 132;
+													this.Replace(text2, "");
+												}
+												else
+												{
+													IL_BC6:
+													num2 = 134;
+													if (array3.Length == 2)
+													{
+														IL_BD6:
+														num2 = 135;
+														if (!flag5 && OO_00oOO.DataTables[array3[0]].DataCols[array3[1]].ExtendType == ExtendTypeEnum.TimeSpan)
+														{
+															IL_C04:
+															num2 = 136;
+															double a_2 = Conversion.Val(dataRow[array3[1]].ToString());
+															IL_C21:
+															num2 = 137;
+															string repaceText2 = "";
+															IL_C2E:
+															num2 = 138;
+															O00O0_oo_.Ooo_Oo.O0ooO.(a_2, ref repaceText2);
+															IL_C3E:
+															num2 = 139;
+															this.Replace(text2, repaceText2);
+														}
+														else
+														{
+															IL_C53:
+															num2 = 141;
+															this.Replace(text2, dataRow[array3[1]].ToString());
+														}
+													}
+													else
+													{
+														IL_C76:
+														num2 = 143;
+														if (flag4 && array3.Length == 4)
+														{
+															IL_C8D:
+															num2 = 144;
+															string[] array5 = dataRow[array3[1]].ToString().ToString().Split(new char[]
+															{
+																'\n',
+																'\r'
+															}, StringSplitOptions.RemoveEmptyEntries);
+															IL_CC0:
+															num2 = 145;
+															if (array5.Length > num5)
+															{
+																IL_CCE:
+																num2 = 146;
+																string imageFile2;
+																if (!flag5)
+																{
+																	IL_CD8:
+																	num2 = 147;
+																	ooO_o.GetRemoteImageFile(array5[num5], OO_00oOO.DataTables[array3[0]].DataCols[array3[1]]);
+																}
+																else
+																{
+																	IL_D07:
+																	num2 = 149;
+																	imageFile2 = array5[num5];
+																}
+																IL_D14:
+																num2 = 150;
+																this.ReplaceWithImage(text2, imageFile2, Conversions.ToInteger(array3[2]), Conversions.ToInteger(array3[3]));
+															}
+															else
+															{
+																IL_D3B:
+																num2 = 152;
+																this.Replace(text2, "");
+															}
+														}
+													}
+												}
+											}
+											else
+											{
+												IL_D53:
+												num2 = 154;
+												this.Replace(text2, "");
+											}
+										}
+									}
+								}
+							}
+							else
+							{
+								IL_D6B:
+								num2 = 156;
+								if (text3.StartsWith("%"))
+								{
+									IL_D82:
+									num2 = 157;
+									text3 = text3.Substring(1);
+									IL_D92:
+									num2 = 158;
+									string[] array6 = text3.Split(new char[]
+									{
+										','
+									});
+									IL_DAC:
+									num2 = 159;
+									if (array6.Length == 2)
+									{
+										IL_DBC:
+										num2 = 160;
+										array6[0] = array6[0].Trim();
+										IL_DCF:
+										num2 = 161;
+										array6[1] = array6[1].Trim();
+										IL_DE2:
+										num2 = 162;
+										IEnumerator enumerator5 = dr.BaseRow.Table.DataSet.Relations.GetEnumerator();
+										while (enumerator5.MoveNext())
+										{
+											object obj5 = enumerator5.Current;
+											DataRelation dataRelation3 = (DataRelation)obj5;
+											IL_E17:
+											num2 = 163;
+											if (Operators.CompareString(dataRelation3.ParentTable.TableName, this.ooO__o0._o0., true) == 0 && Operators.CompareString(dataRelation3.ChildTable.TableName, array6[0], true) == 0)
+											{
+												IL_E55:
+												num2 = 164;
+												string filter = OooOOoOOo.oOooo_.OO_0o0.(dr.BaseRow, array6[0]);
+												IL_E6C:
+												num2 = 165;
+												if (array6[1].StartsWith(":"))
+												{
+													IL_E82:
+													num2 = 166;
+													array6[1] = array6[1].Substring(1);
+													IL_E96:
+													num2 = 167;
+													double a_3 = Conversion.Val(RuntimeHelpers.GetObjectValue(dataRelation3.ChildTable.Compute(array6[1], filter)));
+													IL_EBA:
+													num2 = 168;
+													string repaceText3 = "";
+													IL_EC7:
+													num2 = 169;
+													O00O0_oo_.Ooo_Oo.O0ooO.(a_3, ref repaceText3);
+													IL_ED7:
+													num2 = 170;
+													this.Replace(text2, repaceText3);
+												}
+												else
+												{
+													IL_EE9:
+													num2 = 172;
+													this.Replace(text2, dataRelation3.ChildTable.Compute(array6[1], filter).ToString());
+												}
+											}
+											IL_F0E:
+											num2 = 173;
+										}
+										IL_F20:
+										num2 = 174;
+										if (enumerator5 is IDisposable)
+										{
+											(enumerator5 as IDisposable).Dispose();
+										}
+									}
+								}
+								else
+								{
+									IL_F43:
+									num2 = 176;
+									if (dr.DataTable.DataCols.Contains(text3))
+									{
+										IL_F60:
+										num2 = 177;
+										if (dr.DataTable.DataCols[text3].IsDate)
+										{
+											IL_F82:
+											num2 = 178;
+											if (dr.get_IsNull(text3))
+											{
+												IL_F92:
+												num2 = 179;
+												text3 = "";
+											}
+											else
+											{
+												IL_FA4:
+												num2 = 181;
+												DateTime dateTime = Conversions.ToDate(dr[text3]);
+												IL_FB9:
+												num2 = 182;
+												if (DateTime.Compare(dateTime.Date, dateTime) == 0)
+												{
+													IL_FCF:
+													num2 = 183;
+													text3 = Strings.Format(dateTime, "yyyy-MM-dd");
+												}
+												else
+												{
+													IL_FED:
+													num2 = 185;
+													text3 = Strings.Format(dateTime, "yyyy-MM-dd HH:mm:ss");
+												}
+											}
+										}
+										else
+										{
+											IL_100B:
+											num2 = 187;
+											if (dr.DataTable.DataCols[text3].ExtendType == ExtendTypeEnum.TimeSpan)
+											{
+												IL_102B:
+												num2 = 188;
+												if (dr.get_IsNull(text3))
+												{
+													IL_103B:
+													num2 = 189;
+													text3 = "";
+												}
+												else
+												{
+													IL_104A:
+													num2 = 191;
+													double a_4 = Conversion.Val(RuntimeHelpers.GetObjectValue(dr[text3]));
+													IL_1064:
+													num2 = 192;
+													O00O0_oo_.Ooo_Oo.O0ooO.(a_4, ref text3);
+												}
+											}
+											else
+											{
+												IL_1076:
+												num2 = 194;
+												if (dr.get_IsNull(text3))
+												{
+													IL_1086:
+													num2 = 195;
+													text3 = "";
+												}
+												else
+												{
+													IL_1095:
+													num2 = 197;
+													text3 = dr[text3].ToString();
+												}
+											}
+										}
+										IL_10AA:
+										num2 = 198;
+										this.Replace(text2, text3);
+									}
+								}
+							}
+						}
+					}
+					else
+					{
+						IL_10BF:
+						num2 = 200;
+						if (text3.StartsWith("<") && text3.EndsWith(">"))
+						{
+							IL_10E7:
+							num2 = 201;
+							if (Operators.CompareString(text3, "<index>", true) != 0)
+							{
+								IL_1114:
+								num2 = 204;
+								text3 = text3.Trim().Trim(new char[]
+								{
+									'<'
+								}).Trim(new char[]
+								{
+									'>'
+								});
+								IL_1143:
+								num2 = 205;
+								bool flag6 = false;
+								IL_114C:
+								num2 = 206;
+								int num6 = text3.IndexOf("[");
+								for (;;)
+								{
+									IL_12B6:
+									num2 = 208;
+									if (num6 < 0)
+									{
+										break;
+									}
+									IL_1165:
+									num2 = 209;
+									int num7 = text3.IndexOf("]", num6);
+									IL_117B:
+									num2 = 210;
+									if (num7 <= 0)
+									{
+										break;
+									}
+									IL_1189:
+									num2 = 211;
+									string text4 = text3.Substring(num6, num7 - num6 + 1);
+									IL_11A1:
+									num2 = 212;
+									object objectValue2 = RuntimeHelpers.GetObjectValue(this.O00_.0.(text4, dr));
+									IL_11B7:
+									num2 = 213;
+									if (!(objectValue2 is string) || Operators.CompareString(objectValue2.ToString(), text4, true) != 0)
+									{
+										IL_11DA:
+										num2 = 215;
+										if (objectValue2 is string && Operators.CompareString(objectValue2.ToString(), "Error$$bnf", true) == 0)
+										{
+											goto IL_11FD;
+										}
+										IL_120B:
+										num2 = 219;
+										if (objectValue2 is string)
+										{
+											IL_121A:
+											num2 = 220;
+											text3 = text3.Replace(text4, "\"" + objectValue2.ToString() + "\"");
+										}
+										else
+										{
+											IL_1243:
+											num2 = 222;
+											if (objectValue2 is DateTime)
+											{
+												IL_1252:
+												num2 = 223;
+												text3 = text3.Replace(text4, "#" + objectValue2.ToString() + "#");
+											}
+											else
+											{
+												IL_127B:
+												num2 = 225;
+												text3 = text3.Replace(text4, objectValue2.ToString());
+											}
+										}
+									}
+									IL_1293:
+									num2 = 226;
+									num6 = text3.IndexOf("[", num6 + objectValue2.ToString().Length);
+								}
+								IL_12C4:
+								num2 = 230;
+								if (flag6)
+								{
+									IL_12CE:
+									num2 = 231;
+									text3 = "";
+									goto IL_1329;
+								}
+								IL_12DD:
+								num2 = 233;
+								object objectValue3 = RuntimeHelpers.GetObjectValue(OO_00oOO.Eval2(text3.Replace("\\>", ">").Replace("\\<", "<"), dr));
+								IL_1310:
+								num2 = 234;
+								if (objectValue3 != null)
+								{
+									IL_131A:
+									num2 = 235;
+									text3 = objectValue3.ToString();
+									goto IL_1329;
+								}
+								goto IL_1329;
+								IL_11FD:
+								num2 = 216;
+								flag6 = true;
+								goto IL_12C4;
+							}
+							IL_10FC:
+							num2 = 202;
+							text3 = this.o.Ooooo0_0_..ToString();
+							IL_1329:
+							num2 = 236;
+							this.Replace(text2, text3);
+						}
+					}
+					IL_1339:
+					num2 = 237;
+				}
+				IL_134B:
+				num2 = 238;
+				((IDisposable)enumerator2).Dispose();
+				IL_135E:
+				num2 = 239;
+				this.ooO__o0._o0..Clear();
+				IL_136F:
+				goto IL_1781;
+				IL_1374:
+				int num8 = num9 + 1;
+				num9 = 0;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num8);
+				IL_1742:
+				goto IL_1776;
+				IL_1744:
+				num9 = num2;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num);
+				IL_1754:;
+			}
+			catch when (endfilter(obj6 is Exception & num != 0 & num9 == 0))
+			{
+				Exception ex = (Exception)obj7;
+				goto IL_1744;
+			}
+			IL_1776:
+			throw ProjectData.CreateProjectError(-2146828237);
+			IL_1781:
+			if (num9 != 0)
+			{
+				ProjectData.ClearProjectError();
+			}
+		}
+
+		// Token: 0x06004B77 RID: 19319 RVA: 0x001FF62C File Offset: 0x001FD82C
+		private object <<EMPTY_NAME>>(string A_0, DataRow A_1)
+		{
+			int num;
+			object result;
+			int num6;
+			object obj4;
+			try
+			{
+				IL_00:
+				ProjectData.ClearProjectError();
+				num = 1;
+				IL_07:
+				int num2 = 2;
+				string text = A_0.Trim();
+				IL_11:
+				num2 = 3;
+				text = text.Trim().Trim(new char[]
+				{
+					'['
+				}).Trim(new char[]
+				{
+					']'
+				});
+				IL_3C:
+				num2 = 4;
+				if (!text.StartsWith("@"))
+				{
+					goto IL_4F9;
+				}
+				IL_4F:
+				num2 = 5;
+				text = text.Substring(1);
+				IL_5B:
+				num2 = 6;
+				string[] array = text.Split(new char[]
+				{
+					','
+				});
+				IL_71:
+				num2 = 7;
+				if (array.Length != 3 || !Versioned.IsNumeric(array[2]))
+				{
+					goto IL_2F3;
+				}
+				IL_8B:
+				num2 = 8;
+				array[0] = array[0].Trim();
+				IL_9A:
+				num2 = 9;
+				array[1] = array[1].Trim();
+				IL_AA:
+				num2 = 10;
+				bool flag = array[0].StartsWith("&");
+				IL_BD:
+				num2 = 11;
+				if (!flag)
+				{
+					goto IL_D5;
+				}
+				IL_C4:
+				num2 = 12;
+				array[0] = array[0].Substring(1);
+				IL_D5:
+				num2 = 13;
+				if (this.o____0oo._..ContainsKey(array[0]))
+				{
+					goto IL_193;
+				}
+				IL_EC:
+				num2 = 14;
+				IEnumerator enumerator = A_1.BaseRow.Table.DataSet.Relations.GetEnumerator();
+				while (enumerator.MoveNext())
+				{
+					object obj = enumerator.Current;
+					DataRelation dataRelation = (DataRelation)obj;
+					IL_11B:
+					num2 = 15;
+					if (Operators.CompareString(dataRelation.ParentTable.TableName, this.ooO__o0._o0., true) == 0 && Operators.CompareString(dataRelation.ChildTable.TableName, array[0], true) == 0)
+					{
+						IL_150:
+						num2 = 16;
+						this.o____0oo._..Add(array[0], A_1.BaseRow.GetChildRows(dataRelation));
+					}
+					IL_16F:
+					num2 = 17;
+				}
+				IL_17B:
+				num2 = 18;
+				if (enumerator is IDisposable)
+				{
+					(enumerator as IDisposable).Dispose();
+				}
+				IL_193:
+				num2 = 19;
+				int num3 = 0;
+				IL_199:
+				num2 = 20;
+				if (array[1].IndexOf("&") <= 0)
+				{
+					goto IL_1F0;
+				}
+				IL_1AD:
+				num2 = 21;
+				int.TryParse(array[1].Substring(array[1].IndexOf("&") + 1), out num3);
+				IL_1D1:
+				num2 = 22;
+				array[1] = array[1].Substring(0, array[1].IndexOf("&"));
+				IL_1F0:
+				num2 = 23;
+				if (!this.o____0oo._..ContainsKey(array[0]) || !OO_00oOO.DataTables[array[0]].DataCols.Contains(array[1]))
+				{
+					goto IL_61D;
+				}
+				IL_228:
+				num2 = 24;
+				if (this.o____0oo._.[array[0]].Length >= Conversions.ToInteger(array[2]))
+				{
+					goto IL_255;
+				}
+				IL_247:
+				num2 = 25;
+				result = "Error$$bnf";
+				goto IL_622;
+				IL_255:
+				num2 = 27;
+				if (!this.o____0oo._.[array[0]][Conversions.ToInteger(array[2]) - 1].IsNull(array[1]))
+				{
+					goto IL_28C;
+				}
+				IL_27E:
+				num2 = 28;
+				result = "Error$$bnf";
+				goto IL_622;
+				IL_28C:
+				num2 = 30;
+				if (array.Length != 3)
+				{
+					goto IL_61D;
+				}
+				IL_299:
+				num2 = 31;
+				if (Conversions.ToInteger(array[2]) > this.o____0oo._.[array[0]].Length)
+				{
+					goto IL_2E5;
+				}
+				IL_2B8:
+				num2 = 32;
+				result = this.o____0oo._.[array[0]][Conversions.ToInteger(array[2]) - 1][array[1]];
+				goto IL_622;
+				IL_2E5:
+				num2 = 34;
+				result = "Error$$bnf";
+				goto IL_622;
+				IL_2F3:
+				num2 = 36;
+				if (array.Length != 2)
+				{
+					goto IL_61D;
+				}
+				IL_300:
+				num2 = 37;
+				array[0] = array[0].Trim();
+				IL_310:
+				num2 = 38;
+				array[1] = array[1].Trim();
+				IL_320:
+				num2 = 39;
+				bool flag2 = array[0].StartsWith("&");
+				IL_333:
+				num2 = 40;
+				if (!flag2)
+				{
+					goto IL_34B;
+				}
+				IL_33A:
+				num2 = 41;
+				array[0] = array[0].Substring(1);
+				IL_34B:
+				num2 = 42;
+				if (this.ooO__o0._o0..ContainsKey(array[0]))
+				{
+					goto IL_409;
+				}
+				IL_362:
+				num2 = 43;
+				IEnumerator enumerator2 = A_1.BaseRow.Table.DataSet.Relations.GetEnumerator();
+				while (enumerator2.MoveNext())
+				{
+					object obj2 = enumerator2.Current;
+					DataRelation dataRelation2 = (DataRelation)obj2;
+					IL_391:
+					num2 = 44;
+					if (Operators.CompareString(dataRelation2.ParentTable.TableName, array[0], true) == 0 && Operators.CompareString(dataRelation2.ChildTable.TableName, this.ooO__o0._o0., true) == 0)
+					{
+						IL_3C6:
+						num2 = 45;
+						this.ooO__o0._o0..Add(array[0], A_1.BaseRow.GetParentRow(dataRelation2));
+					}
+					IL_3E5:
+					num2 = 46;
+				}
+				IL_3F1:
+				num2 = 47;
+				if (enumerator2 is IDisposable)
+				{
+					(enumerator2 as IDisposable).Dispose();
+				}
+				IL_409:
+				num2 = 48;
+				int num4 = 0;
+				IL_40F:
+				num2 = 49;
+				if (array[1].IndexOf("&") <= 0)
+				{
+					goto IL_466;
+				}
+				IL_423:
+				num2 = 50;
+				int.TryParse(array[1].Substring(array[1].IndexOf("&") + 1), out num4);
+				IL_447:
+				num2 = 51;
+				array[1] = array[1].Substring(0, array[1].IndexOf("&"));
+				IL_466:
+				num2 = 52;
+				if (!this.ooO__o0._o0..ContainsKey(array[0]) || !OO_00oOO.DataTables[array[0]].DataCols.Contains(array[1]))
+				{
+					goto IL_61D;
+				}
+				IL_49E:
+				num2 = 53;
+				DataRow dataRow = this.ooO__o0._o0.[array[0]];
+				IL_4B2:
+				num2 = 54;
+				if (dataRow == null)
+				{
+					goto IL_4EB;
+				}
+				IL_4B9:
+				num2 = 55;
+				if (!dataRow.IsNull(array[1]))
+				{
+					goto IL_4D7;
+				}
+				IL_4C9:
+				num2 = 56;
+				result = "Error$$bnf";
+				goto IL_622;
+				IL_4D7:
+				num2 = 58;
+				result = dataRow[array[1]];
+				goto IL_622;
+				IL_4EB:
+				num2 = 60;
+				result = "Error$$bnf";
+				goto IL_622;
+				IL_4F9:
+				num2 = 62;
+				if (!text.StartsWith("%"))
+				{
+					goto IL_61D;
+				}
+				IL_50D:
+				num2 = 63;
+				text = text.Substring(1);
+				IL_51A:
+				num2 = 64;
+				string[] array2 = text.Split(new char[]
+				{
+					','
+				});
+				IL_531:
+				num2 = 65;
+				if (array2.Length != 2)
+				{
+					goto IL_612;
+				}
+				IL_53E:
+				num2 = 66;
+				array2[0] = array2[0].Trim();
+				IL_54E:
+				num2 = 67;
+				array2[1] = array2[1].Trim();
+				IL_55E:
+				num2 = 68;
+				IEnumerator enumerator3 = A_1.BaseRow.Table.DataSet.Relations.GetEnumerator();
+				while (enumerator3.MoveNext())
+				{
+					object obj3 = enumerator3.Current;
+					DataRelation dataRelation3 = (DataRelation)obj3;
+					IL_58D:
+					num2 = 69;
+					if (Operators.CompareString(dataRelation3.ParentTable.TableName, this.ooO__o0._o0., true) == 0 && Operators.CompareString(dataRelation3.ChildTable.TableName, array2[0], true) == 0)
+					{
+						IL_5C2:
+						num2 = 70;
+						string filter = OooOOoOOo.oOooo_.OO_0o0.(A_1.BaseRow, array2[0]);
+						IL_5D6:
+						num2 = 71;
+						result = dataRelation3.ChildTable.Compute(array2[1], filter);
+						goto IL_622;
+					}
+					IL_5EE:
+					num2 = 72;
+				}
+				IL_5FA:
+				num2 = 73;
+				if (enumerator3 is IDisposable)
+				{
+					(enumerator3 as IDisposable).Dispose();
+				}
+				IL_612:
+				num2 = 74;
+				result = "Error$$bnf";
+				goto IL_622;
+				IL_61D:
+				num2 = 75;
+				result = A_0;
+				IL_622:
+				goto IL_7A4;
+				IL_627:
+				int num5 = num6 + 1;
+				num6 = 0;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num5);
+				IL_765:
+				goto IL_799;
+				IL_767:
+				num6 = num2;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num);
+				IL_777:;
+			}
+			catch when (endfilter(obj4 is Exception & num != 0 & num6 == 0))
+			{
+				Exception ex = (Exception)obj5;
+				goto IL_767;
+			}
+			IL_799:
+			throw ProjectData.CreateProjectError(-2146828237);
+			IL_7A4:
+			if (num6 != 0)
+			{
+				ProjectData.ClearProjectError();
+			}
+			return result;
+		}
+
+		// Token: 0x06004B78 RID: 19320 RVA: 0x001FFE04 File Offset: 0x001FE004
+		public void Quit()
+		{
+			this.o____0oo._..Save();
+			Documents documents = WordReport.app.Documents;
+			object obj = 1;
+			_Document document = documents[ref obj];
+			object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			document.Close(ref objectValue, ref objectValue2, ref objectValue3);
+			_Application application = WordReport.app;
+			objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			application.Quit(ref objectValue3, ref objectValue2, ref objectValue);
+			this.o____0oo._. = null;
+			WordReport.app = null;
+			GC.Collect();
+			GC.Collect();
+			GC.Collect();
+			GC.Collect();
+		}
+
+		// Token: 0x06004B79 RID: 19321 RVA: 0x001FFEB4 File Offset: 0x001FE0B4
+		public void QuitWithoutSave()
+		{
+			Documents documents = WordReport.app.Documents;
+			object obj = 1;
+			_Document document = documents[ref obj];
+			object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			document.Close(ref objectValue, ref objectValue2, ref objectValue3);
+			_Application application = WordReport.app;
+			objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			application.Quit(ref objectValue3, ref objectValue2, ref objectValue);
+			this.o____0oo._. = null;
+			WordReport.app = null;
+			GC.Collect();
+			GC.Collect();
+			GC.Collect();
+			GC.Collect();
+		}
+
+		// Token: 0x06004B7A RID: 19322 RVA: 0x001FFF58 File Offset: 0x001FE158
+		public void Show()
+		{
+			object obj = WdMovementType.wdMove;
+			Selection selection = WordReport.app.Selection;
+			object obj2 = WdUnits.wdStory;
+			selection.HomeKey(ref obj2, ref obj);
+			this.o____0oo._..Save();
+			WordReport.app.Visible = true;
+			int num = OO_00oOO.FindAppWindow(OO_00oOO.FileSys.GetName(this.o____0oo._..FullName));
+			if (num > 0)
+			{
+				WordReport.SetForegroundWindow(num);
+				WordReport.SetActiveWindow(num);
+			}
+		}
+
+		// Token: 0x170010A8 RID: 4264
+		// (get) Token: 0x06004B7B RID: 19323 RVA: 0x001FFFCA File Offset: 0x001FE1CA
+		// (set) Token: 0x06004B7C RID: 19324 RVA: 0x001FFFD2 File Offset: 0x001FE1D2
+		public int RecordsOnEachPage
+		{
+			get
+			{
+				return this.o_0O._.;
+			}
+			set
+			{
+				this.o_0O._. = value;
+			}
+		}
+
+		// Token: 0x06004B7D RID: 19325 RVA: 0x001FFFDB File Offset: 0x001FE1DB
+		private static void <<EMPTY_NAME>>()
+		{
+			WordReport.app = null;
+		}
+
+		// Token: 0x06004B7E RID: 19326 RVA: 0x001FFFE4 File Offset: 0x001FE1E4
+		public void SaveToPDF(string fileName)
+		{
+			string parentPath = OO_00oOO.FileSys.GetParentPath(fileName);
+			if (!OO_00oOO.FileSys.DirectoryExists(parentPath))
+			{
+				OO_00oOO.FileSys.CreateDirectory(parentPath);
+			}
+			_Document document = this.o____0oo._.;
+			WdExportFormat exportFormat = WdExportFormat.wdExportFormatPDF;
+			bool openAfterExport = false;
+			WdExportOptimizeFor optimizeFor = WdExportOptimizeFor.wdExportOptimizeForPrint;
+			WdExportRange range = WdExportRange.wdExportAllDocument;
+			int from = 1;
+			int to = 1;
+			WdExportItem item = WdExportItem.wdExportDocumentContent;
+			bool includeDocProps = false;
+			bool keepIRM = true;
+			WdExportCreateBookmarks createBookmarks = WdExportCreateBookmarks.wdExportCreateNoBookmarks;
+			bool docStructureTags = true;
+			bool bitmapMissingFonts = true;
+			bool useISO19005_ = false;
+			object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			document.ExportAsFixedFormat(fileName, exportFormat, openAfterExport, optimizeFor, range, from, to, item, includeDocProps, keepIRM, createBookmarks, docStructureTags, bitmapMissingFonts, useISO19005_, ref objectValue);
+		}
+
+		// Token: 0x06004B7F RID: 19327 RVA: 0x00200040 File Offset: 0x001FE240
+		public void SaveToHTML(string fileName)
+		{
+			object obj = fileName;
+			string parentPath = OO_00oOO.FileSys.GetParentPath(fileName);
+			if (!OO_00oOO.FileSys.DirectoryExists(parentPath))
+			{
+				OO_00oOO.FileSys.CreateDirectory(parentPath);
+			}
+			_Document document = this.o____0oo._.;
+			object obj2 = WdSaveFormat.wdFormatHTML;
+			object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object obj3 = false;
+			object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue14 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			document.SaveAs2(ref obj, ref obj2, ref objectValue, ref objectValue2, ref obj3, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref objectValue14);
+		}
+
+		// Token: 0x06004B80 RID: 19328 RVA: 0x00200158 File Offset: 0x001FE358
+		public void SaveToMHT(string fileName)
+		{
+			object obj = fileName;
+			string parentPath = OO_00oOO.FileSys.GetParentPath(fileName);
+			if (!OO_00oOO.FileSys.DirectoryExists(parentPath))
+			{
+				OO_00oOO.FileSys.CreateDirectory(parentPath);
+			}
+			_Document document = this.o____0oo._.;
+			object obj2 = WdSaveFormat.wdFormatWebArchive;
+			object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object obj3 = false;
+			object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue14 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			document.SaveAs2(ref obj, ref obj2, ref objectValue, ref objectValue2, ref obj3, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref objectValue14);
+		}
+
+		// Token: 0x06004B81 RID: 19329 RVA: 0x00200270 File Offset: 0x001FE470
+		public void Print()
+		{
+			_Document document = this.o____0oo._.;
+			object objectValue = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue2 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue3 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue4 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue5 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue6 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue7 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue8 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue9 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue10 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue11 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue12 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue13 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue14 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue15 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue16 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue17 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			object objectValue18 = RuntimeHelpers.GetObjectValue(Missing.Value);
+			document.PrintOut(ref objectValue, ref objectValue2, ref objectValue3, ref objectValue4, ref objectValue5, ref objectValue6, ref objectValue7, ref objectValue8, ref objectValue9, ref objectValue10, ref objectValue11, ref objectValue12, ref objectValue13, ref objectValue14, ref objectValue15, ref objectValue16, ref objectValue17, ref objectValue18);
+		}
+
+		// Token: 0x06004B82 RID: 19330 RVA: 0x00200380 File Offset: 0x001FE580
+		public void Preview()
+		{
+			this.o____0oo._..PrintPreview();
+		}
+
+		// Token: 0x06004B83 RID: 19331 RVA: 0x00200390 File Offset: 0x001FE590
+		[o_00__("3310")]
+		public void AddDataTable(string TableName, string ConnectionName, string SelectString)
+		{
+			this.ooO__o0._o0. = true;
+			O__ o__ = new O__();
+			o__.O_o0_00oOoo.o. = ConnectionName;
+			o__.oo_0O0O_.0. = TableName;
+			o__.O0oO._. = SelectString;
+			this.o____0oo._..Add(o__);
+		}
+
+		// Token: 0x06004B84 RID: 19332 RVA: 0x002003CC File Offset: 0x001FE5CC
+		[o_00__("3310")]
+		public void AddDataTable(string TableName, Foxtable.DataTable DataTable)
+		{
+			if (DataTable.BaseTable.DataSet == null)
+			{
+				this.ooO__o0._o0. = true;
+				O__ o__ = new O__();
+				o__.oo_0O0O_.0. = TableName;
+				o__.oo_0O0O_.0. = DataTable;
+				this.o____0oo._..Add(o__);
+				return;
+			}
+			OO_00oOO.PopMessage("添加表失败，此表已属于某DataSet", "提示", PopiconEnum.Infomation, -1);
+		}
+
+		// Token: 0x06004B85 RID: 19333 RVA: 0x0020041F File Offset: 0x001FE61F
+		[o_00__("3310")]
+		public void AddRelation(string ParentTable, string ParentColumn, string ChildTable, string ChildColumn)
+		{
+			this.AddRelation(ParentTable, new string[]
+			{
+				ParentColumn
+			}, ChildTable, new string[]
+			{
+				ChildColumn
+			});
+		}
+
+		// Token: 0x06004B86 RID: 19334 RVA: 0x00200440 File Offset: 0x001FE640
+		[o_00__("3310")]
+		public void AddRelation(string ParentTable, string[] ParentColumns, string ChildTable, string[] ChildColumns)
+		{
+			this.ooO__o0._o0. = true;
+			O0_0_00O0o00 o0_0_00O0o = new O0_0_00O0o00();
+			o0_0_00O0o.Oo_Oo0O.O. = ParentTable;
+			o0_0_00O0o.Oo_Oo0O.O. = ParentColumns;
+			o0_0_00O0o.o0_O.00o_00o. = ChildTable;
+			o0_0_00O0o.o0_O.00o_00o. = ChildColumns;
+			this.o____0oo._..Add(o0_0_00O0o);
+		}
+
+		// Token: 0x06004B87 RID: 19335 RVA: 0x00200484 File Offset: 0x001FE684
+		private bool <<EMPTY_NAME>>(string A_0, string A_1)
+		{
+			try
+			{
+				foreach (O0_0_00O0o00 o0_0_00O0o in this.o____0oo._.)
+				{
+					if (Operators.CompareString(o0_0_00O0o.Oo_Oo0O.O., A_0, true) == 0 && Operators.CompareString(o0_0_00O0o.o0_O.00o_00o., A_1, true) == 0)
+					{
+						return true;
+					}
+				}
+			}
+			finally
+			{
+				List<O0_0_00O0o00>.Enumerator enumerator;
+				((IDisposable)enumerator).Dispose();
+			}
+			return false;
+		}
+
+		// Token: 0x06004B88 RID: 19336 RVA: 0x002004F8 File Offset: 0x001FE6F8
+		private void <<EMPTY_NAME>>()
+		{
+			if (this.ooO__o0._o0.)
+			{
+				this.ooO__o0._o0. = false;
+				try
+				{
+					foreach (O__ o__ in this.o____0oo._.)
+					{
+						if (this.ooO__o0._o0. == null)
+						{
+							this.ooO__o0._o0. = new DataSet();
+							this.ooO__o0._o0..EnforceConstraints = false;
+						}
+						if (Operators.CompareString(o__.O0oO._., "", true) > 0)
+						{
+							Foxtable.DataTable dataTable = new SQLCommand(o__.O0oO._., o__.O_o0_00oOoo.o.).ExecuteReader(false);
+							dataTable.BaseTable.TableName = o__.oo_0O0O_.0.;
+							this.ooO__o0._o0..Tables.Add(dataTable.BaseTable);
+							this.ooO__o0._o0..add(o__.oo_0O0O_.0., dataTable);
+						}
+						else if (o__.oo_0O0O_.0. != null)
+						{
+							this.ooO__o0._o0..Tables.Add(o__.oo_0O0O_.0..BaseTable);
+							o__.oo_0O0O_.0..BaseTable.TableName = o__.oo_0O0O_.0.;
+							this.ooO__o0._o0..add(o__.oo_0O0O_.0., o__.oo_0O0O_.0.);
+						}
+					}
+				}
+				finally
+				{
+					List<O__>.Enumerator enumerator;
+					((IDisposable)enumerator).Dispose();
+				}
+				if (this.o____0oo._..Count > 0)
+				{
+					try
+					{
+						foreach (O0_0_00O0o00 o0_0_00O0o in this.o____0oo._.)
+						{
+							if (!this.ooO__o0._o0..Tables.Contains(o0_0_00O0o.Oo_Oo0O.O..ToLower()) || !this.ooO__o0._o0..Tables.Contains(o0_0_00O0o.o0_O.00o_00o.) || o0_0_00O0o.Oo_Oo0O.O..Length != o0_0_00O0o.o0_O.00o_00o..Length || o0_0_00O0o.Oo_Oo0O.O..Length == 0)
+							{
+								OO_00oOO.PopMessage("创建关联失败!", "提示", PopiconEnum.Infomation, -1);
+								this.ooO__o0._o0..Reset();
+								return;
+							}
+							List<DataColumn> list = new List<DataColumn>();
+							List<DataColumn> list2 = new List<DataColumn>();
+							int num = o0_0_00O0o.Oo_Oo0O.O..Length - 1;
+							for (int i = 0; i <= num; i++)
+							{
+								if (this.ooO__o0._o0..Tables[o0_0_00O0o.Oo_Oo0O.O.].Columns[o0_0_00O0o.Oo_Oo0O.O.[i]].DataType != this.ooO__o0._o0..Tables[o0_0_00O0o.o0_O.00o_00o.].Columns[o0_0_00O0o.o0_O.00o_00o.[i]].DataType)
+								{
+									OO_00oOO.PopMessage("关联列数据类型不匹配!", "提示", PopiconEnum.Infomation, -1);
+									this.ooO__o0._o0..Reset();
+									return;
+								}
+								list.Add(this.ooO__o0._o0..Tables[o0_0_00O0o.Oo_Oo0O.O.].Columns[o0_0_00O0o.Oo_Oo0O.O.[i]]);
+								list2.Add(this.ooO__o0._o0..Tables[o0_0_00O0o.o0_O.00o_00o.].Columns[o0_0_00O0o.o0_O.00o_00o.[i]]);
+							}
+							DataRelation dataRelation = new DataRelation(o0_0_00O0o.o0_O.00o_00o., list.ToArray(), list2.ToArray());
+							dataRelation.RelationName = o00O_O.oo0.0o0_0.(10);
+							this.ooO__o0._o0..Relations.Add(dataRelation);
+						}
+					}
+					finally
+					{
+						List<O0_0_00O0o00>.Enumerator enumerator2;
+						((IDisposable)enumerator2).Dispose();
+					}
+				}
+				try
+				{
+					foreach (Foxtable.DataTable dataTable2 in this.ooO__o0._o0.._List.Values)
+					{
+						if (OO_00oOO.DataTables.Contains(dataTable2.BaseTable.TableName))
+						{
+							Foxtable.DataTable dataTable3 = OO_00oOO.DataTables[dataTable2.BaseTable.TableName];
+							try
+							{
+								foreach (DataCol dataCol in dataTable2.DataCols)
+								{
+									if (dataTable3.DataCols.Contains(dataCol.Name))
+									{
+										dataCol.ExtendType = dataTable3.DataCols[dataCol.Name].ExtendType;
+										dataCol.Remote = dataTable3.DataCols[dataCol.Name].Remote;
+										if (dataCol.Remote & dataTable3.DataCols[dataCol.Name].FTPClient != null)
+										{
+											dataCol.FTPClient = dataTable3.DataCols[dataCol.Name].FTPClient.o_O0oo.O___0.();
+										}
+									}
+								}
+							}
+							finally
+							{
+								IEnumerator<DataCol> enumerator4;
+								if (enumerator4 != null)
+								{
+									enumerator4.Dispose();
+								}
+							}
+						}
+					}
+				}
+				finally
+				{
+					Dictionary<string, Foxtable.DataTable>.ValueCollection.Enumerator enumerator3;
+					((IDisposable)enumerator3).Dispose();
+				}
+				this.ooO__o0._o0. = this.ooO__o0._o0..Tables[0].TableName;
+			}
+		}
+
+		// Token: 0x04001EF2 RID: 7922
+		[CompilerGenerated]
+		[AccessedThroughProperty("app")]
+		private static Microsoft.Office.Interop.Word.Application <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF3 RID: 7923
+		private Document <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF4 RID: 7924
+		private List<string> <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF5 RID: 7925
+		private Table <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF6 RID: 7926
+		private string <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF7 RID: 7927
+		private int <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF8 RID: 7928
+		private int <<EMPTY_NAME>>;
+
+		// Token: 0x04001EF9 RID: 7929
+		private int <<EMPTY_NAME>>;
+
+		// Token: 0x04001EFA RID: 7930
+		private Dictionary<string, DataRow[]> <<EMPTY_NAME>>;
+
+		// Token: 0x04001EFB RID: 7931
+		private Dictionary<string, DataRow> <<EMPTY_NAME>>;
+
+		// Token: 0x04001EFC RID: 7932
+		private Dictionary<string, string> <<EMPTY_NAME>>;
+
+		// Token: 0x04001EFD RID: 7933
+		private Dictionary<string, string> <<EMPTY_NAME>>;
+
+		// Token: 0x04001EFE RID: 7934
+		private int <<EMPTY_NAME>>;
+
+		// Token: 0x04001EFF RID: 7935
+		internal DataSet <<EMPTY_NAME>>;
+
+		// Token: 0x04001F00 RID: 7936
+		private tempDataTableCollection <<EMPTY_NAME>>;
+
+		// Token: 0x04001F01 RID: 7937
+		private List<O0_0_00O0o00> <<EMPTY_NAME>>;
+
+		// Token: 0x04001F02 RID: 7938
+		private List<O__> <<EMPTY_NAME>>;
+
+		// Token: 0x04001F03 RID: 7939
+		private bool <<EMPTY_NAME>>;
+	}
+}

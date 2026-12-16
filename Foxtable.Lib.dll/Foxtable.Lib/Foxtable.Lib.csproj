@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{B35180C4-9948-4A1F-BB47-8DF82E8774C0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Foxtable</RootNamespace>
+    <AssemblyName>Foxtable.Lib</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="C1.Win.C1FlexGrid.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1FlexGrid.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.C1Zip.4">
+      <HintPath>..\..\..\Premium\C1.C1Zip.4.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AggregateEnum.cs" />
+    <Compile Include="BaseBoard.cs" />
+    <Compile Include="Bios.cs" />
+    <Compile Include="BooleanEnum.cs" />
+    <Compile Include="chs2py.cs" />
+    <Compile Include="ComplieProperty.cs" />
+    <Compile Include="CPU.cs" />
+    <Compile Include="DashStyleEnum.cs" />
+    <Compile Include="DataMapTypeEnum.cs" />
+    <Compile Include="DataRowState.cs" />
+    <Compile Include="DateGroupEnum.cs" />
+    <Compile Include="DateTimeFormatEnum.cs" />
+    <Compile Include="Disk.cs" />
+    <Compile Include="DockAreaEnum.cs" />
+    <Compile Include="DockArrageTypeEnum.cs" />
+    <Compile Include="DropDownListTypeEnum.cs" />
+    <Compile Include="EventString.cs" />
+    <Compile Include="ExtendColumnTypeEnum.cs" />
+    <Compile Include="ExtendTablePropertyTypeEnum.cs" />
+    <Compile Include="ExtendTypeEnum.cs" />
+    <Compile Include="FocusRectEnum.cs" />
+    <Compile Include="frmCamera.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCamera.Designer.cs">
+      <DependentUpon>frmCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalEvents.cs" />
+    <Compile Include="GridLineDirectionEnum.cs" />
+    <Compile Include="GridStyleEnum.cs" />
+    <Compile Include="GridWidthEnum.cs" />
+    <Compile Include="HardWare.cs" />
+    <Compile Include="HitTypeEnum.cs" />
+    <Compile Include="ImageMapTypeEnum.cs" />
+    <Compile Include="JoinModeEnum.cs" />
+    <Compile Include="KeyActionEnum.cs" />
+    <Compile Include="LineControl.cs" />
+    <Compile Include="LineDirectionEnum.cs" />
+    <Compile Include="Lunar.cs" />
+    <Compile Include="MailSender.cs" />
+    <Compile Include="MergeModeEnum.cs" />
+    <Compile Include="MyRichTextBoxEditor.cs" />
+    <Compile Include="My\MyApplication.cs" />
+    <Compile Include="My\MyComputer.cs" />
+    <Compile Include="My\MyProject.cs" />
+    <Compile Include="My\MySettings.Designer.cs">
+      <DependentUpon>MySettings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="My\MySettingsProperty.cs" />
+    <Compile Include="My\Resources\Foxtable.Resources.Designer.cs">
+      <DependentUpon>Foxtable.Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="OtherTableTypeEnum.cs" />
+    <Compile Include="OuterTableSetting.cs" />
+    <Compile Include="PeriodEnum.cs" />
+    <Compile Include="PopiconEnum.cs" />
+    <Compile Include="ProjectInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyGridEx2.cs" />
+    <Compile Include="Rand.cs" />
+    <Compile Include="Randjs.cs" />
+    <Compile Include="RelationPathEnum.cs" />
+    <Compile Include="Ruler.cs" />
+    <Compile Include="SaveExcelFlags.cs" />
+    <Compile Include="ShareLibriay.cs" />
+    <Compile Include="SpecialFolder.cs" />
+    <Compile Include="SplashFormStateEnum.cs" />
+    <Compile Include="StateFilterEnum.cs" />
+    <Compile Include="SysInfo.cs" />
+    <Compile Include="SystemEventTypeEnum.cs" />
+    <Compile Include="TableLookAndFeelEnum.cs" />
+    <Compile Include="TableMergeTypeEnum.cs" />
+    <Compile Include="TableTypeEnum.cs" />
+    <Compile Include="TableViewSettingEnum.cs" />
+    <Compile Include="TextAlignEnum.cs" />
+    <Compile Include="UserTypeEnum.cs" />
+    <Compile Include="ValidateInputTextEventArgs.cs" />
+    <Compile Include="ZipFile.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="frmCamera.resx">
+      <DependentUpon>frmCamera.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My\Resources\Foxtable.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Foxtable.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My\MySettings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>MySettings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,2995 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{1D17BBCF-3BFB-4388-AE2B-9C9CD0639995}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Foxtable</RootNamespace>
+    <AssemblyName>Foxtable</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Foxtable.ico</ApplicationIcon>
+    <StartupObject>Foxtable.Main</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="Neodynamic.WinControls.BarcodeProfessional">
+      <HintPath>..\..\..\Premium\Neodynamic.WinControls.BarcodeProfessional.dll</HintPath>
+    </Reference>
+    <Reference Include="Foxtable.Lib">
+      <HintPath>..\..\..\Premium\Foxtable.Lib.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="C1.Win.C1Input.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Input.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Command.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Command.4.dll</HintPath>
+    </Reference>
+    <Reference Include="ActiproSoftware.SyntaxEditor.WinForms">
+      <HintPath>..\..\..\Premium\ActiproSoftware.SyntaxEditor.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="ActiproSoftware.Text.Addons.DotNet.WinForms">
+      <HintPath>..\..\..\Premium\ActiproSoftware.Text.Addons.DotNet.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="ActiproSoftware.SyntaxEditor.Addons.DotNet.WinForms">
+      <HintPath>..\..\..\Premium\ActiproSoftware.SyntaxEditor.Addons.DotNet.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="ActiproSoftware.Text.WinForms">
+      <HintPath>..\..\..\Premium\ActiproSoftware.Text.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="C1.Win.C1FlexGrid.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1FlexGrid.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.Sparkline.4">
+      <HintPath>..\..\..\Premium\C1.Win.Sparkline.4.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\..\Premium\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.C1Pdf.4">
+      <HintPath>..\..\..\Premium\C1.C1Pdf.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Document.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Document.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.FlexViewer.4">
+      <HintPath>..\..\..\Premium\C1.Win.FlexViewer.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.Map.4">
+      <HintPath>..\..\..\Premium\C1.Win.Map.4.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms">
+      <HintPath>..\..\..\Premium\Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.ADOX">
+      <HintPath>..\..\..\Premium\Interop.ADOX.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.Input.MultiSelect.4">
+      <HintPath>..\..\..\Premium\C1.Win.Input.MultiSelect.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1GanttView.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1GanttView.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Gauge.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Gauge.4.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="C1.Win.4">
+      <HintPath>..\..\..\Premium\C1.Win.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Chart.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Chart.4.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.MSScriptControl">
+      <HintPath>..\..\..\Premium\Interop.MSScriptControl.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Sizer.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Sizer.4.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>..\..\..\Premium\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.C1Report.4">
+      <HintPath>..\..\..\Premium\C1.C1Report.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Gauge.4.Design">
+      <HintPath>..\..\..\Premium\C1.Win.C1Gauge.4.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel">
+      <HintPath>..\..\..\Premium\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.C1Zip.4">
+      <HintPath>..\..\..\Premium\C1.C1Zip.4.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word">
+      <HintPath>..\..\..\Premium\Microsoft.Office.Interop.Word.dll</HintPath>
+    </Reference>
+    <Reference Include="WXBizMsgCrypt">
+      <HintPath>..\..\..\Premium\WXBizMsgCrypt.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.ADODB">
+      <HintPath>..\..\..\Premium\Interop.ADODB.dll</HintPath>
+    </Reference>
+    <Reference Include="DPFPShrNET">
+      <HintPath>..\..\..\Premium\DPFPShrNET.dll</HintPath>
+    </Reference>
+    <Reference Include="DPFPDevNET">
+      <HintPath>..\..\..\Premium\DPFPDevNET.dll</HintPath>
+    </Reference>
+    <Reference Include="DPFPEngNET">
+      <HintPath>..\..\..\Premium\DPFPEngNET.dll</HintPath>
+    </Reference>
+    <Reference Include="DPFPVerNET">
+      <HintPath>..\..\..\Premium\DPFPVerNET.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.JinDI_SmsComLib">
+      <HintPath>..\..\..\Premium\Interop.JinDI_SmsComLib.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Report.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Report.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.C1Excel.4">
+      <HintPath>..\..\..\Premium\C1.C1Excel.4.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.MSDASC">
+      <HintPath>..\..\..\Premium\Interop.MSDASC.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Ribbon.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Ribbon.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Themes.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Themes.4.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.C1Word.4">
+      <HintPath>..\..\..\Premium\C1.C1Word.4.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Design" />
+    <Reference Include="Office2007Renderer">
+      <HintPath>..\..\..\Premium\Office2007Renderer.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.JRO">
+      <HintPath>..\..\..\Premium\Interop.JRO.dll</HintPath>
+    </Reference>
+    <Reference Include="ChnCharInfo">
+      <HintPath>..\..\..\Premium\ChnCharInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="ActiproSoftware.Shared.WinForms">
+      <HintPath>..\..\..\Premium\ActiproSoftware.Shared.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="TSF">
+      <HintPath>..\..\..\Premium\TSF.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Schedule.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1Schedule.4.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="C1.Win.C1FlexGrid.ImportExport.4">
+      <HintPath>..\..\..\Premium\C1.Win.C1FlexGrid.ImportExport.4.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ADOXBuilder.cs" />
+    <Compile Include="ADOXTable.cs" />
+    <Compile Include="ADOXType.cs" />
+    <Compile Include="af.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="af.Designer.cs">
+      <DependentUpon>af.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AfterReceiveFileEventArgs.cs" />
+    <Compile Include="AfterSendFileEventArgs.cs" />
+    <Compile Include="AggregateRange.cs" />
+    <Compile Include="AggregateType.cs" />
+    <Compile Include="AIParameter.cs" />
+    <Compile Include="AITool.cs" />
+    <Compile Include="AIToolBuilder.cs" />
+    <Compile Include="AudioJs.cs" />
+    <Compile Include="b.cs" />
+    <Compile Include="BarCodeBuilder.cs" />
+    <Compile Include="BarCodeEnum.cs" />
+    <Compile Include="BarcodeProfessionalProperty.cs" />
+    <Compile Include="BarCodeProperty.cs" />
+    <Compile Include="BarDirectionEnum.cs" />
+    <Compile Include="BeforeAddFileEventArgs.cs" />
+    <Compile Include="BeforeAttachFileEvents.cs" />
+    <Compile Include="BeforeCloseProjectEventArgs.cs" />
+    <Compile Include="BeforeConnectOuterDataSourceEventArgs.cs" />
+    <Compile Include="BeforeDeleteFileEventArgs.cs" />
+    <Compile Include="BeforeGetImageEventArgs.cs" />
+    <Compile Include="BeforeLoadInnerTableEventArgs.cs" />
+    <Compile Include="BeforeLoadOuterTableEventArgs.cs" />
+    <Compile Include="BeforeOpenFileEventArgs.cs" />
+    <Compile Include="BeforeOpenProjectEventArgs.cs" />
+    <Compile Include="BeforeShowContextMenuEventArgs.cs" />
+    <Compile Include="BomTable.cs" />
+    <Compile Include="BuildEventArgs.cs" />
+    <Compile Include="BuildInDropTree.cs" />
+    <Compile Include="ButtonProperty.cs" />
+    <Compile Include="CalendarProperty.cs" />
+    <Compile Include="Camera.cs" />
+    <Compile Include="CancelEventArgs.cs" />
+    <Compile Include="CellChart.cs" />
+    <Compile Include="CellClickEventArgs.cs" />
+    <Compile Include="CellRange.cs" />
+    <Compile Include="CellRangeChangeEventArgs.cs" />
+    <Compile Include="CellStyle.cs" />
+    <Compile Include="CellStyleProperty.cs" />
+    <Compile Include="ChangeEditEventArgs.cs" />
+    <Compile Include="ChartBuilder.cs" />
+    <Compile Include="ChartEventArgs.cs" />
+    <Compile Include="ChartHistogram.cs" />
+    <Compile Include="ChartMouseEventArgs.cs" />
+    <Compile Include="ChartProperty.cs" />
+    <Compile Include="ChartToolTipEventArgs.cs" />
+    <Compile Include="ChartTypeEnum.cs" />
+    <Compile Include="CheckBoxProperty.cs" />
+    <Compile Include="CheckedComboBoxProperty.cs" />
+    <Compile Include="CheckedListBoxProperty.cs" />
+    <Compile Include="ChildrenCollection.cs" />
+    <Compile Include="ChinesFunctions.cs" />
+    <Compile Include="Client_BuddyLoginEventArgs.cs" />
+    <Compile Include="Client_BuddyLogoutEventArgs.cs" />
+    <Compile Include="Client_ChangeUserPasswordEventArgs.cs" />
+    <Compile Include="Client_LogoutEventArgs.cs" />
+    <Compile Include="Client_MessageEventargs.cs" />
+    <Compile Include="Client_UserEventArgs.cs" />
+    <Compile Include="ClipBoardJs.cs" />
+    <Compile Include="Col.cs" />
+    <Compile Include="ColCollection.cs" />
+    <Compile Include="ColorDialogA.cs" />
+    <Compile Include="ColorDialogJs.cs" />
+    <Compile Include="ColorLabelProperty.cs" />
+    <Compile Include="ColorPickerProperty.cs" />
+    <Compile Include="ColumnDataTypeEnum.cs" />
+    <Compile Include="ColumnLayoutSetting.cs" />
+    <Compile Include="ComboboxProperty.cs" />
+    <Compile Include="CompassEnum.cs" />
+    <Compile Include="ConfigFunctions.cs" />
+    <Compile Include="Connection.cs" />
+    <Compile Include="ConnectionCollection.cs" />
+    <Compile Include="ConnectModemResultEventArgs.cs" />
+    <Compile Include="ContentLoadingEventArgs.cs" />
+    <Compile Include="ContextCommand.cs" />
+    <Compile Include="ContextCommandEventArgs.cs" />
+    <Compile Include="ContextCommandMenu.cs" />
+    <Compile Include="ContextCommandMenuEventArgs.cs" />
+    <Compile Include="ContextMenu.cs" />
+    <Compile Include="ContextMenuCollection.cs" />
+    <Compile Include="ContextMenuEventArgs.cs" />
+    <Compile Include="ContextMenuRequestedEventArgs.cs" />
+    <Compile Include="ControlCollection.cs" />
+    <Compile Include="ControlEventArgs.cs" />
+    <Compile Include="ControlHolder.Designer.cs">
+      <DependentUpon>ControlHolder.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="ControlKeyEventArgs.cs" />
+    <Compile Include="ControlKeyPressEventArgs.cs" />
+    <Compile Include="ControlMouseEventArgs.cs" />
+    <Compile Include="ControlPropertyBase.cs" />
+    <Compile Include="ControlTypeEnum.cs" />
+    <Compile Include="CrossExpressionGroup.cs" />
+    <Compile Include="CrossExpressionGroupCollections.cs" />
+    <Compile Include="CrossGroupCollection.cs" />
+    <Compile Include="CrossGroupOn.cs" />
+    <Compile Include="CrossTableBuilder.cs" />
+    <Compile Include="CrossTableProperty.cs" />
+    <Compile Include="CrossTotalCollection.cs" />
+    <Compile Include="CrossTotalOn.cs" />
+    <Compile Include="cssClassList.cs" />
+    <Compile Include="CSSStyle.cs" />
+    <Compile Include="CursorEnum.cs" />
+    <Compile Include="CustomCheckBox.cs" />
+    <Compile Include="CustomCheckedListBox.cs" />
+    <Compile Include="CustomColorLabel.cs" />
+    <Compile Include="CustomDockingTabPageProperty.cs" />
+    <Compile Include="CustomListBox.cs" />
+    <Compile Include="CustomMarkShape.cs" />
+    <Compile Include="CustomMenuClickEventArgs.cs" />
+    <Compile Include="CustomNavBarPanelProperty.cs" />
+    <Compile Include="CustomPictureBox.cs" />
+    <Compile Include="CustomTileSource.cs" />
+    <Compile Include="CustomTreeNodeProperty.cs" />
+    <Compile Include="d0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="d0.Designer.cs">
+      <DependentUpon>d0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataCol.cs" />
+    <Compile Include="DataColBuilder.cs" />
+    <Compile Include="DataColCollection.cs" />
+    <Compile Include="DataColEventArgs.cs" />
+    <Compile Include="DataColumnProperty.cs" />
+    <Compile Include="DataMapJs.cs" />
+    <Compile Include="DataReceivedEventArgs.cs" />
+    <Compile Include="DataRelationCollection.cs" />
+    <Compile Include="DataRow.cs" />
+    <Compile Include="DataRowCollection.cs" />
+    <Compile Include="DataRowEventArgs.cs" />
+    <Compile Include="DataServerTypeEnum.cs" />
+    <Compile Include="DataTable.cs" />
+    <Compile Include="DataTableBuilder.cs" />
+    <Compile Include="DataTableCollection.cs" />
+    <Compile Include="DataTableProperty.cs" />
+    <Compile Include="DataToTable.cs" />
+    <Compile Include="DataTypePair.cs" />
+    <Compile Include="DateTimePickerProperty.cs" />
+    <Compile Include="DetailEventArgs.cs" />
+    <Compile Include="di.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="di.Designer.cs">
+      <DependentUpon>di.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DisplayTypeEnum.cs" />
+    <Compile Include="DockSetting.cs" />
+    <Compile Include="DOMContentLoadedEventArgs.cs" />
+    <Compile Include="DotfuscatorAttribute.cs" />
+    <Compile Include="DownloadStartingEventArgs.cs" />
+    <Compile Include="DownloadStateChangedEventArgs.cs" />
+    <Compile Include="DragColumnEventArgs.cs" />
+    <Compile Include="DrawCellEventArgs.cs" />
+    <Compile Include="DrawListViewCellEventArgs.cs" />
+    <Compile Include="DrawRowEventArgs.cs" />
+    <Compile Include="DropDownBoxProperty.cs" />
+    <Compile Include="DropDownClosedEventArgs.cs" />
+    <Compile Include="DropListViewRowEventArgs.cs" />
+    <Compile Include="DropTreeBuilder.cs" />
+    <Compile Include="du.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="du.Designer.cs">
+      <DependentUpon>du.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DyncMemberAccessor.cs" />
+    <Compile Include="ef.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ef.Designer.cs">
+      <DependentUpon>ef.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ev.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ev.Designer.cs">
+      <DependentUpon>ev.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Exporter.cs" />
+    <Compile Include="ExpressionGroup.cs" />
+    <Compile Include="ExpressionTotal.cs" />
+    <Compile Include="f4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="f4.Designer.cs">
+      <DependentUpon>f4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FileInfo.cs" />
+    <Compile Include="FileManager.Designer.cs">
+      <DependentUpon>FileManager.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FileManagerProperty.cs" />
+    <Compile Include="FileSystemWatcher.cs" />
+    <Compile Include="FileWatchEventArgs.cs" />
+    <Compile Include="Filler.cs" />
+    <Compile Include="FilterEventArgs.cs" />
+    <Compile Include="FilterRowEventArgs.cs" />
+    <Compile Include="FingerCaptureEventArgs.cs" />
+    <Compile Include="FitTypeEnum.cs" />
+    <Compile Include="FolderBrowserDialogA.cs" />
+    <Compile Include="FolderBrowserDialogForjs.cs" />
+    <Compile Include="FontDialgA.cs" />
+    <Compile Include="FontDialogJs.cs" />
+    <Compile Include="FontPickerProperty.cs" />
+    <Compile Include="FormattingEventArgs.cs" />
+    <Compile Include="FormCollection.cs" />
+    <Compile Include="FormEventArgs.cs" />
+    <Compile Include="FormMenuItemProperty.cs" />
+    <Compile Include="FormMenuProperty.cs" />
+    <Compile Include="FormPanel.Designer.cs">
+      <DependentUpon>FormPanel.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="FormProperty.cs" />
+    <Compile Include="FormStyleEnum.cs" />
+    <Compile Include="FoxFinger.cs" />
+    <Compile Include="FoxSMSControl.cs" />
+    <Compile Include="FTPBeforeListDetailsEventArgs.cs" />
+    <Compile Include="FTPClient.cs" />
+    <Compile Include="FTPDeleteEventargs.cs" />
+    <Compile Include="FTPDownloadEventArgs.cs" />
+    <Compile Include="FTPFolderEventArgs.cs" />
+    <Compile Include="FTPRenameEventArgs.cs" />
+    <Compile Include="FTPUploadEventArgs.cs" />
+    <Compile Include="fxDataRelationProperty.cs" />
+    <Compile Include="fxDataSource.cs" />
+    <Compile Include="fxDataSource2.cs" />
+    <Compile Include="g1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="g1.Designer.cs">
+      <DependentUpon>g1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="g2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="g2.Designer.cs">
+      <DependentUpon>g2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GannttStripItemClikEventArgs.cs" />
+    <Compile Include="GanttPaintDayEventArgs.cs" />
+    <Compile Include="GanttTaskBarClickEventArgs.cs" />
+    <Compile Include="GanttTaskBarTooltipEventArgs.cs" />
+    <Compile Include="GanttTaskEventArgs.cs" />
+    <Compile Include="GanttTasksEventArgs.cs" />
+    <Compile Include="GanttView.cs" />
+    <Compile Include="GanttViewProperty.cs" />
+    <Compile Include="GaugeFormatLabelEventArgs.cs" />
+    <Compile Include="GaugeItemEventArgs.cs" />
+    <Compile Include="GaugeItemMouseEventArgs.cs" />
+    <Compile Include="GaugePointerDragEventArgs.cs" />
+    <Compile Include="GaugePointerValueChangedEventArgs.cs" />
+    <Compile Include="GaugesProperty.cs" />
+    <Compile Include="GeoMap.cs" />
+    <Compile Include="GetMapTileEventArgs.cs" />
+    <Compile Include="GetVirtualItemsEventArgs.cs" />
+    <Compile Include="gg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gg.Designer.cs">
+      <DependentUpon>gg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalVariableChangedEventArgs.cs" />
+    <Compile Include="GroupBoxProperty.cs" />
+    <Compile Include="GroupCollection.cs" />
+    <Compile Include="GroupFooterEventArgs.cs" />
+    <Compile Include="GroupHeaderEventArgs.cs" />
+    <Compile Include="GroupOn.cs" />
+    <Compile Include="GroupTableBuilder.cs" />
+    <Compile Include="GroupTableProperty.cs" />
+    <Compile Include="GroupTreeSetting.cs" />
+    <Compile Include="gv.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gv.Designer.cs">
+      <DependentUpon>gv.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HElement.cs" />
+    <Compile Include="HistogramTypeEnum.cs" />
+    <Compile Include="HStorage.cs" />
+    <Compile Include="HttpClient.cs" />
+    <Compile Include="HttpDictionary.cs" />
+    <Compile Include="HttpFilleCollection.cs" />
+    <Compile Include="HttpFunctions.cs" />
+    <Compile Include="HttpListenter.cs" />
+    <Compile Include="hy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="hy.Designer.cs">
+      <DependentUpon>hy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ImageMap.cs" />
+    <Compile Include="ImageSizeMode.cs" />
+    <Compile Include="IMBuddy.cs" />
+    <Compile Include="IMBuddyCollections.cs" />
+    <Compile Include="IMClient.cs" />
+    <Compile Include="IMClientCollections.cs" />
+    <Compile Include="IMFontProperty.cs" />
+    <Compile Include="Importer.cs" />
+    <Compile Include="IMServer.cs" />
+    <Compile Include="IMServerCollections.cs" />
+    <Compile Include="IMUser.cs" />
+    <Compile Include="IMUserCollections.cs" />
+    <Compile Include="InitializationCompletedEventArgs.cs" />
+    <Compile Include="InlineGroupTableBuilder.cs" />
+    <Compile Include="InlineMRPBuilder.cs" />
+    <Compile Include="InlineTreeSetting.cs" />
+    <Compile Include="ItemCheckEventArgs.cs" />
+    <Compile Include="j6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="j6.Designer.cs">
+      <DependentUpon>j6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ji.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ji.Designer.cs">
+      <DependentUpon>ji.cs</DependentUpon>
+    </Compile>
+    <Compile Include="JoinTableProperty.cs" />
+    <Compile Include="jp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="jp.Designer.cs">
+      <DependentUpon>jp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="k0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="k0.Designer.cs">
+      <DependentUpon>k0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KeyEditEventArgs.cs" />
+    <Compile Include="KeyEventArgs.cs" />
+    <Compile Include="KeyPressEditEventArgs.cs" />
+    <Compile Include="kw.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="kw.Designer.cs">
+      <DependentUpon>kw.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LabelCompassEnum.cs" />
+    <Compile Include="LabelProperty.cs" />
+    <Compile Include="LayersGroupTableBuilder.cs" />
+    <Compile Include="LayersMRPBuilder.cs" />
+    <Compile Include="LayerTreeSetting.cs" />
+    <Compile Include="LinePatternEnum.cs" />
+    <Compile Include="LineProperty.cs" />
+    <Compile Include="ListBoxProperty.cs" />
+    <Compile Include="ListItemFormatEventArgs.cs" />
+    <Compile Include="ListViewColumnCollections.cs" />
+    <Compile Include="ListViewDrawCellEventArgs.cs" />
+    <Compile Include="ListViewEditEventArgs.cs" />
+    <Compile Include="ListViewGroupCollections.cs" />
+    <Compile Include="ListViewImageManger.cs" />
+    <Compile Include="ListViewProperty.cs" />
+    <Compile Include="ListViewRowCollections.cs" />
+    <Compile Include="ListViewRowEventArgs.cs" />
+    <Compile Include="LLMCaller.cs" />
+    <Compile Include="LoadEventArgs.cs" />
+    <Compile Include="LookAndFeelProperty.cs" />
+    <Compile Include="lx.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="lx.Designer.cs">
+      <DependentUpon>lx.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main.cs" />
+    <Compile Include="MaintableChangingEventArgs.cs" />
+    <Compile Include="MapProperty.cs" />
+    <Compile Include="MarkImageShape.cs" />
+    <Compile Include="MarkShapeEnum.cs" />
+    <Compile Include="MarkTextShape.cs" />
+    <Compile Include="me.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="me.Designer.cs">
+      <DependentUpon>me.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Merger.cs" />
+    <Compile Include="MessageBoxA.cs" />
+    <Compile Include="MessageBoxForJs.cs" />
+    <Compile Include="MobileCard.cs" />
+    <Compile Include="MobileEmail.cs" />
+    <Compile Include="MobilePhone.cs" />
+    <Compile Include="MobileSMS.cs" />
+    <Compile Include="MobileText.cs" />
+    <Compile Include="MobileURL.cs" />
+    <Compile Include="MouseHoverCellEventArgs.cs" />
+    <Compile Include="MoveRowEventArgs.cs" />
+    <Compile Include="MRPExtendTables.cs" />
+    <Compile Include="mrpPlan.cs" />
+    <Compile Include="MRPTableCols.cs" />
+    <Compile Include="MultiDataMap.cs" />
+    <Compile Include="MyPortCollections.cs" />
+    <Compile Include="My\a.cs" />
+    <Compile Include="My\b.cs" />
+    <Compile Include="My\c.cs" />
+    <Compile Include="My\d.cs" />
+    <Compile Include="My\MySettings.cs" />
+    <Compile Include="My\MySettings.Designer.cs">
+      <DependentUpon>MySettings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="My\Resources\Foxtable.Resources.Designer.cs">
+      <DependentUpon>Foxtable.Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="NavBarProperty.cs" />
+    <Compile Include="NavigationCompletedEventArgs.cs" />
+    <Compile Include="NavigationStartingEventArgs.cs" />
+    <Compile Include="NavPageCollection.cs" />
+    <Compile Include="NetworkAvailabilityEventArgs.cs" />
+    <Compile Include="NewMessageEventArgs.cs" />
+    <Compile Include="NewWindowRequestedEventArgs.cs" />
+    <Compile Include="NumericComboBoxProperty.cs" />
+    <Compile Include="O.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O.2.Designer.cs">
+      <DependentUpon>O.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o.3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o.3.Designer.cs">
+      <DependentUpon>o.3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O.4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O.4.Designer.cs">
+      <DependentUpon>O.4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O.Designer.cs">
+      <DependentUpon>O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O00.2.cs" />
+    <Compile Include="o00.cs" />
+    <Compile Include="o00000oOoo_0.cs" />
+    <Compile Include="o0000O___0.cs" />
+    <Compile Include="O000o00.cs" />
+    <Compile Include="O000O00Oo__oO.cs" />
+    <Compile Include="O000OO0__.cs" />
+    <Compile Include="O000o_O0_o__.cs" />
+    <Compile Include="o000_Oo.cs" />
+    <Compile Include="o000_oo00o0O.cs" />
+    <Compile Include="O00o.cs" />
+    <Compile Include="o00O000O.cs" />
+    <Compile Include="O00O0_oo_.cs" />
+    <Compile Include="o00Oo.cs" />
+    <Compile Include="O00Oo0o__.cs" />
+    <Compile Include="O00oOoooO0oO.cs" />
+    <Compile Include="o00Oo_O0_o.cs" />
+    <Compile Include="o00o_0OOO0oO0.cs" />
+    <Compile Include="O00o_0_OoO_0o.cs" />
+    <Compile Include="o00O_O.cs" />
+    <Compile Include="O00o_o.Designer.cs">
+      <DependentUpon>O00o_o.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="o00o_O_.cs" />
+    <Compile Include="o00O_o_____O.cs" />
+    <Compile Include="O00_.cs" />
+    <Compile Include="o00_0.cs" />
+    <Compile Include="O00_0o0.cs" />
+    <Compile Include="O00_o0.cs" />
+    <Compile Include="O00_O0_o__.cs" />
+    <Compile Include="o00_ooo__0_.cs" />
+    <Compile Include="O0o.2.cs" />
+    <Compile Include="o0o.3.cs" />
+    <Compile Include="o0O.4.cs" />
+    <Compile Include="O0O.cs" />
+    <Compile Include="O0O00oO.cs" />
+    <Compile Include="O0O0o.cs" />
+    <Compile Include="o0O0o0Oo.cs" />
+    <Compile Include="o0O0o0O_o_O.cs" />
+    <Compile Include="O0o0oOooOo_.cs" />
+    <Compile Include="O0O0O_OO0o.cs" />
+    <Compile Include="o0O0O__0O_o.cs" />
+    <Compile Include="O0O0_O__0Ooo.cs" />
+    <Compile Include="o0O0__o0_00o.cs" />
+    <Compile Include="o0O0___oO_0O_.cs" />
+    <Compile Include="o0OO0.cs" />
+    <Compile Include="o0oO0O0_0__.cs" />
+    <Compile Include="o0oo0OoO_o.cs" />
+    <Compile Include="O0oo0O__o.cs" />
+    <Compile Include="O0oOOO.cs" />
+    <Compile Include="o0OooOO00_OO_.cs" />
+    <Compile Include="o0oOooOO00o0.cs" />
+    <Compile Include="O0OOOOoo_O.cs" />
+    <Compile Include="O0ooOO_0_0__.cs" />
+    <Compile Include="o0ooo_O_Oo.cs" />
+    <Compile Include="o0oOO__O_0.cs" />
+    <Compile Include="O0oo_0Oo_o0.Designer.cs">
+      <DependentUpon>O0oo_0Oo_o0.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="O0oo_o0_0.cs" />
+    <Compile Include="O0O_.cs" />
+    <Compile Include="o0O_0.2.cs" />
+    <Compile Include="O0o_0.cs" />
+    <Compile Include="o0o_O00oo_0o_.Designer.cs">
+      <DependentUpon>o0o_O00oo_0o_.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="o0o_oooOO_ooO.cs" />
+    <Compile Include="O0o_OoO_o.cs" />
+    <Compile Include="o0O_O_0_.cs" />
+    <Compile Include="O0o__o_0O_.cs" />
+    <Compile Include="o0o__O_OoO.cs" />
+    <Compile Include="o0_.cs" />
+    <Compile Include="o0_0.2.cs" />
+    <Compile Include="O0_0.cs" />
+    <Compile Include="O0_00oo_oo_.cs" />
+    <Compile Include="O0_00o_0.cs" />
+    <Compile Include="O0_00_OO.cs" />
+    <Compile Include="O0_0OOOO.cs" />
+    <Compile Include="o0_0Oo_0O\0o_O\$UNNAMED_TYPE$.cs" />
+    <Compile Include="O0_0_00O0o00.cs" />
+    <Compile Include="o0_0_0oO.cs" />
+    <Compile Include="O0_0_oO0.cs" />
+    <Compile Include="O0_0_O__.cs" />
+    <Compile Include="o0_O.cs" />
+    <Compile Include="O0_O0O.cs" />
+    <Compile Include="o0_oo0_.cs" />
+    <Compile Include="O0_OOOO.cs" />
+    <Compile Include="O0_OooO_o__.cs" />
+    <Compile Include="o0_oO__O0__.cs" />
+    <Compile Include="O0_O_0_oOO.cs" />
+    <Compile Include="o0_O_O0_0OOo.cs" />
+    <Compile Include="O0__0OoOOO.cs" />
+    <Compile Include="O0__O00o0o.cs" />
+    <Compile Include="o0__O0o__00oo.cs" />
+    <Compile Include="o0__O_O_.cs" />
+    <Compile Include="O0　　。　　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O0　　。　　。。。.Designer.cs">
+      <DependentUpon>O0　　。　　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O0　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O0　。.Designer.cs">
+      <DependentUpon>O0　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O0　。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O0　。。　。.Designer.cs">
+      <DependentUpon>O0　。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="oO0.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="oo0.cs" />
+    <Compile Include="oO0.Designer.cs">
+      <DependentUpon>oO0.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Oo00.cs" />
+    <Compile Include="oo000.cs" />
+    <Compile Include="Oo0000O_oO0.cs" />
+    <Compile Include="Oo000____.cs" />
+    <Compile Include="oO00o0Oo.cs" />
+    <Compile Include="oo00o0o_00O.cs" />
+    <Compile Include="OO00OOO.cs" />
+    <Compile Include="oO00__.cs" />
+    <Compile Include="oO0O.cs" />
+    <Compile Include="OO0O00o__00.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO0O00o__00.Designer.cs">
+      <DependentUpon>OO0O00o__00.cs</DependentUpon>
+    </Compile>
+    <Compile Include="oO0O00_Oo.cs" />
+    <Compile Include="oO0o0O.cs" />
+    <Compile Include="Oo0O0o0.cs" />
+    <Compile Include="Oo0O0O0O.cs" />
+    <Compile Include="Oo0oO.cs" />
+    <Compile Include="oo0Oo0Oo.cs" />
+    <Compile Include="oO0OoO0.cs" />
+    <Compile Include="Oo0OOoO0oo0.cs" />
+    <Compile Include="oO0oooOo.Designer.cs">
+      <DependentUpon>oO0oooOo.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Oo0OO_oo.cs" />
+    <Compile Include="OO0o_0OOoo.cs" />
+    <Compile Include="oo0_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="oo0_.Designer.cs">
+      <DependentUpon>oo0_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="oO0_00O.cs" />
+    <Compile Include="oo0_0OO00O.cs" />
+    <Compile Include="Oo0_0_OOO.cs" />
+    <Compile Include="OO0_0__O0O.cs" />
+    <Compile Include="oO0_o0o_oo0O.cs" />
+    <Compile Include="oO0__0Oo0.cs" />
+    <Compile Include="ooO.2.cs" />
+    <Compile Include="OOo.3.cs" />
+    <Compile Include="OoO.4.cs" />
+    <Compile Include="oOO.5.cs" />
+    <Compile Include="oOo.cs" />
+    <Compile Include="Ooo0.2.cs" />
+    <Compile Include="OOO0.cs" />
+    <Compile Include="oOO000o_.cs" />
+    <Compile Include="OOO00o_.cs" />
+    <Compile Include="oOO00_.cs" />
+    <Compile Include="OOO00_0.cs" />
+    <Compile Include="ooo00_OoO_O_.cs" />
+    <Compile Include="Ooo00___oo0o.Designer.cs">
+      <DependentUpon>Ooo00___oo0o.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="OoO0o.cs" />
+    <Compile Include="OoO0o0_o0o.cs" />
+    <Compile Include="OoO0OO.cs" />
+    <Compile Include="oOo0OOO_O.cs" />
+    <Compile Include="oOo0OO_oO.cs" />
+    <Compile Include="OOo0oo_Ooo.cs" />
+    <Compile Include="OoO0O_OOoOO.cs" />
+    <Compile Include="ooo0_.cs" />
+    <Compile Include="oOO0_o.cs" />
+    <Compile Include="oOo0_o0.cs" />
+    <Compile Include="Ooo0_o_o__OO.cs" />
+    <Compile Include="ooo0__.cs" />
+    <Compile Include="Ooo0___.Designer.cs">
+      <DependentUpon>Ooo0___.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="OOoO0.2.cs" />
+    <Compile Include="oooO0.3.cs" />
+    <Compile Include="OoOo0.cs" />
+    <Compile Include="OoOO00.cs" />
+    <Compile Include="oooo0o0__O.cs" />
+    <Compile Include="oOOO0Oo00_.cs" />
+    <Compile Include="OoOO0oO0OOO0.cs" />
+    <Compile Include="Oooo0o___.cs" />
+    <Compile Include="oooOo.2.cs" />
+    <Compile Include="ooOOO.cs" />
+    <Compile Include="oooOo00o00oO0.cs" />
+    <Compile Include="oOOoO0oO__0o.cs" />
+    <Compile Include="oOoOo0__OO0O.cs" />
+    <Compile Include="OooOOo.cs" />
+    <Compile Include="OOooOOO.cs" />
+    <Compile Include="ooOOoOO0__O.cs" />
+    <Compile Include="OooOOoOOo.cs" />
+    <Compile Include="ooOOoOoOo_O.cs" />
+    <Compile Include="oOoOOOo_0O0_o.cs" />
+    <Compile Include="OooOoO_o0_Ooo.cs" />
+    <Compile Include="Oooooo__.cs" />
+    <Compile Include="oOoOO_.2.cs" />
+    <Compile Include="oOOOO_.3.cs" />
+    <Compile Include="oOOoO_.4.cs" />
+    <Compile Include="OOooo_.cs" />
+    <Compile Include="OOoOO_0000o.cs" />
+    <Compile Include="oOoOO_0o_O0.cs" />
+    <Compile Include="OOOoO__0_o0.cs" />
+    <Compile Include="OOoOO__0_O_0O.cs" />
+    <Compile Include="OoOo_.2.cs" />
+    <Compile Include="ooOo_.3.cs" />
+    <Compile Include="oooo_.cs" />
+    <Compile Include="ooOO_0o__oO.cs" />
+    <Compile Include="OOOo_o.cs" />
+    <Compile Include="oooO_OO_Oo.cs" />
+    <Compile Include="OoOO_O__oo.cs" />
+    <Compile Include="OOOo__0o.Designer.cs">
+      <DependentUpon>OOOo__0o.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Ooo_.cs" />
+    <Compile Include="OOO_0.cs" />
+    <Compile Include="Ooo_0ooo_.cs" />
+    <Compile Include="OOO_0_Oo_O0.cs" />
+    <Compile Include="ooO_O.2.cs" />
+    <Compile Include="ooO_o.3.cs" />
+    <Compile Include="oOO_O.cs" />
+    <Compile Include="oOo_o0O0.cs" />
+    <Compile Include="oOo_ooo00OoOO.Designer.cs">
+      <DependentUpon>oOo_ooo00OoOO.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="oOO_oOoO.cs" />
+    <Compile Include="oOo_oOoO_oO_0.cs" />
+    <Compile Include="OOO_oo_O_o.cs" />
+    <Compile Include="oOo_o_o00OOO.cs" />
+    <Compile Include="ooO__0.cs" />
+    <Compile Include="OOo__0ooOOO.cs" />
+    <Compile Include="ooo__0_0_.cs" />
+    <Compile Include="Ooo__O0__oo_0.cs" />
+    <Compile Include="ooO__o__0_O.cs" />
+    <Compile Include="oOO___.cs" />
+    <Compile Include="OoO___OOoO.cs" />
+    <Compile Include="OOO。。　o。_。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OOO。。　o。_。。.Designer.cs">
+      <DependentUpon>OOO。。　o。_。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="oO_.2.cs" />
+    <Compile Include="Oo_.3.cs" />
+    <Compile Include="oo_.cs" />
+    <Compile Include="oo_0.cs" />
+    <Compile Include="Oo_00O0.cs" />
+    <Compile Include="OO_00oOO.cs" />
+    <Compile Include="OO_00_Ooo_.cs" />
+    <Compile Include="oo_0oo00_.cs" />
+    <Compile Include="oO_0OOO.Designer.cs">
+      <DependentUpon>oO_0OOO.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="oo_0oOO00.cs" />
+    <Compile Include="oo_0oOO00O.cs" />
+    <Compile Include="oo_0ooO0_O.cs" />
+    <Compile Include="oo_0oooo0o.cs" />
+    <Compile Include="Oo_0OoOoO.cs" />
+    <Compile Include="Oo_0Oo_0_0o.cs" />
+    <Compile Include="OO_O.2.cs" />
+    <Compile Include="OO_o.3.cs" />
+    <Compile Include="Oo_o.cs" />
+    <Compile Include="OO_O0.cs" />
+    <Compile Include="Oo_o0OOO_0O_.cs" />
+    <Compile Include="Oo_o0OO_0O_.cs" />
+    <Compile Include="oO_o0O_0.cs" />
+    <Compile Include="Oo_O0_O_.cs" />
+    <Compile Include="Oo_ooO0O.cs" />
+    <Compile Include="oo_ooOo0_O0.cs" />
+    <Compile Include="OO_OOo_00.cs" />
+    <Compile Include="Oo_Ooo_0O.cs" />
+    <Compile Include="oo_o_O.2.cs" />
+    <Compile Include="oO_O_o.cs" />
+    <Compile Include="Oo__.2.cs" />
+    <Compile Include="oo__.cs" />
+    <Compile Include="Oo__o.cs" />
+    <Compile Include="Oo__o0_.cs" />
+    <Compile Include="OO_。_。　　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO_。_。　　。。。.Designer.cs">
+      <DependentUpon>OO_。_。　　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OO　。0　0。O　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO　。0　0。O　。.Designer.cs">
+      <DependentUpon>OO　。0　0。O　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OO　。　　。。_。。　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO　。　　。。_。。　O.Designer.cs">
+      <DependentUpon>OO　。　　。。_。。　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OO。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO。.Designer.cs">
+      <DependentUpon>OO。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OO。o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO。o.Designer.cs">
+      <DependentUpon>OO。o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="oO。　。。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="oO。　。。。　。.Designer.cs">
+      <DependentUpon>oO。　。。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="oo。。　　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="oo。。　　。。。.Designer.cs">
+      <DependentUpon>oo。。　　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OO。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OO。。　。.Designer.cs">
+      <DependentUpon>OO。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenFileDialogA.cs" />
+    <Compile Include="OpenFileDialogForjs.cs" />
+    <Compile Include="OpenQQMenuEventArgs.cs" />
+    <Compile Include="OuterTableBuilder.cs" />
+    <Compile Include="Output.cs" />
+    <Compile Include="OwerDrawMarkEventArgs.cs" />
+    <Compile Include="o_.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o_.2.Designer.cs">
+      <DependentUpon>o_.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O_.Designer.cs">
+      <DependentUpon>O_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O_0.cs" />
+    <Compile Include="O_00.cs" />
+    <Compile Include="o_000O_O00_.cs" />
+    <Compile Include="o_00O.cs" />
+    <Compile Include="O_00_0.cs" />
+    <Compile Include="o_00_o_O.cs" />
+    <Compile Include="o_00__.cs" />
+    <Compile Include="o_0o0Oo_O_o.cs" />
+    <Compile Include="o_0O0O_o_.cs" />
+    <Compile Include="O_0Oo00Oo0o.cs" />
+    <Compile Include="o_0oo0O.cs" />
+    <Compile Include="o_0OO0oo.cs" />
+    <Compile Include="O_0Ooo.cs" />
+    <Compile Include="O_0OOo0o0.cs" />
+    <Compile Include="O_0Oo_00o.cs" />
+    <Compile Include="O_0o_O.cs" />
+    <Compile Include="o_0O_oo_0o00.cs" />
+    <Compile Include="O_0_00oOO0_.cs" />
+    <Compile Include="o_0_o.cs" />
+    <Compile Include="o_0_o0.cs" />
+    <Compile Include="O_0_OoOoO.cs" />
+    <Compile Include="o_0_oOoOOoO_O.cs" />
+    <Compile Include="o_0_oOO__.cs" />
+    <Compile Include="O_0_O_00_.cs" />
+    <Compile Include="O_0___0.cs" />
+    <Compile Include="O_O.2.cs" />
+    <Compile Include="o_O.cs" />
+    <Compile Include="O_o.Designer.cs">
+      <DependentUpon>O_o.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="O_O000.cs" />
+    <Compile Include="o_O000oOo_o.cs" />
+    <Compile Include="o_O00O____o0_.cs" />
+    <Compile Include="o_o0OOOOo00oO.cs" />
+    <Compile Include="O_O0O_.cs" />
+    <Compile Include="O_o0____O.cs" />
+    <Compile Include="O_oo.cs" />
+    <Compile Include="O_Oo.Designer.cs">
+      <DependentUpon>O_Oo.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="O_OO00.cs" />
+    <Compile Include="O_oO00Oo0o.cs" />
+    <Compile Include="O_OoO.cs" />
+    <Compile Include="o_oOOO0__0.cs" />
+    <Compile Include="O_OooOo0_.cs" />
+    <Compile Include="o_Oooo_0___0.cs" />
+    <Compile Include="O_oooO_ooOO.Designer.cs">
+      <DependentUpon>O_oooO_ooOO.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="O_oO_.2.cs" />
+    <Compile Include="O_Oo_.cs" />
+    <Compile Include="o_oo_oOo__.cs" />
+    <Compile Include="o_OO_Oo_o__.cs" />
+    <Compile Include="o_OO__OOoO0O_.cs" />
+    <Compile Include="O_o_.2.cs" />
+    <Compile Include="o_O_.cs" />
+    <Compile Include="O_o_00Oo00o.cs" />
+    <Compile Include="o_O_0o_o_o_O.cs" />
+    <Compile Include="O_O_o.Designer.cs">
+      <DependentUpon>O_O_o.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="o_O_O00O0O_o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o_O_O00O0O_o.Designer.cs">
+      <DependentUpon>o_O_O00O0O_o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O_O_ooo.cs" />
+    <Compile Include="o_o_OOO_.cs" />
+    <Compile Include="O_O_o_o_O_o.cs" />
+    <Compile Include="o_o_o_O__0_.cs" />
+    <Compile Include="o_o_o___.cs" />
+    <Compile Include="o_o___0_.cs" />
+    <Compile Include="o_o___O___oO.cs" />
+    <Compile Include="O__.2.cs" />
+    <Compile Include="o__.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o__.Designer.cs">
+      <DependentUpon>o__.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O__O00o00_.cs" />
+    <Compile Include="O__o00O_00o.cs" />
+    <Compile Include="o__o00_O.cs" />
+    <Compile Include="o__o0oO0o000_.cs" />
+    <Compile Include="O__o0oO___0.cs" />
+    <Compile Include="o__o0_O0.cs" />
+    <Compile Include="O__OO0__O.cs" />
+    <Compile Include="O__OOo000.Designer.cs">
+      <DependentUpon>O__OOo000.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="O__OO_OOO_.cs" />
+    <Compile Include="o__OO__O0_ooO.cs" />
+    <Compile Include="o__Oo__OOO0_.cs" />
+    <Compile Include="o__O_0O.cs" />
+    <Compile Include="o__O_0O0o.cs" />
+    <Compile Include="O__O__OoO_.cs" />
+    <Compile Include="o___o0_O.cs" />
+    <Compile Include="O__。。　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O__。。　　。。.Designer.cs">
+      <DependentUpon>O__。。　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o_　　　。O。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o_　　　。O。.Designer.cs">
+      <DependentUpon>o_　　　。O。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o_。　。　。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o_。　。　。　　。.Designer.cs">
+      <DependentUpon>o_。　。　。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　0O。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　0O。.Designer.cs">
+      <DependentUpon>O　0O。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　0　。。　_。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　0　。。　_。。.Designer.cs">
+      <DependentUpon>O　0　。。　_。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　o　o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　o　o.Designer.cs">
+      <DependentUpon>O　o　o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　o　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　o　。.Designer.cs">
+      <DependentUpon>O　o　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　O。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　O。.Designer.cs">
+      <DependentUpon>O　O。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　_　　o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　_　　o.Designer.cs">
+      <DependentUpon>o　_　　o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　0.Designer.cs">
+      <DependentUpon>o　　0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　　o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　　o.Designer.cs">
+      <DependentUpon>O　　　o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　o　　0。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　o　　0。.Designer.cs">
+      <DependentUpon>o　　　o　　0。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　　　　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　　　　O.Designer.cs">
+      <DependentUpon>o　　　　　　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　　　　　。　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　　　　　。　。。.Designer.cs">
+      <DependentUpon>o　　　　　　　。　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　　　　　。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　　　　　。。　　。.Designer.cs">
+      <DependentUpon>O　　　　　　。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　　　。。.Designer.cs">
+      <DependentUpon>o　　　　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　　　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　　　。.2.Designer.cs">
+      <DependentUpon>O　　　　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　　。.Designer.cs">
+      <DependentUpon>o　　　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　　。　。。　　_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　　。　。。　　_.Designer.cs">
+      <DependentUpon>o　　　　。　。。　　_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　　。。.Designer.cs">
+      <DependentUpon>o　　　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　。O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　。O.Designer.cs">
+      <DependentUpon>o　　　。O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　　。　。.Designer.cs">
+      <DependentUpon>O　　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　。。　。。_0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　。。　。。_0.Designer.cs">
+      <DependentUpon>o　　　。。　。。_0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　。。。　　　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　。。。　　　　。.Designer.cs">
+      <DependentUpon>o　　　。。。　　　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　　。。。　。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　　。。。　。。。。.Designer.cs">
+      <DependentUpon>o　　　。。。　。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　。0。　。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　。0。　。。　　。.Designer.cs">
+      <DependentUpon>o　　。0。　。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。_.Designer.cs">
+      <DependentUpon>O　　。_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。　。.Designer.cs">
+      <DependentUpon>O　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。　。。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。　。。。　　。.Designer.cs">
+      <DependentUpon>O　　。　。。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。　。。。。。　o。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。　。。。。。　o。.Designer.cs">
+      <DependentUpon>O　　。　。。。。。　o。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　。。　0　。_。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　。。　0　。_。。。.Designer.cs">
+      <DependentUpon>o　　。。　0　。_。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　。。　　_　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　。。　　_　O.Designer.cs">
+      <DependentUpon>o　　。。　　_　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。。　　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。。　　　。。.Designer.cs">
+      <DependentUpon>O　　。。　　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　　。。　。_。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　　。。　。_。.Designer.cs">
+      <DependentUpon>o　　。。　。_。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。。。　　。.Designer.cs">
+      <DependentUpon>O　　。。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　　。。。。。。_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　　。。。。。。_.Designer.cs">
+      <DependentUpon>O　　。。。。。。_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。.2.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。.2.Designer.cs">
+      <DependentUpon>o　。.2.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。.Designer.2.cs">
+      <DependentUpon>O　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。.Designer.cs">
+      <DependentUpon>o　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。0.Designer.cs">
+      <DependentUpon>o　。0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。O_。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。O_。。　　。.Designer.cs">
+      <DependentUpon>O　。O_。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。_。_。　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。_。_。　。。.Designer.cs">
+      <DependentUpon>O　。_。_。　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。　O.Designer.cs">
+      <DependentUpon>o　。　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。　　　o。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。　　　o。。。.Designer.cs">
+      <DependentUpon>O　。　　　o。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。　　。。　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。　　。。　。。。.Designer.cs">
+      <DependentUpon>O　。　　。。　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。　。.Designer.cs">
+      <DependentUpon>o　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。　。　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。　。　O.Designer.cs">
+      <DependentUpon>O　。　。　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。　。　。.Designer.cs">
+      <DependentUpon>O　。　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。　。　。。_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。　。　。。_.Designer.cs">
+      <DependentUpon>o　。　。　。。_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。　。。　o。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。　。。　o。.Designer.cs">
+      <DependentUpon>O　。　。。　o。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。.2.Designer.cs">
+      <DependentUpon>o　。。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。.3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。.3.Designer.cs">
+      <DependentUpon>O　。。.3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。.Designer.cs">
+      <DependentUpon>O　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。0　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。0　。.2.Designer.cs">
+      <DependentUpon>o　。。0　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。0　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。0　。.Designer.cs">
+      <DependentUpon>O　。。0　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。0。O　　。　　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。0。O　　。　　O.Designer.cs">
+      <DependentUpon>o　。。0。O　　。　　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。O。o。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。O。o。.Designer.cs">
+      <DependentUpon>O　。。O。o。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。　　O　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。　　O　O.Designer.cs">
+      <DependentUpon>O　。。　　O　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。　　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。　　　。.Designer.cs">
+      <DependentUpon>O　。。　　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。　　　。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。　　　。。。。.Designer.cs">
+      <DependentUpon>O　。。　　　。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。　　。　　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。　　。　　　。　。.Designer.cs">
+      <DependentUpon>o　。。　　。　　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。　。　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。　。　　。。.Designer.cs">
+      <DependentUpon>O　。。　。　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。　。　。.Designer.cs">
+      <DependentUpon>o　。。　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。　。。.Designer.cs">
+      <DependentUpon>O　。。　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。　。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。　。。　　。.Designer.cs">
+      <DependentUpon>o　。。　。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O　。。。.Designer.cs">
+      <DependentUpon>O　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。。　O。_。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。。　O。_。.Designer.cs">
+      <DependentUpon>o　。。。　O。_。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。。　　　　。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。。　　　　。。　。.Designer.cs">
+      <DependentUpon>o　。。。　　　　。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o　。。。　　。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o　。。。　　。。。。.Designer.cs">
+      <DependentUpon>o　。。。　　。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。.2.Designer.cs">
+      <DependentUpon>o。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。.3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。.3.Designer.cs">
+      <DependentUpon>O。.3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。.Designer.cs">
+      <DependentUpon>o。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。0.Designer.cs">
+      <DependentUpon>O。0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。0。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。0。　。.Designer.cs">
+      <DependentUpon>O。0。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。O.Designer.cs">
+      <DependentUpon>O。O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。O。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。O。.Designer.cs">
+      <DependentUpon>O。O。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。O。_。　。0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。O。_。　。0.Designer.cs">
+      <DependentUpon>O。O。_。　。0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。_。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。_。　。.Designer.cs">
+      <DependentUpon>o。_。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　0　。。　。　0。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　0　。。　。　0。.Designer.cs">
+      <DependentUpon>O。　　0　。。　。　0。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　O.Designer.cs">
+      <DependentUpon>o。　　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　O。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　O。.Designer.cs">
+      <DependentUpon>o。　　O。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　_。　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　_。　。　。.Designer.cs">
+      <DependentUpon>o。　　_。　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　　_　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　　_　。.Designer.cs">
+      <DependentUpon>o。　　　_　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　　　　。　。o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　　　　。　。o.Designer.cs">
+      <DependentUpon>o。　　　　　。　。o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　　　。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　　　。　　。.Designer.cs">
+      <DependentUpon>O。　　　　。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　　　。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　　　。。。。.Designer.cs">
+      <DependentUpon>o。　　　　。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　　。0。　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　　。0。　　。　。.Designer.cs">
+      <DependentUpon>O。　　　。0。　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　。.2.Designer.cs">
+      <DependentUpon>O。　　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　。.Designer.cs">
+      <DependentUpon>O。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　。　。.Designer.cs">
+      <DependentUpon>O。　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　　。。。_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　　。。。_.Designer.cs">
+      <DependentUpon>o。　　。。。_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　。。。　　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　。。。　　。.2.Designer.cs">
+      <DependentUpon>O。　　。。。　　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　　。。。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　　。。。　　。.Designer.cs">
+      <DependentUpon>O。　　。。。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。.2.Designer.cs">
+      <DependentUpon>O。　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。.3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。.3.Designer.cs">
+      <DependentUpon>O。　。.3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　。.4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　。.4.Designer.cs">
+      <DependentUpon>o。　。.4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。.Designer.cs">
+      <DependentUpon>O。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。_.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。_.Designer.cs">
+      <DependentUpon>O。　。_.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。　　　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。　　　　。　。.Designer.cs">
+      <DependentUpon>O。　。　　　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。　　　。　　O.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。　　　。　　O.Designer.cs">
+      <DependentUpon>O。　。　　　。　　O.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。　　　。　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。　　　。　。。。.Designer.cs">
+      <DependentUpon>O。　。　　　。　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　。　　。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　。　　。。　。.Designer.cs">
+      <DependentUpon>o。　。　　。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　。　。.Designer.cs">
+      <DependentUpon>o。　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　。　。　0　o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　。　。　0　o.Designer.cs">
+      <DependentUpon>o。　。　。　0　o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。　。　o。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。　。　o。.Designer.cs">
+      <DependentUpon>O。　。　。　o。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。.2.Designer.cs">
+      <DependentUpon>O。　。。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。.3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。.3.Designer.cs">
+      <DependentUpon>O。　。。.3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。.Designer.cs">
+      <DependentUpon>O。　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　。。　o　　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　。。　o　　。　。.Designer.cs">
+      <DependentUpon>o。　。。　o　　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。　O。O。0。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。　O。O。0。.Designer.cs">
+      <DependentUpon>O。　。。　O。O。0。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。　　。。.Designer.cs">
+      <DependentUpon>O。　。。　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。　。。　　　o.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。　。。　　　o.Designer.cs">
+      <DependentUpon>O。　。。　。。　　　o.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。　。。　。。　　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。　。。　。。　　。。。.Designer.cs">
+      <DependentUpon>O。　。。　。。　　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。　。。。0_。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。　。。。0_。.Designer.cs">
+      <DependentUpon>o。　。。。0_。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。.2.Designer.cs">
+      <DependentUpon>o。。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。.Designer.cs">
+      <DependentUpon>O。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。0。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。0。.Designer.cs">
+      <DependentUpon>o。。0。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。O。　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。O。　　。.Designer.cs">
+      <DependentUpon>O。。O。　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。_　。　。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。_　。　。。。.Designer.cs">
+      <DependentUpon>o。。_　。　。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。　0.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。　0.Designer.cs">
+      <DependentUpon>o。。　0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。　　o　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。　　o　。　。.Designer.cs">
+      <DependentUpon>O。。　　o　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。　　　。　_。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。　　　。　_。。.Designer.cs">
+      <DependentUpon>o。。　　　。　_。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。　　。　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。　　。　。　。.Designer.cs">
+      <DependentUpon>o。。　　。　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。　　。。.Designer.cs">
+      <DependentUpon>O。。　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。　。　　　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。　。　　　。.Designer.cs">
+      <DependentUpon>O。。　。　　　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。　。　。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。　。　。.2.Designer.cs">
+      <DependentUpon>o。。　。　。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。　。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。　。　。.Designer.cs">
+      <DependentUpon>o。。　。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。。.Designer.cs">
+      <DependentUpon>O。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。。　　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。。　　　。。.Designer.cs">
+      <DependentUpon>o。。。　　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。。　。.Designer.cs">
+      <DependentUpon>o。。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。。　。。　。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。。　。。　。。。。.Designer.cs">
+      <DependentUpon>o。。。　。。　。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。。。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。。。.2.Designer.cs">
+      <DependentUpon>o。。。。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。。。.Designer.cs">
+      <DependentUpon>O。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。。。　　。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。。。　　。。.Designer.cs">
+      <DependentUpon>O。。。。　　。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。。。　。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。。。　。.Designer.cs">
+      <DependentUpon>o。。。。　。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。。。　。　_。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。。。　。　_。。.Designer.cs">
+      <DependentUpon>O。。。。　。　_。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="O。。。。。.2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="O。。。。。.2.Designer.cs">
+      <DependentUpon>O。。。。。.2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="o。。。。。.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="o。。。。。.Designer.cs">
+      <DependentUpon>o。。。。。.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PageFooterEventArgs.cs" />
+    <Compile Include="PageHeaderEventArgs.cs" />
+    <Compile Include="PainterProperty.cs" />
+    <Compile Include="PanelProperty.cs" />
+    <Compile Include="ParentChildPair.cs" />
+    <Compile Include="ParsingEventArgs.cs" />
+    <Compile Include="PDFCreator.cs" />
+    <Compile Include="PDFSource.cs" />
+    <Compile Include="PDFViewerProperty.cs" />
+    <Compile Include="PictureBoxProperty.cs" />
+    <Compile Include="PictureViewer.Designer.cs">
+      <DependentUpon>PictureViewer.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="PictureViewerProperty.cs" />
+    <Compile Include="Port.cs" />
+    <Compile Include="PriceTable.cs" />
+    <Compile Include="PrintDoc.cs" />
+    <Compile Include="PrintInfo.cs" />
+    <Compile Include="PrintPageProperty.cs" />
+    <Compile Include="Process.cs" />
+    <Compile Include="ProgressBarProperty.cs" />
+    <Compile Include="ProjectConfig.cs" />
+    <Compile Include="ProjectProperty.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyBase.cs" />
+    <Compile Include="PY.cs" />
+    <Compile Include="PYJS.cs" />
+    <Compile Include="QueryBuilder.cs" />
+    <Compile Include="RadioButtonProperty.cs" />
+    <Compile Include="ReceivedCallEventArgs.cs" />
+    <Compile Include="RecordGridProperty.cs" />
+    <Compile Include="Relation.cs" />
+    <Compile Include="Report.cs" />
+    <Compile Include="ReportCollection.cs" />
+    <Compile Include="ReportProperty.cs" />
+    <Compile Include="RequestEventArgs.cs" />
+    <Compile Include="Ribbon.cs" />
+    <Compile Include="RibbonApplicationMenu.cs" />
+    <Compile Include="RibbonBase.cs" />
+    <Compile Include="RibbonBottomToolBar.cs" />
+    <Compile Include="RibbonButton.cs" />
+    <Compile Include="RibbonButtonEventArgs.cs" />
+    <Compile Include="RibbonCheckBox.cs" />
+    <Compile Include="RibbonCheckBoxEventArgs.cs" />
+    <Compile Include="RibbonCodeReportList.cs" />
+    <Compile Include="RibbonColorPicker.cs" />
+    <Compile Include="RibbonColorPickerEventArgs.cs" />
+    <Compile Include="RibbonComboBox.cs" />
+    <Compile Include="RibbonComboBoxEventArgs.cs" />
+    <Compile Include="RibbonConfigToolBar.cs" />
+    <Compile Include="RibbonCrossTableList.cs" />
+    <Compile Include="RibbonDatePicker.cs" />
+    <Compile Include="RibbonDatePickerEventArgs.cs" />
+    <Compile Include="RibbonDropDownItem.cs" />
+    <Compile Include="RibbonEventArgs.cs" />
+    <Compile Include="RibbonExcelReportList.cs" />
+    <Compile Include="RibbonFontComboBox.cs" />
+    <Compile Include="RibbonFontComboBoxEventArgs.cs" />
+    <Compile Include="RibbonGallery.cs" />
+    <Compile Include="RibbonGalleryEventArgs.cs" />
+    <Compile Include="RibbonGalleryItem.cs" />
+    <Compile Include="RibbonGroup.cs" />
+    <Compile Include="RibbonGroupEventArgs.cs" />
+    <Compile Include="RibbonGroupTableList.cs" />
+    <Compile Include="RibbonItem.cs" />
+    <Compile Include="RibbonItemCollectionEditor.cs" />
+    <Compile Include="RibbonItemContainer.cs" />
+    <Compile Include="RibbonItemTypeEnum.cs" />
+    <Compile Include="RibbonLabel.cs" />
+    <Compile Include="RibbonLabelEventArgs.cs" />
+    <Compile Include="RibbonMenuButton.cs" />
+    <Compile Include="RibbonMenuButtonEventArgs.cs" />
+    <Compile Include="RibbonMenuJs.cs" />
+    <Compile Include="RibbonMenu\ApplicationMenu.cs" />
+    <Compile Include="RibbonMenu\BottomToolBar.cs" />
+    <Compile Include="RibbonMenu\Button.cs" />
+    <Compile Include="RibbonMenu\CheckBox.cs" />
+    <Compile Include="RibbonMenu\ColorPicker.cs" />
+    <Compile Include="RibbonMenu\ComboBox.cs" />
+    <Compile Include="RibbonMenu\ConfigBar.cs" />
+    <Compile Include="RibbonMenu\ContextCommand.cs" />
+    <Compile Include="RibbonMenu\ContextCommandCollection.cs" />
+    <Compile Include="RibbonMenu\ContextCommandEnumerator.cs" />
+    <Compile Include="RibbonMenu\ContextCommandMenu.cs" />
+    <Compile Include="RibbonMenu\ContextMenu.cs" />
+    <Compile Include="RibbonMenu\ContextMenuCollection.cs" />
+    <Compile Include="RibbonMenu\ContextMenuEnumerator.cs" />
+    <Compile Include="RibbonMenu\DatePicker.cs" />
+    <Compile Include="RibbonMenu\EditBox.cs" />
+    <Compile Include="RibbonMenu\FontComboBox.cs" />
+    <Compile Include="RibbonMenu\Gallery.cs" />
+    <Compile Include="RibbonMenu\GalleryItem.cs" />
+    <Compile Include="RibbonMenu\GalleryItemCollection.cs" />
+    <Compile Include="RibbonMenu\GalleryItemEnumerator.cs" />
+    <Compile Include="RibbonMenu\Group.cs" />
+    <Compile Include="RibbonMenu\Label.cs" />
+    <Compile Include="RibbonMenu\MenuButton.cs" />
+    <Compile Include="RibbonMenu\NumericBox.cs" />
+    <Compile Include="RibbonMenu\ProgressBar.cs" />
+    <Compile Include="RibbonMenu\Qat.cs" />
+    <Compile Include="RibbonMenu\RibbonGroupCollection.cs" />
+    <Compile Include="RibbonMenu\RibbonGroupEnumerator.cs" />
+    <Compile Include="RibbonMenu\RibbonItem.cs" />
+    <Compile Include="RibbonMenu\RibbonItemCollection.cs" />
+    <Compile Include="RibbonMenu\RibbonItemEnumerator.cs" />
+    <Compile Include="RibbonMenu\RibbonTabCollection.cs" />
+    <Compile Include="RibbonMenu\RibbonTabEnumerator.cs" />
+    <Compile Include="RibbonMenu\RibbonTabGroupCollection.cs" />
+    <Compile Include="RibbonMenu\RibbonTabGroupEnumerator.cs" />
+    <Compile Include="RibbonMenu\Separator.cs" />
+    <Compile Include="RibbonMenu\SplitButton.cs" />
+    <Compile Include="RibbonMenu\StatusBar.cs" />
+    <Compile Include="RibbonMenu\Tab.cs" />
+    <Compile Include="RibbonMenu\TabGroup.cs" />
+    <Compile Include="RibbonMenu\TextBox.cs" />
+    <Compile Include="RibbonMenu\TimePicker.cs" />
+    <Compile Include="RibbonMenu\ToggleButton.cs" />
+    <Compile Include="RibbonMenu\ToggleGroup.cs" />
+    <Compile Include="RibbonMenu\ToolBar.cs" />
+    <Compile Include="RibbonMenu\TopToolBar.cs" />
+    <Compile Include="RibbonMenu\TrackBar.cs" />
+    <Compile Include="RibbonNumericBox.cs" />
+    <Compile Include="RibbonNumericBoxEventArgs.cs" />
+    <Compile Include="RibbonPaneEnum.cs" />
+    <Compile Include="RibbonPaperList.cs" />
+    <Compile Include="RibbonProgressBar.cs" />
+    <Compile Include="RibbonProgressBarEventArgs.cs" />
+    <Compile Include="RibbonQat.cs" />
+    <Compile Include="RibbonSeparator.cs" />
+    <Compile Include="RibbonSeparatorEventArgs.cs" />
+    <Compile Include="RibbonSplitButton.cs" />
+    <Compile Include="RibbonSplitButtonEventArgs.cs" />
+    <Compile Include="RibbonSubtotalModeList.cs" />
+    <Compile Include="RibbonTab.cs" />
+    <Compile Include="RibbonTabCollection.cs" />
+    <Compile Include="RibbonTabEventArgs.cs" />
+    <Compile Include="RibbonTableViewList.cs" />
+    <Compile Include="RibbonTextBox.cs" />
+    <Compile Include="RibbonTextBoxEventArgs.cs" />
+    <Compile Include="RibbonTimePicker.cs" />
+    <Compile Include="RibbonTimePickerEventArgs.cs" />
+    <Compile Include="RibbonToggleButton.cs" />
+    <Compile Include="RibbonToggleButtonEventArgs.cs" />
+    <Compile Include="RibbonToggleGroup.cs" />
+    <Compile Include="RibbonToggleGroupEventArgs.cs" />
+    <Compile Include="RibbonToolBar.cs" />
+    <Compile Include="RibbonToolBarEventArgs.cs" />
+    <Compile Include="RibbonTopTab.cs" />
+    <Compile Include="RibbonTopTabCollection.cs" />
+    <Compile Include="RibbonTopToolBar.cs" />
+    <Compile Include="RibbonTrackBar.cs" />
+    <Compile Include="RibbonTrackBarEventArgs.cs" />
+    <Compile Include="RibbonWindowList.cs" />
+    <Compile Include="RibbonWordReportList.cs" />
+    <Compile Include="Row.cs" />
+    <Compile Include="RowColEventArgs.cs" />
+    <Compile Include="RowCollection.cs" />
+    <Compile Include="RowColPositionEventArgs.cs" />
+    <Compile Include="SaveFileDialogA.cs" />
+    <Compile Include="SaveFileDialogForjs.cs" />
+    <Compile Include="ScriptDialogOpeningEventArgs.cs" />
+    <Compile Include="SendkeysJs.cs" />
+    <Compile Include="SendTypeEnum.cs" />
+    <Compile Include="SentMsgStatusEventArgs.cs" />
+    <Compile Include="Server_ChangeUserPasswordEventArgs.cs" />
+    <Compile Include="Server_MessageEventargs.cs" />
+    <Compile Include="Server_UserEventArgs.cs" />
+    <Compile Include="Server_UserLoggingEventArgs.cs" />
+    <Compile Include="Server_UserLogoutEventArgs.cs" />
+    <Compile Include="SetupEditorEventArgs.cs" />
+    <Compile Include="ShowErrorMessageEventArgs.cs" />
+    <Compile Include="SimpleNodeProperty.cs" />
+    <Compile Include="SortEventArgs.cs" />
+    <Compile Include="SourceChangedEventArgs.cs" />
+    <Compile Include="SplitContainerProperty.cs" />
+    <Compile Include="SQLCommand.cs" />
+    <Compile Include="SQLCrossTableBuilder.cs" />
+    <Compile Include="SQLGroupTableBuilder.cs" />
+    <Compile Include="SQLJoinTableBuilder.cs" />
+    <Compile Include="StatusBar.cs" />
+    <Compile Include="StockTable.cs" />
+    <Compile Include="StripCollection.cs" />
+    <Compile Include="StripItemCollection.cs" />
+    <Compile Include="StripItemEventArgs.cs" />
+    <Compile Include="StripItemTypeEnum.cs" />
+    <Compile Include="StripItemTypeEnum2.cs" />
+    <Compile Include="StripTypeEnum.cs" />
+    <Compile Include="StripTypeEnum2.cs" />
+    <Compile Include="StructureCompareResult.cs" />
+    <Compile Include="SubtotalGroup.cs" />
+    <Compile Include="SubtotalGroupCollection.cs" />
+    <Compile Include="SubtotalModeProperty.cs" />
+    <Compile Include="Syscmd\Column.cs" />
+    <Compile Include="Syscmd\Edit.cs" />
+    <Compile Include="Syscmd\Filter.cs" />
+    <Compile Include="Syscmd\GridTree.cs" />
+    <Compile Include="Syscmd\Project.cs" />
+    <Compile Include="Syscmd\Row.cs" />
+    <Compile Include="Syscmd\Sort.cs" />
+    <Compile Include="Syscmd\Table.cs" />
+    <Compile Include="TabControlProperty.cs" />
+    <Compile Include="Table.cs" />
+    <Compile Include="TableCollection.cs" />
+    <Compile Include="TableDataMap.cs" />
+    <Compile Include="TableEventArgs.cs" />
+    <Compile Include="TableGridProperty.cs" />
+    <Compile Include="TableProperty.cs" />
+    <Compile Include="TableViewProperty.cs" />
+    <Compile Include="TabPageChangingEventArgs.cs" />
+    <Compile Include="TabPageCollection.cs" />
+    <Compile Include="TempBindingTable.cs" />
+    <Compile Include="tempDataTableCollection.cs" />
+    <Compile Include="TextBoxProperty.cs" />
+    <Compile Include="TextImageRelationEnum.cs" />
+    <Compile Include="TextPositionEnum.cs" />
+    <Compile Include="TileSoureEnum.cs" />
+    <Compile Include="Timer.cs" />
+    <Compile Include="TimerCollection.cs" />
+    <Compile Include="TimerProperty.cs" />
+    <Compile Include="TimeSpanBoxProperty.cs" />
+    <Compile Include="TopicBarProperty.cs" />
+    <Compile Include="TopicLinkCollection.cs" />
+    <Compile Include="TopicLinkEventArgs.cs" />
+    <Compile Include="TopicLinkProperty.cs" />
+    <Compile Include="TopicPageCollection.cs" />
+    <Compile Include="TopicPageEventArgs.cs" />
+    <Compile Include="TopicPageProperty.cs" />
+    <Compile Include="TotalCollection.cs" />
+    <Compile Include="TotalOn.cs" />
+    <Compile Include="TrackBarProperty.cs" />
+    <Compile Include="TreeNodeEditEventArgs.cs" />
+    <Compile Include="TreeTypeEnum.cs" />
+    <Compile Include="TreeViewEventArgs.cs" />
+    <Compile Include="TreeViewProperty.cs" />
+    <Compile Include="UDPClient.cs" />
+    <Compile Include="UDPClient_MessageReceived.cs" />
+    <Compile Include="UKey.cs" />
+    <Compile Include="UpdateRowEventArgs.cs" />
+    <Compile Include="UpDownButtonClickEventArgs.cs" />
+    <Compile Include="UserFunctions.cs" />
+    <Compile Include="UserInfo.cs" />
+    <Compile Include="UserInfos.cs" />
+    <Compile Include="UserProperty.cs" />
+    <Compile Include="ValidateEditEventArgs.cs" />
+    <Compile Include="VarsCollection.cs" />
+    <Compile Include="VectorRecord.cs" />
+    <Compile Include="VirtualLayer.cs" />
+    <Compile Include="VirtualTileSource.cs" />
+    <Compile Include="VisualStyleEnum.cs" />
+    <Compile Include="wActionMenu.cs" />
+    <Compile Include="wActionSheet.cs" />
+    <Compile Include="wArticle.cs" />
+    <Compile Include="wButton.cs" />
+    <Compile Include="wButtonGroup.cs" />
+    <Compile Include="wCheck.cs" />
+    <Compile Include="wCheckGroup.cs" />
+    <Compile Include="wDataList.cs" />
+    <Compile Include="wDialog.cs" />
+    <Compile Include="WebBrowserProperty.cs" />
+    <Compile Include="WebMessageReceivedEventArgs.cs" />
+    <Compile Include="WebResourceRequestedEventArgs.cs" />
+    <Compile Include="WebResourceResponseReceivedEventArgs.cs" />
+    <Compile Include="WebViewer.cs" />
+    <Compile Include="WebViewerProperty.cs" />
+    <Compile Include="WeChatMessageReceived.cs" />
+    <Compile Include="wElement.cs" />
+    <Compile Include="weMessageReceived.cs" />
+    <Compile Include="wForm.cs" />
+    <Compile Include="wGallery.cs" />
+    <Compile Include="wGrid.cs" />
+    <Compile Include="wGridCell.cs" />
+    <Compile Include="wGroupTitle.cs" />
+    <Compile Include="wImage.cs" />
+    <Compile Include="WinForm\BarCode.cs" />
+    <Compile Include="WinForm\BarCodeBuilder.cs" />
+    <Compile Include="WinForm\Button.cs" />
+    <Compile Include="WinForm\Calendar.cs" />
+    <Compile Include="WinForm\Chart.cs" />
+    <Compile Include="WinForm\ChartAxis.cs" />
+    <Compile Include="WinForm\ChartDataArray.cs" />
+    <Compile Include="WinForm\ChartSerialCollection.cs" />
+    <Compile Include="WinForm\ChartSeries.cs" />
+    <Compile Include="WinForm\CheckBox.cs" />
+    <Compile Include="WinForm\CheckedComboBox.cs" />
+    <Compile Include="WinForm\CheckedListBox.cs" />
+    <Compile Include="WinForm\ColorLabel.cs" />
+    <Compile Include="WinForm\ColorPicker.cs" />
+    <Compile Include="WinForm\ComboBox.cs" />
+    <Compile Include="WinForm\Control.cs" />
+    <Compile Include="WinForm\DateTimePicker.cs" />
+    <Compile Include="WinForm\DropDownBox.cs" />
+    <Compile Include="WinForm\FileManager.cs" />
+    <Compile Include="WinForm\FilterTree.cs" />
+    <Compile Include="WinForm\FontPicker.cs" />
+    <Compile Include="WinForm\Form.cs" />
+    <Compile Include="WinForm\GanttView.cs" />
+    <Compile Include="WinForm\Gauges.cs" />
+    <Compile Include="WinForm\GroupBox.cs" />
+    <Compile Include="WinForm\InlineTree.cs" />
+    <Compile Include="WinForm\Label.cs" />
+    <Compile Include="WinForm\LayersTree.cs" />
+    <Compile Include="WinForm\Line.cs" />
+    <Compile Include="WinForm\ListBox.cs" />
+    <Compile Include="WinForm\ListView.cs" />
+    <Compile Include="WinForm\ListViewCell.cs" />
+    <Compile Include="WinForm\ListViewColumn.cs" />
+    <Compile Include="WinForm\ListViewGroup.cs" />
+    <Compile Include="WinForm\ListViewRow.cs" />
+    <Compile Include="WinForm\LoadTree.cs" />
+    <Compile Include="WinForm\Map.cs" />
+    <Compile Include="WinForm\NavBar.cs" />
+    <Compile Include="WinForm\NavPage.cs" />
+    <Compile Include="WinForm\NumericComboBox.cs" />
+    <Compile Include="WinForm\Painter.cs" />
+    <Compile Include="WinForm\Panel.cs" />
+    <Compile Include="WinForm\PDFViewer.cs" />
+    <Compile Include="WinForm\PictureBox.cs" />
+    <Compile Include="WinForm\PictureViewer.cs" />
+    <Compile Include="WinForm\ProgressBar.cs" />
+    <Compile Include="WinForm\RadioButton.cs" />
+    <Compile Include="WinForm\RecordGrid.cs" />
+    <Compile Include="WinForm\SplitContainer.cs" />
+    <Compile Include="WinForm\SplitPanel.cs" />
+    <Compile Include="WinForm\Strip.cs" />
+    <Compile Include="WinForm\StripItem.cs" />
+    <Compile Include="WinForm\TabControl.cs" />
+    <Compile Include="WinForm\Table.cs" />
+    <Compile Include="WinForm\TabPage.cs" />
+    <Compile Include="WinForm\TextBox.cs" />
+    <Compile Include="WinForm\TimeSpanBox.cs" />
+    <Compile Include="WinForm\TopicBar.cs" />
+    <Compile Include="WinForm\TopicLink.cs" />
+    <Compile Include="WinForm\TopicPage.cs" />
+    <Compile Include="WinForm\TrackBar.cs" />
+    <Compile Include="WinForm\TreeNode.cs" />
+    <Compile Include="WinForm\TreeNodes.cs" />
+    <Compile Include="WinForm\TreeView.cs" />
+    <Compile Include="WinForm\WebBrowser.cs" />
+    <Compile Include="WinForm\WebViewer.cs" />
+    <Compile Include="wInput.cs" />
+    <Compile Include="wInputCell.cs" />
+    <Compile Include="wInputGroup.cs" />
+    <Compile Include="wLabel.cs" />
+    <Compile Include="wListGroup.cs" />
+    <Compile Include="wListIem.cs" />
+    <Compile Include="wMsgPage.cs" />
+    <Compile Include="WordCreator.cs" />
+    <Compile Include="WordReport.cs" />
+    <Compile Include="Word\Report.cs" />
+    <Compile Include="Word\ReportCollection.cs" />
+    <Compile Include="Word\ReportProperty.cs" />
+    <Compile Include="Word\WordFunctions.cs" />
+    <Compile Include="wPage.cs" />
+    <Compile Include="wPageFooter.cs" />
+    <Compile Include="wPageTitle.cs" />
+    <Compile Include="wPanel.cs" />
+    <Compile Include="wPanelGroup.cs" />
+    <Compile Include="wPreview.cs" />
+    <Compile Include="wProgress.cs" />
+    <Compile Include="wRadioGroup.cs" />
+    <Compile Include="wRadion.cs" />
+    <Compile Include="wRawHtml.cs" />
+    <Compile Include="wRowCollection.cs" />
+    <Compile Include="WsConnectResult.cs" />
+    <Compile Include="wSelect.cs" />
+    <Compile Include="wSwitch.cs" />
+    <Compile Include="wTabbar.cs" />
+    <Compile Include="wTabButton.cs" />
+    <Compile Include="wTable.cs" />
+    <Compile Include="wTableRow.cs" />
+    <Compile Include="wTextArea.cs" />
+    <Compile Include="wToast.cs" />
+    <Compile Include="wToptips.cs" />
+    <Compile Include="wui.cs" />
+    <Compile Include="wUploader.cs" />
+    <Compile Include="wVcodeButton.cs" />
+    <Compile Include="WXBizCrypt.cs" />
+    <Compile Include="XLS\a.cs" />
+    <Compile Include="XLS\AlignHorzEnum.cs" />
+    <Compile Include="XLS\AlignVertEnum.cs" />
+    <Compile Include="XLS\b.cs" />
+    <Compile Include="XLS\Book.cs" />
+    <Compile Include="XLS\c.cs" />
+    <Compile Include="XLS\Cell.cs" />
+    <Compile Include="XLS\Col.cs" />
+    <Compile Include="XLS\ColColection.cs" />
+    <Compile Include="XLS\DiagonalEnum.cs" />
+    <Compile Include="XLS\LineStyleEnum.cs" />
+    <Compile Include="XLS\Picture.cs" />
+    <Compile Include="XLS\PrintSetting.cs" />
+    <Compile Include="XLS\Report.cs" />
+    <Compile Include="XLS\ReportCollection.cs" />
+    <Compile Include="XLS\ReportProperty.cs" />
+    <Compile Include="XLS\Row.cs" />
+    <Compile Include="XLS\RowCollection.cs" />
+    <Compile Include="XLS\Sheet.cs" />
+    <Compile Include="XLS\SheetCollection.cs" />
+    <Compile Include="XLS\Style.cs" />
+    <Compile Include="XLS\XLSFunctions.cs" />
+    <Compile Include="XObject.cs" />
+    <Compile Include="YieldTable.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="af.resx">
+      <DependentUpon>af.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="C1\Win\C1GanttView\4.resx" />
+    <EmbeddedResource Include="ControlHolder.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ControlHolder.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="d0.resx">
+      <DependentUpon>d0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="di.resx">
+      <DependentUpon>di.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="du.resx">
+      <DependentUpon>du.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ef.resx">
+      <DependentUpon>ef.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ev.resx">
+      <DependentUpon>ev.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="exe.licenses" />
+    <EmbeddedResource Include="f4.resx">
+      <DependentUpon>f4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileManager.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>FileManager.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPanel.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FormPanel.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="g1.resx">
+      <DependentUpon>g1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="g2.resx">
+      <DependentUpon>g2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gg.resx">
+      <DependentUpon>gg.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gv.resx">
+      <DependentUpon>gv.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="hy.resx">
+      <DependentUpon>hy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="j6.resx">
+      <DependentUpon>j6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ji.resx">
+      <DependentUpon>ji.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="jp.resx">
+      <DependentUpon>jp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="k0.resx">
+      <DependentUpon>k0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="kw.resx">
+      <DependentUpon>kw.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="lx.resx">
+      <DependentUpon>lx.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="me.resx">
+      <DependentUpon>me.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My\Resources\Foxtable.Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Foxtable.Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O.2.resx">
+      <DependentUpon>O.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o.3.resx">
+      <DependentUpon>o.3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O.4.resx">
+      <DependentUpon>O.4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O.resx">
+      <DependentUpon>O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O00o_o.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O00o_o.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O0oo_0Oo_o0.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O0oo_0Oo_o0.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o0o_O00oo_0o_.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>o0o_O00oo_0o_.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O0　　。　　。。。.resx">
+      <DependentUpon>O0　　。　　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O0　。.resx">
+      <DependentUpon>O0　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O0　。。　。.resx">
+      <DependentUpon>O0　。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oO0.resx">
+      <DependentUpon>oO0.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oO0oooOo.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>oO0oooOo.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oo0_.resx">
+      <DependentUpon>oo0_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ooo00___oo0o.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Ooo00___oo0o.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Ooo0___.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Ooo0___.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OOOo__0o.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>OOOo__0o.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oOo_ooo00OoOO.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>oOo_ooo00OoOO.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OOO。。　o。_。。.resx">
+      <DependentUpon>OOO。。　o。_。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oO_0OOO.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>oO_0OOO.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OO_。_。　　。。。.resx">
+      <DependentUpon>OO_。_。　　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OO　。0　0。O　。.resx">
+      <DependentUpon>OO　。0　0。O　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OO　。　　。。_。。　O.resx">
+      <DependentUpon>OO　。　　。。_。。　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OO。.resx">
+      <DependentUpon>OO。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OO。o.resx">
+      <DependentUpon>OO。o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oO。　。。。　。.resx">
+      <DependentUpon>oO。　。。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="oo。。　　。。。.resx">
+      <DependentUpon>oo。。　　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OO。。　。.resx">
+      <DependentUpon>OO。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o_.2.resx">
+      <DependentUpon>o_.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O_.resx">
+      <DependentUpon>O_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O_o.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O_o.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O_Oo.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O_Oo.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O_oooO_ooOO.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O_oooO_ooOO.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O_O_o.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O_O_o.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o__.resx">
+      <DependentUpon>o__.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O__OOo000.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>O__OOo000.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O__。。　　。。.resx">
+      <DependentUpon>O__。。　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o_　　　。O。.resx">
+      <DependentUpon>o_　　　。O。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o_。　。　。　　。.resx">
+      <DependentUpon>o_。　。　。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　0O。.resx">
+      <DependentUpon>O　0O。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　0　。。　_。。.resx">
+      <DependentUpon>O　0　。。　_。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　o　o.resx">
+      <DependentUpon>O　o　o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　o　。.resx">
+      <DependentUpon>O　o　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　O。.resx">
+      <DependentUpon>O　O。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　_　　o.resx">
+      <DependentUpon>o　_　　o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　0.resx">
+      <DependentUpon>o　　0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　　o.resx">
+      <DependentUpon>O　　　o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　o　　0。.resx">
+      <DependentUpon>o　　　o　　0。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　　　　O.resx">
+      <DependentUpon>o　　　　　　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　　　　　。　。。.resx">
+      <DependentUpon>o　　　　　　　。　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　　　　　。。　　。.resx">
+      <DependentUpon>O　　　　　　。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　　　。。.resx">
+      <DependentUpon>o　　　　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　　　。.2.resx">
+      <DependentUpon>O　　　　。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　　。.resx">
+      <DependentUpon>o　　　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　　。　。。　　_.resx">
+      <DependentUpon>o　　　　。　。。　　_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　　。。.resx">
+      <DependentUpon>o　　　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　。O.resx">
+      <DependentUpon>o　　　。O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　　。　。.resx">
+      <DependentUpon>O　　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　。。　。。_0.resx">
+      <DependentUpon>o　　　。。　。。_0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　。。。　　　　。.resx">
+      <DependentUpon>o　　　。。。　　　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　　。。。　。。。。.resx">
+      <DependentUpon>o　　　。。。　。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　。0。　。。　　。.resx">
+      <DependentUpon>o　　。0。　。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。_.resx">
+      <DependentUpon>O　　。_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。　。.resx">
+      <DependentUpon>O　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。　。。。　　。.resx">
+      <DependentUpon>O　　。　。。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。　。。。。。　o。.resx">
+      <DependentUpon>O　　。　。。。。。　o。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　。。　0　。_。。。.resx">
+      <DependentUpon>o　　。。　0　。_。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　。。　　_　O.resx">
+      <DependentUpon>o　　。。　　_　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。。　　　。。.resx">
+      <DependentUpon>O　　。。　　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　　。。　。_。.resx">
+      <DependentUpon>o　　。。　。_。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。。。　　。.resx">
+      <DependentUpon>O　　。。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　　。。。。。。_.resx">
+      <DependentUpon>O　　。。。。。。_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。.2.resx">
+      <DependentUpon>o　。.2.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。.resx">
+      <DependentUpon>o　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。0.resx">
+      <DependentUpon>o　。0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。O_。。　　。.resx">
+      <DependentUpon>O　。O_。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。_。_。　。。.resx">
+      <DependentUpon>O　。_。_。　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。　O.resx">
+      <DependentUpon>o　。　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。　　　o。。。.resx">
+      <DependentUpon>O　。　　　o。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。　　。。　。。。.resx">
+      <DependentUpon>O　。　　。。　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。　。.resx">
+      <DependentUpon>o　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。　。　O.resx">
+      <DependentUpon>O　。　。　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。　。　。.resx">
+      <DependentUpon>O　。　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。　。　。。_.resx">
+      <DependentUpon>o　。　。　。。_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。　。。　o。.resx">
+      <DependentUpon>O　。　。。　o。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。.2.resx">
+      <DependentUpon>o　。。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。.3.resx">
+      <DependentUpon>O　。。.3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。.resx">
+      <DependentUpon>O　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。0　。.2.resx">
+      <DependentUpon>o　。。0　。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。0　。.resx">
+      <DependentUpon>O　。。0　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。0。O　　。　　O.resx">
+      <DependentUpon>o　。。0。O　　。　　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。O。o。.resx">
+      <DependentUpon>O　。。O。o。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。　　O　O.resx">
+      <DependentUpon>O　。。　　O　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。　　　。.resx">
+      <DependentUpon>O　。。　　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。　　　。。。。.resx">
+      <DependentUpon>O　。。　　　。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。　　。　　　。　。.resx">
+      <DependentUpon>o　。。　　。　　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。　。　　。。.resx">
+      <DependentUpon>O　。。　。　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。　。　。.resx">
+      <DependentUpon>o　。。　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。　。。.resx">
+      <DependentUpon>O　。。　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。　。。　　。.resx">
+      <DependentUpon>o　。。　。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O　。。。.resx">
+      <DependentUpon>O　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。。　O。_。.resx">
+      <DependentUpon>o　。。。　O。_。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。。　　　　。。　。.resx">
+      <DependentUpon>o　。。。　　　　。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o　。。。　　。。。。.resx">
+      <DependentUpon>o　。。。　　。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。.2.resx">
+      <DependentUpon>o。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。.3.resx">
+      <DependentUpon>O。.3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。.resx">
+      <DependentUpon>o。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。0.resx">
+      <DependentUpon>O。0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。0。　。.resx">
+      <DependentUpon>O。0。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。O.resx">
+      <DependentUpon>O。O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。O。.resx">
+      <DependentUpon>O。O。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。O。_。　。0.resx">
+      <DependentUpon>O。O。_。　。0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。_。　。.resx">
+      <DependentUpon>o。_。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　0　。。　。　0。.resx">
+      <DependentUpon>O。　　0　。。　。　0。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　O.resx">
+      <DependentUpon>o。　　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　O。.resx">
+      <DependentUpon>o。　　O。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　_。　。　。.resx">
+      <DependentUpon>o。　　_。　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　　_　。.resx">
+      <DependentUpon>o。　　　_　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　　　　。　。o.resx">
+      <DependentUpon>o。　　　　　。　。o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　　　。　　。.resx">
+      <DependentUpon>O。　　　　。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　　　。。。。.resx">
+      <DependentUpon>o。　　　　。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　　。0。　　。　。.resx">
+      <DependentUpon>O。　　　。0。　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　。.2.resx">
+      <DependentUpon>O。　　。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　。.resx">
+      <DependentUpon>O。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　。　。.resx">
+      <DependentUpon>O。　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　　。。。_.resx">
+      <DependentUpon>o。　　。。。_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　。。。　　。.2.resx">
+      <DependentUpon>O。　　。。。　　。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　　。。。　　。.resx">
+      <DependentUpon>O。　　。。。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。.2.resx">
+      <DependentUpon>O。　。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。.3.resx">
+      <DependentUpon>O。　。.3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　。.4.resx">
+      <DependentUpon>o。　。.4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。.resx">
+      <DependentUpon>O。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。_.resx">
+      <DependentUpon>O。　。_.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。　　　　。　。.resx">
+      <DependentUpon>O。　。　　　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。　　　。　　O.resx">
+      <DependentUpon>O。　。　　　。　　O.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。　　　。　。。。.resx">
+      <DependentUpon>O。　。　　　。　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　。　　。。　。.resx">
+      <DependentUpon>o。　。　　。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　。　。.resx">
+      <DependentUpon>o。　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　。　。　0　o.resx">
+      <DependentUpon>o。　。　。　0　o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。　。　o。.resx">
+      <DependentUpon>O。　。　。　o。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。.2.resx">
+      <DependentUpon>O。　。。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。.3.resx">
+      <DependentUpon>O。　。。.3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。.resx">
+      <DependentUpon>O。　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　。。　o　　。　。.resx">
+      <DependentUpon>o。　。。　o　　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。　O。O。0。.resx">
+      <DependentUpon>O。　。。　O。O。0。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。　　。。.resx">
+      <DependentUpon>O。　。。　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。　。。　　　o.resx">
+      <DependentUpon>O。　。。　。。　　　o.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。　。。　。。　　。。。.resx">
+      <DependentUpon>O。　。。　。。　　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。　。。。0_。.resx">
+      <DependentUpon>o。　。。。0_。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。.2.resx">
+      <DependentUpon>o。。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。.resx">
+      <DependentUpon>O。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。0。.resx">
+      <DependentUpon>o。。0。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。O。　　。.resx">
+      <DependentUpon>O。。O。　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。_　。　。。。.resx">
+      <DependentUpon>o。。_　。　。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。　0.resx">
+      <DependentUpon>o。。　0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。　　o　。　。.resx">
+      <DependentUpon>O。。　　o　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。　　　。　_。。.resx">
+      <DependentUpon>o。。　　　。　_。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。　　。　。　。.resx">
+      <DependentUpon>o。。　　。　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。　　。。.resx">
+      <DependentUpon>O。。　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。　。　　　。.resx">
+      <DependentUpon>O。。　。　　　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。　。　。.2.resx">
+      <DependentUpon>o。。　。　。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。　。　。.resx">
+      <DependentUpon>o。。　。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。。.resx">
+      <DependentUpon>O。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。。　　　。。.resx">
+      <DependentUpon>o。。。　　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。。　。.resx">
+      <DependentUpon>o。。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。。　。。　。。。。.resx">
+      <DependentUpon>o。。。　。。　。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。。。.2.resx">
+      <DependentUpon>o。。。。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。。。.resx">
+      <DependentUpon>O。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。。。　　。。.resx">
+      <DependentUpon>O。。。。　　。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。。。　。.resx">
+      <DependentUpon>o。。。。　。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。。。　。　_。。.resx">
+      <DependentUpon>O。。。。　。　_。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="O。。。。。.2.resx">
+      <DependentUpon>O。。。。。.2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="o。。。。。.resx">
+      <DependentUpon>o。。。。。.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PictureViewer.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PictureViewer.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="app.manifest" />
+    <None Include="My\MySettings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>MySettings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

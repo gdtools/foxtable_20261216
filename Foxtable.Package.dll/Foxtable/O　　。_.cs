@@ -1,0 +1,639 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.CompilerServices;
+using System.Windows.Forms;
+using C1.Win.C1Input;
+using Microsoft.VisualBasic.CompilerServices;
+
+namespace Foxtable
+{
+	// Token: 0x02000065 RID: 101
+	[DesignerGenerated]
+	internal partial class O\u3000\u3000\u3002_\u3000\u3000 : Form
+	{
+		// Token: 0x06000365 RID: 869 RVA: 0x0000AAD0 File Offset: 0x00008CD0
+		[DebuggerNonUserCode]
+		protected virtual void <<EMPTY_NAME>>(bool A_0)
+		{
+			try
+			{
+				if (A_0 && this.O_00.o_. != null)
+				{
+					this.O_00.o_..Dispose();
+				}
+			}
+			finally
+			{
+				base.Dispose(A_0);
+			}
+		}
+
+		// Token: 0x06000366 RID: 870 RVA: 0x0000AB10 File Offset: 0x00008D10
+		[DebuggerStepThrough]
+		private void <<EMPTY_NAME>>()
+		{
+			this.O00Oo.o.(new C1Button());
+			this.o0o00.0_o.(new C1Button());
+			this.o0o00.0_o.(new CheckedListBox());
+			this.o0o00.0_o.(new C1TextBox());
+			((ISupportInitialize)this.o0o00.0_o.()).BeginInit();
+			((ISupportInitialize)this.O00Oo.o.()).BeginInit();
+			((ISupportInitialize)this.o0o00.0_o.()).BeginInit();
+			base.SuspendLayout();
+			this.o0o00.0_o.().Anchor = (AnchorStyles.Bottom | AnchorStyles.Right);
+			this.o0o00.0_o.().Location = new Point(421, 414);
+			this.o0o00.0_o.().Name = "Button2";
+			this.o0o00.0_o.().Size = new Size(75, 23);
+			this.o0o00.0_o.().TabIndex = 2;
+			this.o0o00.0_o.().Text = "取消";
+			this.o0o00.0_o.().UseVisualStyleBackColor = true;
+			this.O00Oo.o.().Anchor = (AnchorStyles.Bottom | AnchorStyles.Right);
+			this.O00Oo.o.().Location = new Point(340, 414);
+			this.O00Oo.o.().Name = "Button1";
+			this.O00Oo.o.().Size = new Size(75, 23);
+			this.O00Oo.o.().TabIndex = 1;
+			this.O00Oo.o.().Text = "确定";
+			this.O00Oo.o.().UseVisualStyleBackColor = true;
+			this.o0o00.0_o.().Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
+			this.o0o00.0_o.().CheckOnClick = true;
+			this.o0o00.0_o.().FormattingEnabled = true;
+			this.o0o00.0_o.().IntegralHeight = false;
+			this.o0o00.0_o.().Location = new Point(14, 102);
+			this.o0o00.0_o.().Name = "CheckedListBox1";
+			this.o0o00.0_o.().Size = new Size(482, 300);
+			this.o0o00.0_o.().TabIndex = 0;
+			this.o0o00.0_o.().Anchor = (AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right);
+			this.o0o00.0_o.().Location = new Point(14, 14);
+			this.o0o00.0_o.().Multiline = true;
+			this.o0o00.0_o.().Name = "TextBox1";
+			this.o0o00.0_o.().ScrollBars = ScrollBars.Vertical;
+			this.o0o00.0_o.().Size = new Size(482, 74);
+			this.o0o00.0_o.().TabIndex = 3;
+			this.o0o00.0_o.().Tag = null;
+			base.AutoScaleDimensions = new SizeF(6f, 12f);
+			base.AutoScaleMode = AutoScaleMode.Font;
+			base.ClientSize = new Size(508, 449);
+			base.Controls.Add(this.o0o00.0_o.());
+			base.Controls.Add(this.O00Oo.o.());
+			base.Controls.Add(this.o0o00.0_o.());
+			base.Controls.Add(this.o0o00.0_o.());
+			base.FormBorderStyle = FormBorderStyle.FixedDialog;
+			base.MaximizeBox = false;
+			base.MinimizeBox = false;
+			base.Name = "frmTableColumnSlector";
+			base.ShowInTaskbar = false;
+			base.StartPosition = FormStartPosition.CenterScreen;
+			this.Text = "选择列";
+			((ISupportInitialize)this.o0o00.0_o.()).EndInit();
+			((ISupportInitialize)this.O00Oo.o.()).EndInit();
+			((ISupportInitialize)this.o0o00.0_o.()).EndInit();
+			base.ResumeLayout(false);
+		}
+
+		// Token: 0x06000367 RID: 871 RVA: 0x0000AE1F File Offset: 0x0000901F
+		[CompilerGenerated]
+		internal virtual C1Button <<EMPTY_NAME>>()
+		{
+			return this.O_00.o_.;
+		}
+
+		// Token: 0x06000368 RID: 872 RVA: 0x0000AE28 File Offset: 0x00009028
+		[CompilerGenerated]
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		internal virtual void <<EMPTY_NAME>>(C1Button A_0)
+		{
+			EventHandler value = new EventHandler(this.Oo0o.oO_o.);
+			C1Button o_00.o_. = this.O_00.o_.;
+			if (o_00.o_. != null)
+			{
+				o_00.o_..Click -= value;
+			}
+			this.O_00.o_. = A_0;
+			o_00.o_. = this.O_00.o_.;
+			if (o_00.o_. != null)
+			{
+				o_00.o_..Click += value;
+			}
+		}
+
+		// Token: 0x06000369 RID: 873 RVA: 0x0000AE6B File Offset: 0x0000906B
+		[CompilerGenerated]
+		internal virtual C1Button <<EMPTY_NAME>>()
+		{
+			return this.O00Oo.o.;
+		}
+
+		// Token: 0x0600036A RID: 874 RVA: 0x0000AE74 File Offset: 0x00009074
+		[CompilerGenerated]
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		internal virtual void <<EMPTY_NAME>>(C1Button A_0)
+		{
+			EventHandler value = new EventHandler(this.OOo_0o0oo.0.);
+			C1Button o00Oo.o. = this.O00Oo.o.;
+			if (o00Oo.o. != null)
+			{
+				o00Oo.o..Click -= value;
+			}
+			this.O00Oo.o. = A_0;
+			o00Oo.o. = this.O00Oo.o.;
+			if (o00Oo.o. != null)
+			{
+				o00Oo.o..Click += value;
+			}
+		}
+
+		// Token: 0x0600036B RID: 875 RVA: 0x0000AEB7 File Offset: 0x000090B7
+		[CompilerGenerated]
+		internal virtual CheckedListBox <<EMPTY_NAME>>()
+		{
+			return this.O_00.o_.;
+		}
+
+		// Token: 0x0600036C RID: 876 RVA: 0x0000AEC0 File Offset: 0x000090C0
+		[CompilerGenerated]
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		internal virtual void <<EMPTY_NAME>>(CheckedListBox A_0)
+		{
+			ItemCheckEventHandler value = new ItemCheckEventHandler(this.OOo_0o0oo.0.);
+			CheckedListBox o_00.o_. = this.O_00.o_.;
+			if (o_00.o_. != null)
+			{
+				o_00.o_..ItemCheck -= value;
+			}
+			this.O_00.o_. = A_0;
+			o_00.o_. = this.O_00.o_.;
+			if (o_00.o_. != null)
+			{
+				o_00.o_..ItemCheck += value;
+			}
+		}
+
+		// Token: 0x0600036D RID: 877 RVA: 0x0000AF03 File Offset: 0x00009103
+		[CompilerGenerated]
+		internal virtual C1TextBox <<EMPTY_NAME>>()
+		{
+			return this.O_00.o_.;
+		}
+
+		// Token: 0x0600036E RID: 878 RVA: 0x0000AF0B File Offset: 0x0000910B
+		[CompilerGenerated]
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		internal virtual void <<EMPTY_NAME>>(C1TextBox A_0)
+		{
+			this.O_00.o_. = A_0;
+		}
+
+		// Token: 0x0600036F RID: 879 RVA: 0x0000AF14 File Offset: 0x00009114
+		public O\u3000\u3000\u3002_\u3000\u3000(Table A_0, string A_1)
+		{
+			base.FormClosed += this.OOo_0o0oo.0.;
+			int num2;
+			int num6;
+			object obj;
+			try
+			{
+				IL_18:
+				int num = 1;
+				this.o0o00.0_o.();
+				IL_20:
+				num = 2;
+				Main.O0.oOO00..O_00_ooO_o_.O.(base.Controls, "(default)");
+				IL_37:
+				ProjectData.ClearProjectError();
+				num2 = 1;
+				IL_3E:
+				num = 4;
+				this.O_00.o_. = A_0;
+				IL_47:
+				num = 5;
+				IEnumerator<Col> enumerator = A_0.Cols.GetEnumerator();
+				while (enumerator.MoveNext())
+				{
+					Col col = enumerator.Current;
+					IL_5F:
+					num = 6;
+					this.o0o00.0_o.().Items.Add(col.Name);
+					IL_79:
+					num = 7;
+				}
+				IL_83:
+				num = 8;
+				if (enumerator != null)
+				{
+					enumerator.Dispose();
+				}
+				IL_8E:
+				num = 9;
+				if (Operators.CompareString(A_1, "", true) <= 0)
+				{
+					goto IL_1F4;
+				}
+				IL_A3:
+				num = 10;
+				string[] array = A_1.Split(new char[]
+				{
+					'|'
+				});
+				IL_B9:
+				num = 11;
+				string text = "";
+				IL_C3:
+				num = 12;
+				int num3 = array.Length - 2;
+				for (int i = 0; i <= num3; i += 2)
+				{
+					IL_D6:
+					num = 13;
+					string text2 = array[i];
+					IL_E0:
+					num = 14;
+					if (A_0.Cols.Contains(text2))
+					{
+						IL_F5:
+						num = 15;
+						int width;
+						if (!int.TryParse(array[i + 1], out width))
+						{
+							IL_108:
+							num = 16;
+							width = A_0.Cols[text2].Width;
+						}
+						IL_11F:
+						num = 17;
+						text = string.Concat(new string[]
+						{
+							text,
+							text2,
+							"|",
+							Conversions.ToString(width),
+							"|"
+						});
+						IL_153:
+						num = 18;
+						int num4 = this.o0o00.0_o.().Items.Count - 1;
+						for (int j = 0; j <= num4; j++)
+						{
+							IL_16F:
+							num = 19;
+							if (Operators.CompareString(this.o0o00.0_o.().Items[j].ToString(), text2, true) == 0)
+							{
+								IL_193:
+								num = 20;
+								this.o0o00.0_o.().SetItemChecked(j, true);
+							}
+							IL_1A4:
+							num = 21;
+						}
+					}
+					IL_1B3:
+					num = 22;
+				}
+				IL_1C5:
+				num = 23;
+				this.O_00.o_. = text.Trim(new char[]
+				{
+					'|'
+				});
+				IL_1E0:
+				num = 24;
+				this.o0o00.0_o.().Value = this.O_00.o_.;
+				IL_1F4:
+				num = 25;
+				this.O_00.o_. = true;
+				IL_1FE:
+				goto IL_2B8;
+				IL_203:
+				int num5 = num6 + 1;
+				num6 = 0;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num5);
+				IL_279:
+				goto IL_2AD;
+				IL_27B:
+				num6 = num;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num2);
+				IL_28B:;
+			}
+			catch when (endfilter(obj is Exception & num2 != 0 & num6 == 0))
+			{
+				Exception ex = (Exception)obj2;
+				goto IL_27B;
+			}
+			IL_2AD:
+			throw ProjectData.CreateProjectError(-2146828237);
+			IL_2B8:
+			if (num6 != 0)
+			{
+				ProjectData.ClearProjectError();
+			}
+		}
+
+		// Token: 0x06000370 RID: 880 RVA: 0x0000B200 File Offset: 0x00009400
+		public O\u3000\u3000\u3002_\u3000\u3000(DataTable A_0, string A_1)
+		{
+			base.FormClosed += this.OOo_0o0oo.0.;
+			int num2;
+			int num6;
+			object obj;
+			try
+			{
+				IL_18:
+				int num = 1;
+				this.o0o00.0_o.();
+				IL_20:
+				ProjectData.ClearProjectError();
+				num2 = 1;
+				IL_27:
+				num = 3;
+				this.O_00.o_. = A_0;
+				IL_30:
+				num = 4;
+				IEnumerator<DataCol> enumerator = A_0.DataCols.GetEnumerator();
+				while (enumerator.MoveNext())
+				{
+					DataCol dataCol = enumerator.Current;
+					IL_48:
+					num = 5;
+					this.o0o00.0_o.().Items.Add(dataCol.Name);
+					IL_62:
+					num = 6;
+				}
+				IL_6C:
+				num = 7;
+				if (enumerator != null)
+				{
+					enumerator.Dispose();
+				}
+				IL_77:
+				num = 8;
+				if (Operators.CompareString(A_1, "", true) <= 0)
+				{
+					goto IL_1CB;
+				}
+				IL_8B:
+				num = 9;
+				string[] array = A_1.Split(new char[]
+				{
+					'|'
+				});
+				IL_A1:
+				num = 10;
+				string text = "";
+				IL_AB:
+				num = 11;
+				int num3 = array.Length - 2;
+				for (int i = 0; i <= num3; i += 2)
+				{
+					IL_BE:
+					num = 12;
+					string text2 = array[i];
+					IL_C8:
+					num = 13;
+					if (A_0.DataCols.Contains(text2))
+					{
+						IL_DD:
+						num = 14;
+						int value;
+						if (!int.TryParse(array[i + 1], out value))
+						{
+							IL_F0:
+							num = 15;
+							value = -1;
+						}
+						IL_F6:
+						num = 16;
+						text = string.Concat(new string[]
+						{
+							text,
+							text2,
+							"|",
+							Conversions.ToString(value),
+							"|"
+						});
+						IL_12A:
+						num = 17;
+						int num4 = this.o0o00.0_o.().Items.Count - 1;
+						for (int j = 0; j <= num4; j++)
+						{
+							IL_146:
+							num = 18;
+							if (Operators.CompareString(this.o0o00.0_o.().Items[j].ToString(), text2, true) == 0)
+							{
+								IL_16A:
+								num = 19;
+								this.o0o00.0_o.().SetItemChecked(j, true);
+							}
+							IL_17B:
+							num = 20;
+						}
+					}
+					IL_18A:
+					num = 21;
+				}
+				IL_19C:
+				num = 22;
+				this.O_00.o_. = text.Trim(new char[]
+				{
+					'|'
+				});
+				IL_1B7:
+				num = 23;
+				this.o0o00.0_o.().Value = this.O_00.o_.;
+				IL_1CB:
+				num = 24;
+				this.O_00.o_. = true;
+				IL_1D5:
+				goto IL_28B;
+				IL_1DA:
+				int num5 = num6 + 1;
+				num6 = 0;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num5);
+				IL_24C:
+				goto IL_280;
+				IL_24E:
+				num6 = num;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num2);
+				IL_25E:;
+			}
+			catch when (endfilter(obj is Exception & num2 != 0 & num6 == 0))
+			{
+				Exception ex = (Exception)obj2;
+				goto IL_24E;
+			}
+			IL_280:
+			throw ProjectData.CreateProjectError(-2146828237);
+			IL_28B:
+			if (num6 != 0)
+			{
+				ProjectData.ClearProjectError();
+			}
+		}
+
+		// Token: 0x06000371 RID: 881 RVA: 0x0000B4BC File Offset: 0x000096BC
+		private void <<EMPTY_NAME>>(object A_0, EventArgs A_1)
+		{
+			base.DialogResult = DialogResult.Cancel;
+		}
+
+		// Token: 0x06000372 RID: 882 RVA: 0x0000B4C5 File Offset: 0x000096C5
+		private void <<EMPTY_NAME>>(object A_0, EventArgs A_1)
+		{
+			this.O_00.o_. = this.o0o00.0_o.().Text;
+			base.DialogResult = DialogResult.OK;
+		}
+
+		// Token: 0x06000373 RID: 883 RVA: 0x0000B4E0 File Offset: 0x000096E0
+		private void <<EMPTY_NAME>>(object A_0, ItemCheckEventArgs A_1)
+		{
+			int num;
+			int num5;
+			object obj;
+			try
+			{
+				IL_00:
+				ProjectData.ClearProjectError();
+				num = 1;
+				IL_07:
+				int num2 = 2;
+				if (!this.O_00.o_.)
+				{
+					goto IL_147;
+				}
+				IL_14:
+				num2 = 4;
+				List<string> list = new List<string>();
+				IL_1C:
+				num2 = 5;
+				if (Operators.CompareString(this.o0o00.0_o.().Text, "", true) <= 0)
+				{
+					goto IL_5A;
+				}
+				IL_37:
+				num2 = 6;
+				list.AddRange(this.o0o00.0_o.().Text.Split(new char[]
+				{
+					'|'
+				}));
+				IL_5A:
+				num2 = 7;
+				string text = this.o0o00.0_o.().Items[A_1.Index].ToString();
+				IL_79:
+				num2 = 8;
+				if (A_1.NewValue != CheckState.Checked)
+				{
+					goto IL_EA;
+				}
+				IL_84:
+				num2 = 9;
+				if (list.Contains(text))
+				{
+					goto IL_129;
+				}
+				IL_94:
+				num2 = 10;
+				list.Add(text);
+				IL_9F:
+				num2 = 11;
+				if (this.O_00.o_. == null)
+				{
+					goto IL_DA;
+				}
+				IL_AA:
+				num2 = 12;
+				list.Add(this.O_00.o_..Grid.Cols[text].WidthDisplay.ToString());
+				goto IL_129;
+				IL_DA:
+				num2 = 14;
+				list.Add("-1");
+				goto IL_129;
+				IL_EA:
+				num2 = 16;
+				if (!list.Contains(text))
+				{
+					goto IL_129;
+				}
+				IL_F7:
+				num2 = 17;
+				int num3 = list.IndexOf(text);
+				IL_104:
+				num2 = 18;
+				if (num3 >= list.Count - 1)
+				{
+					goto IL_129;
+				}
+				IL_113:
+				num2 = 19;
+				list.RemoveAt(num3);
+				IL_11E:
+				num2 = 20;
+				list.RemoveAt(num3);
+				IL_129:
+				num2 = 21;
+				this.o0o00.0_o.().Value = string.Join("|", list.ToArray());
+				IL_147:
+				goto IL_1F1;
+				IL_14C:
+				int num4 = num5 + 1;
+				num5 = 0;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num4);
+				IL_1B2:
+				goto IL_1E6;
+				IL_1B4:
+				num5 = num2;
+				@switch(ICSharpCode.Decompiler.ILAst.ILLabel[], num);
+				IL_1C4:;
+			}
+			catch when (endfilter(obj is Exception & num != 0 & num5 == 0))
+			{
+				Exception ex = (Exception)obj2;
+				goto IL_1B4;
+			}
+			IL_1E6:
+			throw ProjectData.CreateProjectError(-2146828237);
+			IL_1F1:
+			if (num5 != 0)
+			{
+				ProjectData.ClearProjectError();
+			}
+		}
+
+		// Token: 0x06000374 RID: 884 RVA: 0x0000B704 File Offset: 0x00009904
+		private void <<EMPTY_NAME>>(object A_0, FormClosedEventArgs A_1)
+		{
+			Main.O0.oOO00..O.O_____00.(base.Controls);
+		}
+
+		// Token: 0x040000A2 RID: 162
+		private IContainer <<EMPTY_NAME>>;
+
+		// Token: 0x040000A3 RID: 163
+		[CompilerGenerated]
+		private C1Button <<EMPTY_NAME>>;
+
+		// Token: 0x040000A4 RID: 164
+		[CompilerGenerated]
+		private C1Button <<EMPTY_NAME>>;
+
+		// Token: 0x040000A5 RID: 165
+		[CompilerGenerated]
+		private CheckedListBox <<EMPTY_NAME>>;
+
+		// Token: 0x040000A6 RID: 166
+		[CompilerGenerated]
+		private C1TextBox <<EMPTY_NAME>>;
+
+		// Token: 0x040000A7 RID: 167
+		private Table <<EMPTY_NAME>>;
+
+		// Token: 0x040000A8 RID: 168
+		private DataTable <<EMPTY_NAME>>;
+
+		// Token: 0x040000A9 RID: 169
+		internal string <<EMPTY_NAME>>;
+
+		// Token: 0x040000AA RID: 170
+		private bool <<EMPTY_NAME>>;
+	}
+}
